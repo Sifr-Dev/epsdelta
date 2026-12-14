@@ -233,12 +233,25 @@ in §4 and is a single `--count 100000000` run away; it produces an
 
 ### Not downloaded in this session
 
-`fb` (313994338 B `.zst`) and `osm_cellids` (1205063374 B `.zst`): URLs,
-sizes, MD5s, and Range-GET availability are verified in §1–§2; fetch with
-`./scripts/download_sosd.sh fb` / `./scripts/download_sosd.sh osm_cellids`
-(≈6 min and ≈23 min at the ~0.87 MB/s observed here). Nothing about their
-decompressed contents is claimed beyond the §3 format, which `wiki_ts`
-already confirms against upstream.
+`fb` and `osm_cellids`: **downloaded, verified, and decompressed** after
+the first draft of this file (main-agent runs of the same script):
+
+- `fb_200M_uint64.zst`: 313,994,338 B, `.zst` SHA-256
+  `cbff2be264ad89bdbbda455a62882d3de3bb2a29dfd01ad5e661c134696c9036`;
+  decompressed `.bin` 1,600,000,008 B, SHA-256
+  `22d5fd6f608e528c2ab60b77d4592efa5765516b75a75350f564feb85d573415`;
+  200,000,000 unique sorted keys (correctness harness, `n=200000000`).
+- `osm_cellids_200M_uint64.zst`: 1,205,063,374 B (MD5
+  `42575cb58f24bb7ea0a623d422d4c9a6` per Dataverse, verified by the
+  download script), `.zst` SHA-256
+  `06c42a0aa1ea45eb53914560b50833f5f1cb2852f28b4fce05e9a704912b610b`;
+  decompressed `.bin` 1,600,000,008 B, SHA-256
+  `1d1f5681cbfcd3774de112533dccc4065b58b74adf09684e9ad47298d1caa9e0`;
+  200,000,000 unique sorted keys (correctness harness, `n=200000000`).
+
+All four pinned datasets (books, fb, osm_cellids, wiki_ts) are therefore
+present under `data/raw/` (git-ignored), each MD5/SHA-256 verified against
+the Harvard Dataverse listing for doi:10.7910/DVN/JGVF9A.
 
 ## 6. Fallbacks / if the pinned source fails later
 

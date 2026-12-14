@@ -60,4 +60,27 @@ for f in "${present[@]}"; do
   run "$BIN" --files "$f" --rmi-buckets 16384 --rmi-mode binary \
       --case-study "results/case_${ds}.json"
 done
+# Merge per-dataset case-study dumps into the single raw file analyze.py reads
+# (idempotent: the merged file itself is excluded on re-runs).
+uv run python - <<'PYEOF' || python3 - <<'PYEOF'
+import json, glob
+recs = []
+for p in sorted(glob.glob('results/case_*.json')):
+    if p.endswith('case_studies_raw.json'):
+        continue
+    d = json.load(open(p))
+    recs += d if isinstance(d, list) else [d]
+json.dump(recs, open('results/case_studies_raw.json', 'w'))
+print(f"merged {len(recs)} case-study records")
+PYEOF
+import json, glob
+recs = []
+for p in sorted(glob.glob('results/case_*.json')):
+    if p.endswith('case_studies_raw.json'):
+        continue
+    d = json.load(open(p))
+    recs += d if isinstance(d, list) else [d]
+json.dump(recs, open('results/case_studies_raw.json', 'w'))
+print(f"merged {len(recs)} case-study records")
+PYEOF
 echo "benchmarks written to $OUT ($(wc -l < "$OUT") lines)"

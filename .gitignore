@@ -23,6 +23,8 @@ __pycache__/
 # LaTeX auxiliary
 *.aux
 *.log
+!artifacts/proofs/*.log
+!results/*.log
 *.out
 *.fls
 *.fdb_latexmk
@@ -51,3 +53,4 @@ Thumbs.db
 *.download
 core
 core.*
+*.vtc

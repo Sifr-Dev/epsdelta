@@ -1,0 +1,58 @@
+epsdelta correctness proof - 2026-12-14T05:23:46+02:00
+cmd: ./build/epsdelta_correctness data/raw/books_200M_uint64.bin data/raw/wiki_ts_200M_uint64.bin
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped for testing
+PASS  sosd_layout [file] count header dropped, pure-raw preserved
+PASS  sosdhdr_header_file [sosdhdr] index=binary config=binary queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=rmi config=buckets=1024;mode=binary queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=rmi config=buckets=1024;mode=linear queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=rmi config=buckets=4;mode=binary queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=pgm config=eps=64;actual_eps=64 queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=pgm config=eps=4;actual_eps=4 queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=tlx_btree config=tlx_btree queries=41
+-- dataset books_200M_uint64 n=200000000 random_queries=1000000 (expected precomputed)
+PASS  books_200M_uint64 [random] index=binary config=binary queries=1000000
+PASS  books_200M_uint64 [random] index=rmi config=buckets=1024;mode=binary queries=1000000
+PASS  books_200M_uint64 [random] index=rmi config=buckets=1024;mode=linear queries=1000000
+PASS  books_200M_uint64 [random] index=rmi config=buckets=4;mode=binary queries=1000000
+PASS  books_200M_uint64 [random] index=pgm config=eps=64;actual_eps=64 queries=1000000
+PASS  books_200M_uint64 [random] index=pgm config=eps=4;actual_eps=4 queries=1000000
+PASS  books_200M_uint64 [random] index=tlx_btree config=tlx_btree queries=1000000
+-- dataset wiki_ts_200M_uint64 n=90437011 random_queries=1000000 (expected precomputed)
+PASS  wiki_ts_200M_uint64 [random] index=binary config=binary queries=1000000
+PASS  wiki_ts_200M_uint64 [random] index=rmi config=buckets=1024;mode=binary queries=1000000
+PASS  wiki_ts_200M_uint64 [random] index=rmi config=buckets=1024;mode=linear queries=1000000
+PASS  wiki_ts_200M_uint64 [random] index=rmi config=buckets=4;mode=binary queries=1000000
+PASS  wiki_ts_200M_uint64 [random] index=pgm config=eps=64;actual_eps=64 queries=1000000
+PASS  wiki_ts_200M_uint64 [random] index=pgm config=eps=4;actual_eps=4 queries=1000000
+PASS  wiki_ts_200M_uint64 [random] index=tlx_btree config=tlx_btree queries=1000000
+SUMMARY datasets=3 config_runs=21 skipped=0 passed_queries=14000288 failed_queries=0
+RESULT: PASS
+EXIT:0
+--- fb+osm real-data correctness 2026-12-14T05:50:00+02:00 ---
+PASS  sosd_layout [file] count header dropped, pure-raw preserved
+PASS  sosdhdr_header_file [sosdhdr] index=binary config=binary queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=rmi config=buckets=1024;mode=binary queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=rmi config=buckets=1024;mode=linear queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=rmi config=buckets=4;mode=binary queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=pgm config=eps=64;actual_eps=64 queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=pgm config=eps=4;actual_eps=4 queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=tlx_btree config=tlx_btree queries=41
+-- dataset fb_200M_uint64 n=200000000 random_queries=1000000 (expected precomputed)
+PASS  fb_200M_uint64 [random] index=binary config=binary queries=1000000
+PASS  fb_200M_uint64 [random] index=rmi config=buckets=1024;mode=binary queries=1000000
+PASS  fb_200M_uint64 [random] index=rmi config=buckets=1024;mode=linear queries=1000000
+PASS  fb_200M_uint64 [random] index=rmi config=buckets=4;mode=binary queries=1000000
+PASS  fb_200M_uint64 [random] index=pgm config=eps=64;actual_eps=64 queries=1000000
+PASS  fb_200M_uint64 [random] index=pgm config=eps=4;actual_eps=4 queries=1000000
+PASS  fb_200M_uint64 [random] index=tlx_btree config=tlx_btree queries=1000000
+-- dataset osm_cellids_200M_uint64 n=200000000 random_queries=1000000 (expected precomputed)
+PASS  osm_cellids_200M_uint64 [random] index=binary config=binary queries=1000000
+PASS  osm_cellids_200M_uint64 [random] index=rmi config=buckets=1024;mode=binary queries=1000000
+PASS  osm_cellids_200M_uint64 [random] index=rmi config=buckets=1024;mode=linear queries=1000000
+PASS  osm_cellids_200M_uint64 [random] index=rmi config=buckets=4;mode=binary queries=1000000
+PASS  osm_cellids_200M_uint64 [random] index=pgm config=eps=64;actual_eps=64 queries=1000000
+PASS  osm_cellids_200M_uint64 [random] index=pgm config=eps=4;actual_eps=4 queries=1000000
+PASS  osm_cellids_200M_uint64 [random] index=tlx_btree config=tlx_btree queries=1000000
+SUMMARY datasets=3 config_runs=21 skipped=0 passed_queries=14000288 failed_queries=0
+RESULT: PASS
+EXIT:0

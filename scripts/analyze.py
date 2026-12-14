@@ -736,7 +736,27 @@ def case_studies(summary, wilcoxon, raw_path: Path) -> dict:
             "smooth_win_datasets are derived from summary.csv medians "
             "(learned < binary); raw flags are preserved separately."
         ),
-        "raw_records": records if records else ([] if has_raw else None),
+        # Condensed raw records (full per-bucket lists stay in results/case_*.json):
+        "raw_records": (
+            [
+                {
+                    "dataset": r.get("dataset"), "n": r.get("n"),
+                    "buckets": r.get("buckets"), "mode": r.get("mode"),
+                    "max_abs_error": r.get("max_abs_error"),
+                    "worst_bucket": (
+                        max(r["bucket_errors"], key=lambda b: b.get("max_abs_error", 0))
+                        if isinstance(r.get("bucket_errors"), list) and r["bucket_errors"]
+                        else None
+                    ),
+                    "n_buckets_dumped": (
+                        len(r["bucket_errors"])
+                        if isinstance(r.get("bucket_errors"), list) else None
+                    ),
+                }
+                for r in records
+            ]
+            if records else ([] if has_raw else None)
+        ),
     }
 
 
@@ -797,6 +817,16 @@ TABLE_HEADER = (
 
 def write_main_table(summary, wilcoxon, path: Path) -> None:
     sig = _sig_lookup(wilcoxon)
+    # Paper scope: held-out main configurations at full (deduped) N only.
+    # (All other groups remain in summary.csv; this keeps the printed table
+    # to one page. Wiki's full N is its deduped 90,437,011.)
+    if not summary.empty:
+        max_n = summary.groupby("dataset")["n"].transform("max")
+        main_cfg = (
+            summary["config"].isin(["binary", "tlx_btree",
+                                    "eps=64;actual_eps=64",
+                                    "buckets=16384;mode=binary"]))
+        summary = summary[main_cfg & (summary["n"] == max_n)]
     lines = [TABLE_HEADER]
     header = (r"Dataset & $N$ & Query & Index & Config & "
               r"Median (ns/query) & IQR & Sig. \\")
@@ -859,7 +889,10 @@ def write_ablation_table(summary, path: Path, kind: str) -> None:
     if not summary.empty:
         mask = summary.apply(
             lambda r: pred(r.get("index"), r.get("config")), axis=1)
-        sub_all = summary[mask]
+        # Paper scope: tuning ablations at n=10^7, existing queries (as the
+        # table captions state); all groups remain in summary.csv.
+        sub_all = summary[mask & (summary["n"] == 10_000_000)
+                          & (summary["query_kind"] == "existing")]
     if sub_all.empty:
         lines.append(r"\multicolumn{10}{l}{No data available.} \\")
     else:
