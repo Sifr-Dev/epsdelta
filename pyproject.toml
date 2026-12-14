@@ -1,0 +1,16 @@
+[project]
+name = "epsdelta"
+version = "0.1.0"
+description = "Epsilon Delta: learned-index benchmark analysis (scripts/analyze.py)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "matplotlib",
+]
+
+# Scripts-only project: `uv sync` creates the environment without
+# building/installing the project itself.
+[tool.uv]
+package = false
