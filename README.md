@@ -1,0 +1,187 @@
+# Epsilon Delta — Learned Indexes vs. Classic Search
+
+*Introduction to Algorithms — Experimental Algorithmics Project*
+(Faculty of Artificial Intelligence, Kafrelsheikh University; Instructor: Dr. Fatma M. Talaat)
+Topic 2: Learned indexes vs. classic search
+
+**Research question (verbatim):** "Do learned indexes (RMI, PGM-index) beat binary search and B+-trees on real key distributions, and what does each cost in memory and build time?"
+
+**Team Epsilon Delta**
+
+1. Mohamed Abdullah Abdullhamid — Classic baselines, C++ benchmark harness, correctness oracle, experimental rigor
+2. Essam Mohamed Abo El-Magd — Learned index implementations (2-stage linear RMI + PGM-index integration) & epsilon/bucket ablations
+3. Yousef Mohamed Ibrahim Shahata — SOSD data pipeline, statistical analysis (Wilcoxon), plotting, and paper/presentation figures
+
+> **Results status: complete (clean run 2).** Every number below traces to
+> `results/benchmarks.csv` / `results/summary.csv` and `artifacts/proofs/`
+> (see `PROOFS.md`). Headline: PGM-index (eps=64) is fastest on all four SOSD
+> datasets (233.8-323.7 ns/query vs binary search 387.5-439.1; paired Wilcoxon
+> speedups 1.35-1.83x, W=0, p=0.0156); the textbook 2-stage RMI beats binary
+> search only on books/wiki_ts; the TLX B+-tree is slowest everywhere
+> (1032-1212 ns/query) with +331.7 MB index-only at 200M keys.
+
+## Overview
+
+We compare four exact-search methods on the SOSD real key distributions
+(`books`, `fb`, `osm_cellids`, `wiki_ts`):
+
+- **Binary search** over the sorted key array (classic baseline).
+- **B+-tree** (classic baseline; fanout configured and recorded).
+- **Two-stage linear RMI**: a first-stage model selects a second-stage linear
+  model that predicts the position; a bounded local search plus fallback to
+  binary search guarantees correctness.
+- **PGM-index**: piecewise-linear segments with a guaranteed maximum error ε;
+  prediction plus bounded local search in the ε-window.
+
+Correctness is gated first (independent oracle; proposal H3), then we report,
+per dataset on held-out queries: latency (ns/query, median + IQR over 7 reps),
+memory (index-only and total bytes, and bytes/key under both definitions), and
+build time (ms, median) — plus PGM-ε and RMI-bucket ablations and paired
+Wilcoxon signed-rank comparisons with effect sizes. Hyperparameters are tuned
+on a disjoint tuning query set; all reported numbers use held-out queries.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph data["SOSD data pipeline"]
+        D1[books / fb / osm_cellids / wiki_ts]
+        D2[manifest: checksums, counts]
+        D3[tuning vs held-out query split, seed recorded]
+        D1 --> D2 --> D3
+    end
+    subgraph idx["Indexes (C++)"]
+        B1[Binary search]
+        B2[B+-tree]
+        R1[2-stage linear RMI<br/>bounded search + fallback]
+        P1[PGM-index, epsilon guarantee<br/>bounded local search]
+    end
+    subgraph harness["Benchmark harness"]
+        H1[correctness oracle<br/>lower_bound / brute-force check]
+        H2[timed runs: warmup, 7 reps,<br/>median + IQR, ordering policy]
+        H3[memory accounting:<br/>index-only vs total, bytes/key]
+    end
+    subgraph out["Analysis & outputs"]
+        S1[Wilcoxon paired tests<br/>+ effect sizes]
+        F1[figures -> paper/figures/*.pdf]
+        A1[artifacts/proofs/<br/>see PROOFS.md]
+    end
+    D3 --> idx --> harness --> S1 --> F1
+    harness --> A1
+    S1 --> A1
+```
+
+## Repository layout
+
+Repository layout:
+markers in-file where a component is not yet landed):
+
+```
+epsdelta/
+├── README.md                  # this file
+├── PROOFS.md                  # master proof-artifact index (start here for evidence)
+├── docs/
+│   ├── proposal.tex           # 1-2 page proposal (article)
+│   ├── progress_report.tex    # 2-page progress report with verified initial results
+│   └── QA_DEFENSE.md          # anticipated instructor Q&A -> evidence pointers
+├── slides/
+│   └── presentation.tex       # Beamer deck (Mohamed / Essam / Yousef sections)
+├── paper/                     # final paper, references.bib, figures/*.pdf
+│   ├── references.bib         # bibliography (proposal/progress cite via ../paper/references)
+│   └── figures/               # generated PDFs included by slides/paper via \IfFileExists
+├── src/                       # C++ indexes + harness (owners: Mohamed, Essam)
+├── scripts/
+│   ├── reproduce.sh           # one-command rebuild + rerun (see below)
+│   └── ...                    # download/subsample/benchmark/analyze/fill_macros/reproduce
+├── data/                      # SOSD datasets + manifest (fetched, not committed as results)
+└── artifacts/proofs/          # proof files indexed in PROOFS.md
+```
+
+## Pinned dependencies
+
+> All dependencies below are pinned and recorded in `CMakeLists.txt` /
+> `uv.lock` / `artifacts/proofs/machine_info.txt`.
+
+| Dependency | Role | Version / commit (SHA) | Status |
+|---|---|---|---|
+| PGM-index (upstream `gvinciguerra/PGM-index`, no release tags) | PGM-index | `c6fcf3d34e55eb0061b01e2f49dfcbdb711f1407` (full HEAD SHA) | pinned via FetchContent |
+| C++ compiler | all C++ targets | g++ 16.2.1, C++20, `-O3 -DNDEBUG -Wall -Wextra` (our targets) | recorded in machine_info.txt |
+| CMake | build system | 4.5.1 | FetchContent for PGM/TLX |
+| SOSD datasets | real key distributions | Harvard Dataverse doi:10.7910/DVN/JGVF9A (books/fb/osm 200M uint64; wiki_ts deduped 90,437,011); MD5+SHA-256 in `artifacts/proofs/sosd_provenance.md` | verified |
+| Python + numpy/pandas/scipy/matplotlib | statistics, figures | Python 3.13 via uv; numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, matplotlib 3.11.2 (`uv.lock`) | pinned |
+| TeX Live 2026 (Arch) + LIPIcs v2021.1.3 | paper/slides/proposal build | `paper/lipics-v2021.cls` byte-identical from official zip (SHA-256 in `paper/LIPICS_FETCH_NOTES.md`); `plain.bst` used (plainurl.bst not bundled) | verified |
+
+Bibliography keys expected in `paper/references.bib` (main agent reconciles):
+`kraska2018rmi`, `ferragina2020pgm`, `marcus2020sosd`, `kipf2020learned`,
+`comer1979btree`.
+
+## Build
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+```
+
+Targets: `epsdelta_core` (library), `epsdelta_benchmark`, `epsdelta_correctness`.
+If PGM/TLX clones fail (offline), they compile to stubs (`EPSDELTA_HAVE_PGM/TLX=0`)
+and the harness reports SKIP for those indexes instead of failing.
+
+## Run
+
+```bash
+./scripts/reproduce.sh        # one-command reproduction: build + run + collect proofs
+```
+
+Supporting steps (`scripts/`):
+
+- Fetch/verify SOSD datasets: `./scripts/download_sosd.sh books|fb|osm_cellids|wiki_ts|all`
+  (resumable, MD5-verified; subsample with `scripts/subsample.py`).
+- Correctness gate: `./build/epsdelta_correctness` (synthetic + SOSD files) — must PASS before timing.
+- Benchmarks: `./scripts/run_benchmarks.sh --fresh` (tuning seed 777 @10M prefixes,
+  held-out seed 42 at full N, 7 reps, warmup 2, one dataset at a time).
+- Analysis: `uv run python scripts/analyze.py && uv run python scripts/fill_macros.py`
+  regenerates `results/summary.csv`, proofs, `paper/tables/`, `paper/figures/`, and paper macros.
+
+Hardware (this machine; full capture in `artifacts/proofs/machine_info.txt`): AMD Ryzen 7 7435HS
+(8 cores/16 threads, 16 MiB L3), 15 GiB RAM, Arch Linux:
+
+```bash
+lscpu; free -h   # full capture -> artifacts/proofs/machine_info.txt
+```
+
+## Results summary
+
+Clean run 2 (`results/benchmarks.csv`, 1960 rows; summaries in
+`results/summary.csv`). Median held-out existing-query latency (ns/query) at full
+deduped N, 7 reps — binary / RMI(B=16384) / PGM(eps=64) / TLX B+-tree:
+
+| Dataset | Binary | RMI | PGM | TLX | PGM speedup vs binary (Wilcoxon) |
+|---|---|---|---|---|---|
+| books (200M) | 426.4 | 353.0 | **233.8** | 1168.9 | 1.83x, W=0, p=0.0156 |
+| fb (200M) | 439.1 | 557.5 | **323.7** | 1209.8 | 1.36x, W=0, p=0.0156 |
+| osm_cellids (200M) | 435.6 | 575.0 | **323.4** | 1212.0 | 1.35x, W=0, p=0.0156 |
+| wiki_ts (90.4M deduped) | 387.5 | 293.4 | **249.5** | 1031.7 | 1.53x, W=0, p=0.0156 |
+
+Index-only memory at those configs: PGM 0.19-8.51 MB (dataset-dependent),
+RMI fixed 1.31 MB, TLX +153.6 MB (wiki) / +331.7 MB (200M datasets).
+Build medians: binary copy 94-214 ms, PGM 293-784 ms, TLX bulk-load 287-1055 ms,
+RMI 1722-3847 ms (slowest). PGM break-even vs binary: 1.45M-5.03M queries.
+Tuning knees (10M prefixes): PGM eps=16 (all datasets), RMI B=1024 (books) /
+16384 (fb/osm/wiki_ts). Full tables: `paper/tables/`, figures: `paper/figures/`,
+proofs: `PROOFS.md`. A first interfered run is preserved (labelled) under
+`artifacts/proofs/run1_interfered/`; rankings unchanged.
+
+## Documents
+
+- `docs/proposal.tex` — RQ, falsifiable hypotheses H1–H3, algorithms, datasets/splits, measures, work split, risks.
+- `docs/progress_report.tex` — verified checklist, correctness outcome (100% pass), initial held-out results table, sanity-check summary, remaining plan.
+- `docs/QA_DEFENSE.md` — toughest expected questions, each mapped to a proof file / figure / CSV.
+- `slides/presentation.tex` — 10-minute Beamer talk (Mohamed / Essam / Yousef sections, speaker notes, guarded figure includes).
+- `PROOFS.md` — master index: requirement → proof file under `artifacts/proofs/`.
+
+## License
+
+Academic use — coursework project for the Introduction to Algorithms course,
+Faculty of Artificial Intelligence, Kafrelsheikh University. Upstream components
+retain their own licenses: LIPIcs template LPPL + CC-BY (`paper/LICENSE.md`),
+PGM-index and TLX under their upstream licenses, SOSD data CC0 (Harvard Dataverse).

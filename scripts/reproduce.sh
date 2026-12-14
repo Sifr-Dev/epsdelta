@@ -44,7 +44,8 @@ grep -q "PASS" artifacts/proofs/correctness_test.log
 
 echo "== benchmarks =="
 if [ -x scripts/run_benchmarks.sh ]; then
-  bash scripts/run_benchmarks.sh 2>&1 | tee -a artifacts/proofs/reproduce_run.log || true
+  bash scripts/run_benchmarks.sh --fresh 2>&1 | tee -a artifacts/proofs/reproduce_run.log || true
+  uv run python scripts/fill_macros.py || true
 else
   echo "scripts/run_benchmarks.sh not present; skipping (no data)"
 fi
