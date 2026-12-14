@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{parskip}
+
+% TODO-RESULT: fill from artifacts/proofs/ after benchmarks.
+% This progress report is a template to be completed with real, verified
+% numbers only. No result below is asserted until its proof artifact exists.
+\newcommand{\TODORESULT}{\textit{[TODO-RESULT: fill from artifacts/proofs/ after benchmarks]}}
+\newcommand{\TODOFIGURE}[1]{\textit{[TODO-FIGURE: #1 --- generate from artifacts/proofs/ CSV/JSON into ../paper/figures/]}}
+
+\title{Progress Report: Learned Indexes vs.\ Classic Search\\ \large Introduction to Algorithms --- Experimental Algorithmics Project}
+\author{Team Epsilon Delta}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Course:} Introduction to Algorithms --- Experimental Algorithmics Project
+(Faculty of Artificial Intelligence, Kafrelsheikh University; Instructor: Dr.\ Fatma M.\ Talaat)\\
+\textbf{Topic 2:} Learned indexes vs.\ classic search\\
+\textbf{Research question:} Do learned indexes (RMI, PGM-index) beat binary search and B+-trees on real key distributions, and what does each cost in memory and build time?
+
+\noindent\textbf{Honest status note.} This document is the progress-report structure agreed by the team. Checkboxes record what must be verified against the repository and proof artifacts before submission; any item not yet backed by an artifact in \texttt{artifacts/proofs/} (indexed in \texttt{PROOFS.md}) must remain unchecked and its results slot must remain a \TODORESULT{} placeholder. No latency, memory, build-time, or $p$-value is reported here until benchmarks have run.
+
+\section{Implemented components (checklist)}
+Confirm each item against the commit and its proof artifact; do not tick on verbal assurance.
+\begin{itemize}
+  \item[$\square$] SOSD data pipeline: download, checksum/count manifest for \texttt{books}, \texttt{fb}, \texttt{osm\_cellids}, \texttt{wiki\_ts}; deterministic tuning/held-out query split with recorded seed (Yousef Mohamed Ibrahim Shahata).
+  \item[$\square$] Binary search baseline over the sorted key array with \texttt{lower\_bound} semantics (Mohamed Abdullah Abdullhamid).
+  \item[$\square$] B+-tree baseline with configured fanout; index-only and total memory accounting defined (Mohamed Abdullah Abdullhamid).
+  \item[$\square$] Two-stage linear RMI (first stage selects second-stage linear model; bounded local search plus fallback) (Essam Mohamed Abo El-Magd).
+  \item[$\square$] PGM-index integration with $\varepsilon$ error guarantee and bounded local search; upstream version pinned (Essam Mohamed Abo El-Magd).
+  \item[$\square$] Correctness oracle: independent position check over tuning + held-out queries, including absent keys (Mohamed Abdullah Abdullhamid).
+  \item[$\square$] C++ benchmark harness: warmup, timed repetitions, interleaving/ordering policy, timer resolution check, machine/build capture (Mohamed Abdullah Abdullhamid).
+  \item[$\square$] Statistics script: paired per-query Wilcoxon signed-rank tests, median-of-paired-differences effect sizes, multiplicity handling fixed before held-out analysis (Yousef Mohamed Ibrahim Shahata).
+  \item[$\square$] Plotting scripts writing PDF figures to \texttt{../paper/figures/} consumed by the paper and slides (Yousef Mohamed Ibrahim Shahata).
+  \item[$\square$] One-command reproduction script and run log (all members).
+\end{itemize}
+Status of each checkbox at submission time: \TODORESULT{} (cite \texttt{artifacts/proofs/correctness\_test.log}, \texttt{reproduce\_run.log}).
+
+\section{Correctness plan}
+Correctness gates timing (proposal H3). For every method, dataset, and configuration we will:
+(1) compare the returned position against an independent oracle (\texttt{std::lower\_bound} on the sorted array, spot-checked by brute force on small inputs);
+(2) include held-out queries, absent keys, minimum/maximum keys, and duplicates where the dataset contains them;
+(3) for learned indexes, verify the bounded-window invariant (true position inside the searched window, or fallback engaged and correct);
+(4) refuse to report latencies for any configuration with a single disagreement until fixed and retested.
+Outcome slot: \TODORESULT{} --- pass/fail counts per method/dataset from \texttt{artifacts/proofs/correctness\_test.log}.
+
+\section{Benchmark harness protocol}
+\begin{itemize}
+  \item \textbf{Repetitions:} 7 timed repetitions per (method, dataset, configuration); report median and IQR of per-query latency in ns/query. Repetition-level spread is retained, not averaged away.
+  \item \textbf{Warmup:} untimed warmup queries before each timed batch so caches/branch predictors are in steady state; warmup count recorded in configuration. Cold-cache behaviour, if discussed, is a separate labelled experiment, not mixed into headline numbers.
+  \item \textbf{Ordering:} methods interleaved or order-rotated across repetitions where feasible to reduce thermal/order bias; exact policy recorded in the run log.
+  \item \textbf{Build time:} wall-clock ms to build each index, median over repetitions, reported with memory.
+  \item \textbf{Memory:} index-only bytes, total bytes (including key array), and bytes/key under both definitions, computed from structure sizes --- not guessed from RSS. RSS/peak is recorded only as a cross-check (\texttt{machine\_info}/run log).
+  \item \textbf{Environment:} CPU, RAM, OS, compiler and flags recorded to \texttt{artifacts/proofs/machine\_info.txt}; one dataset in RAM at a time.
+\end{itemize}
+
+\section{Sanity-check plan (qualitative, before trusting numbers)}
+Before any headline claim, compare \emph{trends} (not published absolute values, which come from different hardware) against the literature~\cite{kraska2018rmi,ferragina2020pgm,marcus2020sosd}:
+\begin{itemize}
+  \item Learned indexes should help most where the CDF is smooth/piecewise-linearisable and hurt (or not help) where it is not; a uniform win on every dataset would itself be a red flag to investigate.
+  \item Shrinking the PGM error bound $\varepsilon$ / increasing RMI second-stage models should shrink search windows while growing index memory and build time (proposal H2) --- directionally, before any specific values are quoted.
+  \item Binary search latency should be roughly insensitive to distribution shape for a fixed array size; wild distribution-dependence in the baseline indicates harness artefacts (e.g.\ query-order or cache effects) to fix first.
+  \item B+-tree behaviour should vary sensibly with fanout (height vs.\ per-node scan); an implausible pattern triggers a correctness/accounting review.
+\end{itemize}
+Sanity-check write-up slot: \TODORESULT{} (\texttt{artifacts/proofs/sanity\_check.md}).
+
+\section{Initial results}
+\textbf{No results are reported in this version.} The table and figures below are placeholders to be filled \emph{only} from proof artifacts after the benchmark run; every cell is currently \TODORESULT{}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Dataset / method} & \textbf{Latency ns/q (median [IQR], 7 reps)} & \textbf{Memory bytes/key (index-only / total)} & \textbf{Build ms (median)} \\
+\midrule
+books --- binary search & \TODORESULT & \TODORESULT & \TODORESULT \\
+books --- B+-tree & \TODORESULT & \TODORESULT & \TODORESULT \\
+books --- 2-stage RMI & \TODORESULT & \TODORESULT & \TODORESULT \\
+books --- PGM-index & \TODORESULT & \TODORESULT & \TODORESULT \\
+fb / osm\_cellids / wiki\_ts --- (same four methods) & \TODORESULT & \TODORESULT & \TODORESULT \\
+\bottomrule
+\end{tabular}
+\caption{Headline results table (to be completed from \texttt{artifacts/proofs/} CSV/JSON outputs).}
+\end{table}
+
+\TODOFIGURE{latency by dataset and method (../paper/figures/latency\_by\_dataset.pdf)}\\
+\TODOFIGURE{memory--latency and build-time trade-off (../paper/figures/memory\_build\_tradeoff.pdf)}\\
+\TODOFIGURE{PGM epsilon ablation (../paper/figures/ablation\_epsilon.pdf)}\\
+\TODOFIGURE{RMI bucket-count ablation (../paper/figures/ablation\_buckets.pdf)}
+
+Statistical comparisons (paired Wilcoxon on identical held-out queries, effect sizes, multiplicity correction): \TODORESULT{} --- from \texttt{artifacts/proofs/wilcoxon\_stats.csv}. Scaling fits: \TODORESULT{} (\texttt{scaling\_fits.json}). Per-dataset case studies, including any dataset where learned indexes fail: \TODORESULT{} (\texttt{case\_studies.json}).
+
+\section{Remaining plan and timeline}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.18\textwidth}p{0.50\textwidth}p{0.24\textwidth}@{}}
+\toprule
+\textbf{Stage} & \textbf{Work} & \textbf{Owner / proof} \\
+\midrule
+1 & Finish/verify baselines, oracle, harness; correctness log clean & Mohamed A.\ A.\ / \texttt{correctness\_test.log} \\
+2 & Finish RMI + PGM integration; $\varepsilon$/bucket ablation grids on tuning split & Essam M.\ A.\ E.\ / configs + CSVs \\
+3 & SOSD pipeline for all datasets; manifests; one-dataset-at-a-time runs & Yousef M.\ I.\ S.\ / manifest, \texttt{machine\_info.txt} \\
+4 & Full held-out benchmark run (7 reps); sanity-check vs.\ published trends & All / \texttt{reproduce\_run.log} \\
+5 & Wilcoxon analysis, scaling fits, case studies; fill every \TODORESULT & Yousef M.\ I.\ S.\ / \texttt{wilcoxon\_stats.csv} etc. \\
+6 & Paper, slides, QA prep from artifacts only; citations audit & All / \texttt{citations\_audit.md} \\
+\bottomrule
+\end{tabular}
+\caption{Remaining plan. Dates are entered by the team against the course schedule at submission; no completion is claimed here.}
+\end{table}
+
+\noindent\textbf{Blockers / risks carried forward:} dataset download size and RAM (one dataset at a time), PGM integration effort, and timer noise. Mitigations are as in the proposal; any blocker that changes scope (e.g.\ dropping a dataset) will be stated plainly here and in the limitations, not silently absorbed.
+
+\bibliographystyle{plain}
+\bibliography{../paper/references}
+
+\end{document}
