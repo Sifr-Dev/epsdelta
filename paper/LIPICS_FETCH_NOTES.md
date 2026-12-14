@@ -26,16 +26,23 @@ The zip contains (9 files):
 
 The sample article, sample bibliography, and authors'-guidelines PDF were
 **not** copied (sample material, not needed to build the paper; they remain
-in the upstream zip identified by the SHA-256 above). There is no `.bst`
-in the zip: the class mandates the standard `plainurl` BibTeX style
-(provided by TeX Live), used via `\bibliographystyle{plainurl}`.
+in the upstream zip identified by the SHA-256 above; zip SHA-256 re-verified
+by the main agent on re-download: identical `b9a4a6d6…c19ef`).
+
+**Bibliography style deviation (main agent):** there is no `.bst` in the zip,
+and `plainurl.bst` is absent from this host's TeX Live (`kpsewhich` empty;
+`texlive-bibtexextra` not installed). `paper/main.tex` therefore uses
+`\bibliographystyle{plain}` instead of `plainurl`, documented in a comment
+at the bibliography. All reference metadata (authors/title/venue/year/DOI
+where verified) remains in `references.bib`; only URL printing differs.
 
 Verification: after copying, `sha256sum paper/lipics-v2021.cls` matches the
 hash of the file extracted from the zip (`cmp` clean).
 
 Compile smoke test (host): the upstream sample article was compiled in
-`/tmp` against the copied class + auxiliary PDFs with `pdflatex`. The class
-loads successfully but the host TeX Live installation is incomplete:
-`! LaTeX Error: File 'soul.sty' not found` (plus a `fontawesome5` warning).
-This is a missing host package, not a corrupted class file; a full
-TeX Live (e.g. texlive-latexextra) is needed to build the paper PDF.
+`/tmp` against the copied class + auxiliary PDFs with `pdflatex`. At that
+time the host TeX Live was incomplete (`soul.sty`/`fontawesome5.sty`
+missing). Both were subsequently installed via pacman
+(`texlive-plaingeneric` provides `soul.sty`; `texlive-fontsextra` provides
+`fontawesome5.sty`; `kpsewhich` verified), after which `paper/main.tex`
+compiles to PDF. The class file itself was never modified.
