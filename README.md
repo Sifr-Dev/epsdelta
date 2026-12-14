@@ -14,11 +14,12 @@ Topic 2: Learned indexes vs. classic search
 
 > **Results status: complete (clean run 2).** Every number below traces to
 > `results/benchmarks.csv` / `results/summary.csv` and `artifacts/proofs/`
-> (see `PROOFS.md`). Headline: PGM-index (eps=64) is fastest on all four SOSD
-> datasets (233.8-323.7 ns/query vs binary search 387.5-439.1; paired Wilcoxon
-> speedups 1.35-1.83x, W=0, p=0.0156); the textbook 2-stage RMI beats binary
-> search only on books/wiki_ts; the TLX B+-tree is slowest everywhere
-> (1032-1212 ns/query) with +331.7 MB index-only at 200M keys.
+> (see `PROOFS.md`). Headline: PGM-index (eps=64) is fastest on books/fb/osm_cellids (RMI edges it on wiki_ts) and beats binary search on all four SOSD
+> datasets (232.1-321.5 ns/query vs binary search 386.6-436.7; paired Wilcoxon
+> speedups 1.20-1.82x, p<=0.047); the textbook 2-stage RMI beats binary
+> search only on books/wiki_ts (existing queries); the TLX B+-tree (key,rank map)
+> is slowest everywhere (701.8-845.0 ns/query) with 10.5625 B/key index-only
+> overhead (18.5625 B/key total) at every N.
 
 ## Overview
 
@@ -73,8 +74,8 @@ flowchart LR
 
 ## Repository layout
 
-Repository layout:
-markers in-file where a component is not yet landed):
+The tree below shows the top-level layout; see `PROOFS.md` for the
+proof-artifact index and evidence pointers.
 
 ```
 epsdelta/
@@ -105,11 +106,12 @@ epsdelta/
 | Dependency | Role | Version / commit (SHA) | Status |
 |---|---|---|---|
 | PGM-index (upstream `gvinciguerra/PGM-index`, no release tags) | PGM-index | `c6fcf3d34e55eb0061b01e2f49dfcbdb711f1407` (full HEAD SHA) | pinned via FetchContent |
+| TLX (upstream `tlx/tlx`) | B+-tree baseline (`btree_map` key,rank) | v0.6.1, peeled `b6af589954fafd334f2f373b057a8886e1c6abc8` | pinned via FetchContent |
 | C++ compiler | all C++ targets | g++ 16.2.1, C++20, `-O3 -DNDEBUG -Wall -Wextra` (our targets) | recorded in machine_info.txt |
 | CMake | build system | 4.5.1 | FetchContent for PGM/TLX |
 | SOSD datasets | real key distributions | Harvard Dataverse doi:10.7910/DVN/JGVF9A (books/fb/osm 200M uint64; wiki_ts deduped 90,437,011); MD5+SHA-256 in `artifacts/proofs/sosd_provenance.md` | verified |
-| Python + numpy/pandas/scipy/matplotlib | statistics, figures | Python 3.13 via uv; numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, matplotlib 3.11.2 (`uv.lock`) | pinned |
-| TeX Live 2026 (Arch) + LIPIcs v2021.1.3 | paper/slides/proposal build | `paper/lipics-v2021.cls` byte-identical from official zip (SHA-256 in `paper/LIPICS_FETCH_NOTES.md`); `plain.bst` used (plainurl.bst not bundled) | verified |
+| Python + numpy/pandas/scipy/matplotlib | statistics, figures | analysis runs under uv-managed CPython 3.13.18 (`.venv`; `uv.lock` requires Python >=3.11), host `python3` 3.14.10 per `artifacts/proofs/machine_info.txt`; numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, matplotlib 3.11.2 (`uv.lock`) | pinned |
+| TeX Live 2026 (Arch) + LIPIcs v2021.1.3 | paper/slides/proposal build | `paper/lipics-v2021.cls` byte-identical from official zip (SHA-256 in `paper/LIPICS_FETCH_NOTES.md`); `plainurl.bst` used (in host TeX Live; not bundled with LIPIcs zip) | verified |
 
 Bibliography keys expected in `paper/references.bib` (main agent reconciles):
 `kraska2018rmi`, `ferragina2020pgm`, `marcus2020sosd`, `kipf2020learned`,
@@ -157,16 +159,16 @@ deduped N, 7 reps — binary / RMI(B=16384) / PGM(eps=64) / TLX B+-tree:
 
 | Dataset | Binary | RMI | PGM | TLX | PGM speedup vs binary (Wilcoxon) |
 |---|---|---|---|---|---|
-| books (200M) | 426.4 | 353.0 | **233.8** | 1168.9 | 1.83x, W=0, p=0.0156 |
-| fb (200M) | 439.1 | 557.5 | **323.7** | 1209.8 | 1.36x, W=0, p=0.0156 |
-| osm_cellids (200M) | 435.6 | 575.0 | **323.4** | 1212.0 | 1.35x, W=0, p=0.0156 |
-| wiki_ts (90.4M deduped) | 387.5 | 293.4 | **249.5** | 1031.7 | 1.53x, W=0, p=0.0156 |
+| books (200M) | 421.9 | 351.9 | **232.1** | 701.8 | 1.82x, W=0, p=0.0156 |
+| fb (200M) | 420.7 | 550.5 | **320.0** | 702.6 | 1.32x, W=0, p=0.0156 |
+| osm_cellids (200M) | 436.7 | 565.6 | **314.8** | 702.8 | 1.40x, W=0, p=0.0156 |
+| wiki_ts (90.4M deduped) | 386.6 | **298.8** | 321.5 | 845.0 | 1.20x, W=2, p=0.0469 (RMI 1.30x here) |
 
 Index-only memory at those configs: PGM 0.19-8.51 MB (dataset-dependent),
-RMI fixed 1.31 MB, TLX +153.6 MB (wiki) / +331.7 MB (200M datasets).
+RMI fixed 1.31 MB, TLX index-only 10.5625 B/key (955 MB @90.4M / 2,112 MB @200M; pair slots + node slack).
 Build medians: binary copy 94-214 ms, PGM 293-784 ms, TLX bulk-load 287-1055 ms,
-RMI 1722-3847 ms (slowest). PGM break-even vs binary: 1.45M-5.03M queries.
-Tuning knees (10M prefixes): PGM eps=16 (all datasets), RMI B=1024 (books) /
+RMI 1753-3808 ms (slowest); TLX bulk-load 1284-2488 ms. PGM break-even vs binary: 2.23M-5.91M queries.
+Tuning knees (10M prefixes, largest-eps-within-10% rule): PGM eps=64 (books) / 16 (others), RMI B=1024 (books) /
 16384 (fb/osm/wiki_ts). Full tables: `paper/tables/`, figures: `paper/figures/`,
 proofs: `PROOFS.md`. A first interfered run is preserved (labelled) under
 `artifacts/proofs/run1_interfered/`; rankings unchanged.
@@ -181,7 +183,9 @@ proofs: `PROOFS.md`. A first interfered run is preserved (labelled) under
 
 ## License
 
-Academic use — coursework project for the Introduction to Algorithms course,
-Faculty of Artificial Intelligence, Kafrelsheikh University. Upstream components
+This project's own code, text, and figures are released under the MIT
+License (see `LICENSE`). Academic use — coursework project for the
+Introduction to Algorithms course, Faculty of Artificial Intelligence,
+Kafrelsheikh University. Upstream components
 retain their own licenses: LIPIcs template LPPL + CC-BY (`paper/LICENSE.md`),
 PGM-index and TLX under their upstream licenses, SOSD data CC0 (Harvard Dataverse).

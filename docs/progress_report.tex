@@ -10,6 +10,7 @@
 \title{\vspace{-1.2em}Progress Report: Learned Indexes vs.\ Classic Search\\ \large Introduction to Algorithms --- Experimental Algorithmics Project}
 \author{Team Epsilon Delta}
 \date{\vspace{-1em}}
+\emergencystretch=2.5em
 \begin{document}
 \maketitle
 \vspace{-1.5em}
@@ -18,7 +19,7 @@
 \textbf{Research question:} Do learned indexes (RMI, PGM-index) beat binary search and B+-trees on real key distributions, and what does each cost in memory and build time?
 
 \section{Implemented components (verified against artifacts)}
-$\boxtimes$ SOSD pipeline: Harvard Dataverse (doi:10.7910/DVN/JGVF9A) resumable download of \texttt{books/fb/osm\_cellids/wiki\_ts} (200M uint64), MD5/SHA-256 verified, 8-byte count-header format handled, deterministic evenly-spaced subsampler (Yousef M.\ I.\ Shahata; \texttt{sosd\_provenance.md}). $\boxtimes$ Binary-search baseline (\texttt{std::lower\_bound} semantics) and TLX \texttt{btree\_multiset} B+-tree with exact rank translation and documented footprint accounting (Mohamed A.\ Abdullhamid). $\boxtimes$ Two-stage linear RMI: $B$ equal-count buckets, per-leaf least-squares models, exact $[min\_err,max\_err]$ windows, binary/linear last mile (Essam M.\ A.\ El-Magd). $\boxtimes$ PGM-index wrapper over pinned upstream \texttt{gvinciguerra/PGM-index@c6fcf3d} (TLX pinned \texttt{v0.6.1@b6af589}); runtime $\varepsilon$ dispatch, upstream \texttt{size\_in\_bytes()} accounting. $\boxtimes$ C++20 harness (\texttt{-O3 -DNDEBUG}): warmup~2, 7 repetitions, fresh build per repetition, one dataset in RAM at a time, existing+missing queries. $\boxtimes$ Python analysis: median/IQR summaries, paired Wilcoxon, log--log scaling fits, auto-generated tables/figures.
+$\boxtimes$ SOSD pipeline: Harvard Dataverse (doi:10.7910/DVN/JGVF9A) resumable download of \texttt{books}, \texttt{fb}, \texttt{osm\_cellids}, \texttt{wiki\_ts} (200M uint64), MD5/SHA-256 verified, 8-byte count-header format handled, deterministic evenly-spaced subsampler (Yousef M.\ I.\ Shahata; \texttt{sosd\_provenance.md}). $\boxtimes$ Binary-search baseline (\texttt{std::lower\_bound} semantics) and TLX \texttt{btree\_map} (key,rank) B+-tree with $O(1)$ rank and documented footprint accounting (Mohamed A.\ Abdullhamid). $\boxtimes$ Two-stage linear RMI: $B$ equal-count buckets, per-leaf least-squares models, exact $[min\_err,max\_err]$ windows, binary/linear last mile (Essam M.\ A.\ El-Magd). $\boxtimes$ PGM-index wrapper over pinned upstream \texttt{PGM-index@c6fcf3d3} (TLX pinned \texttt{v0.6.1@b6af589}); runtime $\varepsilon$ dispatch, upstream \texttt{size\_in\_bytes()} accounting. $\boxtimes$ C++20 harness (\texttt{-O3 -DNDEBUG}): warmup~2, 7 repetitions, fresh build per repetition, one dataset in RAM at a time, existing+missing queries. $\boxtimes$ Python analysis: median/IQR summaries, paired Wilcoxon, log--log scaling fits, auto-generated tables/figures.
 
 \section{Correctness (gate before timing)}
 Every configuration was checked against \texttt{std::lower\_bound} before any timing: adversarial edges (empty, singletons, duplicates, $0$, \texttt{UINT64\_MAX} neighbourhoods, missing interior keys) plus $\ge$1M random queries per dataset. Result: \textbf{100\% pass} --- 35,067,327 synthetic queries and 28,000,576 real SOSD queries (books/fb/osm $n{=}200{,}000{,}000$; wiki\_ts deduped to $90{,}437{,}011$), 0 failures, ASan/UBSan clean (\texttt{artifacts/proofs/correctness\_test.log}).
@@ -30,22 +31,22 @@ Protocol: tuning grids on seed-777 10M prefixes; headline numbers below on seed-
 \begin{tabular}{@{}llll@{}}
 \toprule
 \textbf{Dataset --- method} & \textbf{Latency (ns/q)} & \textbf{Bytes/key (index-only / total)} & \textbf{Build (ms)} \\ \midrule
-books --- binary / B+-tree & 426.4 / 1168.9 & 0.0000/8.0000 \quad 1.6587/9.6587 & 205.1 / 951.0 \\
-books --- RMI / PGM ($\varepsilon{=}64$) & 353.0 / 233.8 & 0.0066/8.0066 \quad 0.0065/8.0065 & 3801.6 / 621.2 \\
-fb --- binary / B+-tree & 439.1 / 1209.8 & 0.0000/8.0000 \quad 1.6587/9.6587 & 213.7 / 1054.6 \\
-fb --- RMI / PGM & 557.5 / 323.7 & 0.0066/8.0066 \quad 0.0426/8.0426 & 3806.2 / 784.1 \\
-osm\_cellids --- binary / B+-tree & 435.6 / 1212.0 & 0.0000/8.0000 \quad 1.6587/9.6587 & 198.2 / 1042.5 \\
-osm\_cellids --- RMI / PGM & 575.0 / 323.4 & 0.0066/8.0066 \quad 0.0269/8.0269 & 3847.1 / 762.3 \\
-wiki\_ts --- binary / B+-tree & 387.5 / 1031.7 & 0.0000/8.0000 \quad 1.6987/9.6987 & 93.9 / 287.1 \\
-wiki\_ts --- RMI / PGM & 293.4 / 249.5 & 0.0145/8.0145 \quad 0.0021/8.0021 & 1722.3 / 293.4 \\
+books --- binary / B+-tree & 421.9 / 701.8 & 0.0000/8.0000 \quad 10.5625/18.5625 & 194.8 / 2487.7 \\
+books --- RMI / PGM ($\varepsilon{=}64$) & 351.9 / 232.1 & 0.0066/8.0066 \quad 0.0065/8.0065 & 3808.1 / 617.3 \\
+fb --- binary / B+-tree & 420.7 / 702.6 & 0.0000/8.0000 \quad 10.5625/18.5625 & 191.8 / 2485.4 \\
+fb --- RMI / PGM & 550.5 / 320.0 & 0.0066/8.0066 \quad 0.0426/8.0426 & 3795.4 / 787.0 \\
+osm\_cellids --- binary / B+-tree & 436.7 / 702.8 & 0.0000/8.0000 \quad 10.5625/18.5625 & 198.9 / 2476.0 \\
+osm\_cellids --- RMI / PGM & 565.6 / 314.8 & 0.0066/8.0066 \quad 0.0269/8.0269 & 3800.2 / 767.5 \\
+wiki\_ts --- binary / B+-tree & 386.6 / 845.0 & 0.0000/8.0000 \quad 10.5625/18.5625 & 90.5 / 1283.8 \\
+wiki\_ts --- RMI / PGM & 298.8 / 321.5 & 0.0145/8.0145 \quad 0.0021/8.0021 & 1753.1 / 353.3 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-PGM-index ($\varepsilon{=}64$) is fastest on all four datasets (paired Wilcoxon vs.\ binary: median speedups 1.35--1.83$\times$, $W{=}0$, $p{=}0.0156$, $n{=}7$ pairs in each case --- the minimum attainable at $n{=}7$). The RMI beats binary search only on \texttt{books}/\texttt{wiki\_ts}; on \texttt{fb} and \texttt{osm\_cellids} it is slower (speedups 0.78$\times$/0.76$\times$, both $p{=}0.0156$), consistent with erratic CDFs --- osm's worst RMI bucket attains error 90,940 keys (\texttt{case\_studies.json}). Build break-even vs.\ binary search for PGM is 1.45M--5.03M queries depending on dataset; RMI build ($\approx$3.8~s at 200M) breaks even only on \texttt{books} (49.0M queries) and \texttt{wiki\_ts} (17.3M). A first interfered run (parallel compiles during timing, visibly bimodal osm binary-search repetitions) was preserved under \texttt{artifacts/proofs/run1\_interfered/} and superseded by the clean run above; rankings agree.
+PGM-index ($\varepsilon{=}64$) is fastest on books/fb/osm\_cellids and second on wiki\_ts (where RMI edges it, 298.8 vs 321.5~ns/q) while beating binary search everywhere (paired Wilcoxon median speedups 1.20--1.82$\times$; $W{=}0$, $p{=}0.0156$ on books/fb/osm; wiki\_ts $W{=}2$, $p{=}0.0469$; $n{=}7$ pairs). The RMI beats binary search only on \texttt{books}/\texttt{wiki\_ts}; on \texttt{fb} and \texttt{osm\_cellids} it is slower (speedups 0.76$\times$/0.77$\times$, both $p{=}0.0156$), consistent with erratic CDFs --- osm's worst RMI bucket attains error 90,940 keys (\texttt{case\_studies.json}). Build break-even vs.\ binary search for PGM is 2.23M--5.91M queries depending on dataset; RMI build ($\approx$3.8~s at 200M) breaks even only on \texttt{books} (51.7M queries) and \texttt{wiki\_ts} (18.9M; existing queries --- its missing-query advantage is not significant, $p{=}0.219$). A first interfered run (parallel compiles during timing, visibly bimodal osm binary-search repetitions) was preserved under \texttt{artifacts/proofs/\allowbreak{}run1\_interfered/} and superseded by the clean run above; rankings agree.
 
 \section{Sanity check vs.\ published numbers}
-Published SOSD/PGM/RMI trends~\cite{kraska2018rmi,ferragina2020pgm,marcus2020sosd} were extracted from primary sources into \texttt{artifacts/proofs/sanity\_check.md} (note: SOSD Table~2 is 32-bit \texttt{amzn} on a Xeon Gold 6230, so only orders of magnitude/trends transfer). Our trends agree directionally: learned indexes beat binary search/B-tree on smooth CDFs at small memory cost, and TLX B+-tree latency ($\approx$1.0--1.2~$\mu$s) is the slowest of the four everywhere, as in SOSD. Differences in constants are attributed to hardware (Ryzen~7 7435HS, 16~MiB L3) and to RMI bucketing/error windows, detailed in the proof file.
+Published SOSD/PGM/RMI trends~\cite{kraska2018rmi,ferragina2020pgm,marcus2020sosd} were extracted from primary sources into \texttt{sanity\_check.md} (in \texttt{artifacts/proofs/}) (note: SOSD Table~2 is 32-bit \texttt{amzn} on a Xeon Gold 6230, so only orders of magnitude/trends transfer). SOSD'21 Table~2 reports the B+-tree \emph{faster} than binary search there (482 vs.\ 742~ns/query). Our previous TLX wrapper was slower still ($\approx$1.0--1.2~$\mu$s) because of iterator-to-rank translation cost. The audited replacement --- a (key,rank) \texttt{btree\_map} with $O(1)$ rank --- halves that gap (702--845~ns/query here, still slower than binary search on this flat-array workload; see the table above) but does not reverse the direction, which we attribute to TLX node layout/pointer chasing rather than to B+-trees in principle. Differences in constants are attributed to hardware (Ryzen~7 7435HS, 16~MiB L3) and to RMI bucketing/error windows, detailed in the proof file.
 
 \section{Remaining plan}
 $\boxtimes$ Ablations (PGM $\varepsilon\in\{16,64,256\}$ frontier; RMI $B\in\{1024,16384,262144\}\times$last-mile) and power-of-10 scaling to full $N$ --- complete, in \texttt{results/}. Remaining before submission: final paper polish from artifacts only, 10-minute slides + defense sheet, one-command \texttt{reproduce.sh} verification run, citation audit sign-off (\texttt{citations\_audit.md}: 12 publications verified, three incorrect arXiv IDs from early notes corrected), and repository hygiene/tagging. Owners: Mohamed (harness/oracle), Essam (RMI/PGM ablations), Yousef (pipeline/statistics/figures); writing shared.

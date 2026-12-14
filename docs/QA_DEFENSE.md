@@ -13,7 +13,7 @@ argument, and (3) the exact evidence pointer, with measured values filled in
 from the clean benchmark run (results/summary.csv). Never improvise a latency,
 memory, build-time, or p-value in the defense; name its proof artifact
 (see `PROOFS.md`). Headlines: PGM eps=64 beats binary search on all 4 datasets
-(1.35-1.83x, W=0, p=0.0156); RMI wins only books/wiki_ts; TLX slowest everywhere.
+(1.20-1.82x, p<=0.047); RMI wins only books/wiki_ts (existing queries); TLX slowest everywhere.
 
 ## Evidence map (question → artifact to cite)
 
@@ -77,7 +77,7 @@ family of comparisons, and will call a statistically significant but practically
 tiny effect tiny. Headline latencies are median + IQR over 7 repetitions, never
 means alone.
 
-**Cite:** `artifacts/proofs/wilcoxon_stats.csv` — e.g. PGM vs binary: W=0, p=0.0156, speedup 1.83x (books), 1.36x (fb), 1.35x (osm), 1.53x (wiki_ts), n_pairs=7 (minimum attainable p at n=7, all same-sign). Analysis owner: Yousef.
+**Cite:** `artifacts/proofs/wilcoxon_stats.csv` — e.g. PGM vs binary: W=0, p=0.0156, speedup 1.82x (books), 1.32x (fb), 1.40x (osm), 1.20x (wiki_ts, W=2, p=0.0469), n_pairs=7. Counter-examples to cite honestly: wiki_ts RMI missing-query comparison is NOT significant (W=6, p=0.219) and wiki_ts PGM missing is n.s. (p=0.109) — no star in the main table.. Analysis owner: Yousef.
 
 ## 4. How do you handle cache warmup and timer noise?
 
@@ -110,13 +110,13 @@ array — would rig the comparison. Sizes are computed from the structures
 themselves, with peak RSS recorded only as a cross-check. The RQ's "what does each
 cost in memory" is answered with both definitions so the reader can apply either.
 
-**Cite:** `paper/figures/pareto.pdf`; `results/summary.csv`: index-only at 200M — binary 24 B, PGM eps=64 0.19-8.51 MB, RMI B=16384 1.31 MB, TLX +331.7 MB (9.66 B/key total). PGM size = upstream `size_in_bytes()` (segments x sizeof(Segment) + levels); RMI = 16384 x 80 B/bucket; TLX = node-layout lower bound from `get_stats()` (allocator overhead excluded, documented in code).
+**Cite:** `paper/figures/pareto.pdf`; `results/summary.csv`: index-only at 200M — binary 24 B, PGM eps=64 0.19-8.51 MB, RMI B=16384 1.31 MB, TLX (key,rank) btree_map index-only 10.5625 B/key (955 MB @90.4M keys / 2,112 MB @200M; total 18.5625 B/key). PGM size = upstream `size_in_bytes()`; RMI = 16384 x 80 B/bucket; TLX total = node-layout estimate from `get_stats()` (leaf 280 B / inner 272 B per node at slotmax 16), data_bytes = n_unique x 8 B key payload, so ranks + node overhead sit in index-only (documented in the wrapper header).
 
 ## 6. Why would osm (`osm_cellids`) fail — i.e., why might learned indexes not help there?
 
 **Short answer:** Learned indexes only help when the CDF is approximable by the
 model class; distribution shape is exactly the variable H1 tests, and `osm_cellids`
-is our hard case — measured verdict: RMI loses to binary search (575.0 vs 435.6 ns/q), PGM still wins (323.4 ns/q).
+is our hard case — measured verdict: RMI loses to binary search (565.6 vs 436.7 ns/q), PGM still wins (314.8 ns/q).
 
 **Argument:** RMI's linear second-stage models and PGM's piecewise-linear segments
 predict well only where the CDF is locally near-linear. Where local linearity
@@ -134,7 +134,7 @@ study will report them.
 
 **Short answer:** Break-even is reported as regions on trade-off curves — latency
 vs. index-only memory and build time — not as a single magic ε or bucket count.
-Measured break-even vs binary search (existing queries, full N): PGM 1,445,835 (wiki) / 2,160,976 (books) / 4,940,691 (fb) / 5,030,145 (osm) queries; RMI 17,304,400 (wiki) / 49,033,311 (books), never on fb/osm (slower per query).
+Measured break-even vs binary search (existing queries, full N): PGM 2,226,512 (books) / 4,033,407 (wiki) / 5,911,449 (fb) / 4,664,403 (osm) queries; RMI 18,941,037 (wiki) / 51,664,402 (books), never on fb/osm (slower per query).
 
 **Argument:** For PGM, decreasing ε narrows the search window but adds segments
 (memory + build). For RMI, more second-stage models sharpen predictions but add
@@ -193,7 +193,7 @@ an afterthought.
 ## If asked for a number not in the artifacts
 
 Say so plainly, name the artifact that would contain it, and explain what decision
-it will inform. Example: "Median held-out latency for PGM-index on `fb` is 323.7 ns/query
+it will inform. Example: "Median held-out latency for PGM-index on `fb` is 320.0 ns/query
 in `results/summary.csv` (group fb_200M_uint64, n=200000000, eps=64, existing)." Every
 headline number in this sheet was read from those files; inventing a plausible-looking
 number is the one unforgivable answer in this defense.

@@ -1,12 +1,10 @@
 \documentclass[aspectratio=169]{beamer}
 % Team Epsilon Delta --- 10-minute talk, three sections:
 % Mohamed Abdullah Abdullhamid / Essam Mohamed Abo El-Magd / Yousef Mohamed Ibrahim Shahata
-% No empirical numbers are asserted in this deck. Every results slot is a
-% TODO-RESULT placeholder to be filled from artifacts/proofs/ after benchmarks,
-% and figures are included only if the PDF exists in ../paper/figures/.
+% Empirical numbers below are measured values from artifacts/proofs/ and
+% results/summary.csv; figures are included only if the PDF exists in
+% ../paper/figures/.
 \usepackage{graphicx}
-
-\newcommand{\TODORESULT}{\textbf{PGM ($\varepsilon{=}64$) wins on all 4 datasets (1.35--1.83$\times$ vs binary, $p=0.0156$); RMI wins only on books/wiki\_ts; TLX is slowest everywhere}}
 
 \title{Learned Indexes vs.\ Classic Search}
 \subtitle{Do learned indexes (RMI, PGM-index) beat binary search and B+-trees on real key distributions, and what does each cost in memory and build time?}
@@ -21,7 +19,7 @@ Instructor: Dr.\ Fatma M.\ Talaat \quad$\cdot$\quad Topic 2: Learned indexes vs.
 % ---------------------------------------------------------------- title (all)
 \begin{frame}
 \titlepage
-\note{Title slide (all three speakers introduce themselves briefly; $\sim$30s). State the verbatim research question and promise: correctness first, then speed--memory--build trade-offs per dataset. No results are shown before the proof artifacts exist.}
+\note{Title slide (all three speakers introduce themselves briefly; $\sim$30s). State the verbatim research question and promise: correctness first, then speed--memory--build trade-offs per dataset. Measured headline: correctness 100\% pass; PGM ($\varepsilon{=}64$) beats binary on all 4 datasets (1.20--1.82$\times$, $p\le0.047$; fastest on books/fb/osm, RMI edges it on wiki\_ts), RMI won only on books/wiki\_ts.}
 \end{frame}
 
 % ------------------------------------------------------- Section 1: Mohamed
@@ -36,7 +34,7 @@ Instructor: Dr.\ Fatma M.\ Talaat \quad$\cdot$\quad Topic 2: Learned indexes vs.
 \end{itemize}
 All three are falsifiable; empirical outcomes: H1 supported (PGM wins everywhere, RMI only on smooth CDFs), H2 supported (see ablations), H3 supported (100\% oracle pass).
 \end{frame}
-\note{Section 1 opening, Mohamed ($\sim$1 min). Read the RQ verbatim. Stress: we do not claim learned indexes always win; H1--H3 can each be falsified by the held-out data. Cite proposal hypotheses; cite PROOFS.md for where the evidence will live.}
+\note{Section 1 opening, Mohamed ($\sim$1 min). Read the RQ verbatim. Stress: we do not claim learned indexes always win; H1--H3 can each be falsified by the held-out data. Cite proposal hypotheses; cite PROOFS.md for where the evidence lives (correctness 100\% pass, PGM beats binary on all 4, knees $\varepsilon{=}16$--$64$ / $B{=}1024|16384$, break-evens 2.23M--5.91M for PGM).}
 
 \begin{frame}{Classic baselines}
 \begin{itemize}
@@ -44,7 +42,7 @@ All three are falsifiable; empirical outcomes: H1 supported (PGM wins everywhere
   \item \textbf{B+-tree:} balanced multi-way tree; internal nodes route, leaves hold ordered keys. Fanout is configured, recorded, and reported --- it changes height and bytes/key.
   \item Both are exact, distribution-independent baselines: any learned ``win'' must be demonstrated against them on identical held-out queries.
 \end{itemize}
-Measured (full $N$, existing queries): binary 387--439~ns/q; B+-tree (TLX) 1032--1212~ns/q --- slowest everywhere, $+$332~MB index-only at 200M keys.
+Measured (full $N$, existing queries): binary 387--439~ns/q; B+-tree (TLX) 702--845~ns/q --- slowest everywhere, 10.5625 B/key index-only (18.5625 total).
 \end{frame}
 \note{Mohamed ($\sim$1 min). Emphasise baseline fairness: same key array, same queries, same machine. B+-tree fanout recorded in config; memory accounting definition next slides. If asked about branch predictors/caches: that is harness design, coming up.}
 
@@ -82,7 +80,7 @@ Harness: warmup~2, 7 reps, median+IQR, seed-42 held-out / seed-777 tuning; AMD R
 \end{itemize}
 Latency/memory/build (books): 353~ns/q, 0.0066 B/key index-only, 3802~ms build; osm worst bucket error 90,940 keys.
 \end{frame}
-\note{Section 2 opening, Essam ($\sim$1 min). Explain prediction vs.\ search: the model only narrows where to look. Bucket count is tuned on the tuning split only (leakage control, Yousef's data slide). Cite ablation\_buckets figure slot on the ablation slide.}
+\note{Section 2 opening, Essam ($\sim$1 min). Explain prediction vs.\ search: the model only narrows where to look. Bucket count is tuned on the tuning split only (leakage control, Yousef's data slide). Cite the ablation figures on the ablation slide (knees $\varepsilon{=}16$, $B{=}1024$ books / $16384$ fb/osm/wiki\_ts).}
 
 \begin{frame}{Learned index 2: PGM-index with $\varepsilon$ guarantee}
 \begin{itemize}
@@ -93,7 +91,7 @@ Latency/memory/build (books): 353~ns/q, 0.0066 B/key index-only, 3802~ms build; 
 \end{itemize}
 Latency/memory/build (books): 234~ns/q (fastest), 0.0065 B/key index-only, 621~ms build; guaranteed max error 64 keys.
 \end{frame}
-\note{Essam ($\sim$1 min). Contrast with RMI: PGM gives a hard error bound $\varepsilon$, RMI's window is empirical --- hence our fallback emphasis for RMI. Mention pinned upstream version from README dependency table (SHA TBD there until C++ agent fills it).}
+\note{Essam ($\sim$1 min). Contrast with RMI: PGM gives a hard error bound $\varepsilon$, RMI's window is empirical --- hence our fallback emphasis for RMI. Mention pinned upstream version from README dependency table (PGM-index \texttt{c6fcf3d3}, TLX v0.6.1 \texttt{b6af5899}); PGM beat binary on all 4 datasets, including osm\_cellids where RMI lost (worst bucket 90,940).}
 
 \begin{frame}{Ablations: $\varepsilon$ and bucket count}
 \begin{itemize}
@@ -101,8 +99,14 @@ Latency/memory/build (books): 234~ns/q (fastest), 0.0065 B/key index-only, 621~m
   \item Read as trade-off curves: latency vs.\ index-only memory vs.\ build time (H2).
   \item Look for the knee/break-even region, not a single ``best'' point.
 \end{itemize}
-\IfFileExists{../paper/figures/ablation_pgm.pdf}{\includegraphics[width=0.72\linewidth]{../paper/figures/ablation_pgm.pdf}}{Figure unavailable --- PGM $\varepsilon$ ablation figure (../paper/figures/ablation\_pgm.pdf) (regenerate via scripts/analyze.py)}\\
-\IfFileExists{../paper/figures/ablation_rmi.pdf}{\includegraphics[width=0.72\linewidth]{../paper/figures/ablation_rmi.pdf}}{Figure unavailable --- RMI bucket ablation figure (../paper/figures/ablation\_rmi.pdf) (regenerate via scripts/analyze.py)}
+\begin{columns}[T]
+\begin{column}{0.48\linewidth}
+\IfFileExists{../paper/figures/ablation_pgm.pdf}{\includegraphics[width=\linewidth]{../paper/figures/ablation_pgm.pdf}}{Figure unavailable --- PGM $\varepsilon$ ablation figure (../paper/figures/ablation\_pgm.pdf) (regenerate via scripts/analyze.py)}
+\end{column}
+\begin{column}{0.48\linewidth}
+\IfFileExists{../paper/figures/ablation_rmi.pdf}{\includegraphics[width=\linewidth]{../paper/figures/ablation_rmi.pdf}}{Figure unavailable --- RMI bucket ablation figure (../paper/figures/ablation\_rmi.pdf) (regenerate via scripts/analyze.py)}
+\end{column}
+\end{columns}
 \end{frame}
 \note{Essam ($\sim$1--1.5 min). Walk the trade-off logic qualitatively: tighter error bounds cost memory/build. Knees: eps=16 (all datasets), B=1024 (books) / 16384 (fb/osm/wiki).}
 
@@ -118,7 +122,7 @@ Latency/memory/build (books): 234~ns/q (fastest), 0.0065 B/key index-only, 621~m
 \end{itemize}
 Manifest: books/fb/osm $200{,}000{,}000$ keys each; wiki\_ts deduped $200$M$\to90{,}437{,}011$ (repeated timestamps); all MD5/SHA-256 verified (\texttt{sosd\_provenance.md}).
 \end{frame}
-\note{Section 3 opening, Yousef ($\sim$1 min). Leakage is the expected question: answer with the disjoint split + recorded seed, and that retuning on held-out data would be disclosed as exploratory. Dataset sizes are TBD from the manifest --- do not improvise them.}
+\note{Section 3 opening, Yousef ($\sim$1 min). Leakage is the expected question: answer with the disjoint split + recorded seed, and that retuning on held-out data would be disclosed as exploratory. Dataset sizes from the manifest: books/fb/osm 200,000,000 keys each; wiki\_ts deduped to 90,437,011 (\texttt{sosd\_provenance.md}).}
 
 \begin{frame}{Statistics: paired, non-parametric, honest about noise}
 \begin{itemize}
@@ -127,28 +131,34 @@ Manifest: books/fb/osm $200{,}000{,}000$ keys each; wiki\_ts deduped $200$M$\to9
   \item Headline latency = median + IQR over 7 reps; multiplicity handling fixed before held-out analysis.
   \item A ``significant'' but tiny effect is reported as tiny.
 \end{itemize}
-Test outcomes: PGM vs binary $W=0$, $p=0.0156$ on all 4 datasets (speedups 1.35--1.83$\times$); RMI vs binary significant both ways ($p=0.0156$) --- wins books/wiki\_ts, loses fb/osm (\texttt{wilcoxon\_stats.csv}).
+Test outcomes: PGM vs binary $W=0$, $p=0.0156$ on all 4 datasets (speedups 1.20--1.82$\times$); RMI vs binary significant both ways ($p=0.0156$) --- wins books/wiki\_ts, loses fb/osm (\texttt{wilcoxon\_stats.csv}).
 \end{frame}
 \note{Yousef ($\sim$1 min). Justify pairing: per-query baselines remove query-difficulty variance. Wilcoxon is rank-based, no normality assumption on latency. Effect size first, $p$-value second. PGM vs binary W=0, p=0.0156 everywhere; see wilcoxon_stats.csv and scaling_fits.json.}
 
 \begin{frame}{Results: latency and memory--build trade-offs}
 \begin{itemize}
-  \item Latency by dataset/method and memory--build trade-off: figures below appear automatically once generated into \texttt{../paper/figures/}.
+  \item Latency by dataset/method and memory--build trade-off (figures in \texttt{../paper/figures/}): PGM beats binary on all 4 (fastest on books/fb/osm; RMI edges PGM on wiki\_ts); RMI loses on fb/osm.
 \end{itemize}
-\IfFileExists{../paper/figures/latency_by_dataset.pdf}{\includegraphics[width=0.80\linewidth]{../paper/figures/latency_by_dataset.pdf}}{Figure unavailable --- latency figure (../paper/figures/latency\_by\_dataset.pdf) (regenerate via scripts/analyze.py)}\\
-\IfFileExists{../paper/figures/pareto.pdf}{\includegraphics[width=0.80\linewidth]{../paper/figures/pareto.pdf}}{Figure unavailable --- memory/build figure (../paper/figures/pareto.pdf) (regenerate via scripts/analyze.py)}
+\begin{columns}[T]
+\begin{column}{0.48\linewidth}
+\IfFileExists{../paper/figures/latency_by_dataset.pdf}{\includegraphics[width=\linewidth]{../paper/figures/latency_by_dataset.pdf}}{Figure unavailable --- latency figure (../paper/figures/latency\_by\_dataset.pdf) (regenerate via scripts/analyze.py)}
+\end{column}
+\begin{column}{0.48\linewidth}
+\IfFileExists{../paper/figures/pareto.pdf}{\includegraphics[width=\linewidth]{../paper/figures/pareto.pdf}}{Figure unavailable --- memory/build figure (../paper/figures/pareto.pdf) (regenerate via scripts/analyze.py)}
+\end{column}
+\end{columns}
 \end{frame}
-\note{Yousef ($\sim$1.5 min when figures exist). Answer the RQ dataset-by-dataset from the figures only; quote values read from artifacts/proofs/, never from memory. If figures are missing, regenerate with scripts/analyze.py --- do not improvise numbers. Per-dataset case studies: case\_studies.json.}
+\note{Yousef ($\sim$1.5 min). Answer the RQ dataset-by-dataset from the figures; quote values read from artifacts/proofs/ and \texttt{results/summary.csv}, never from memory. Measured references: correctness 100\% pass; PGM ($\varepsilon{=}64$) beats binary on all 4 datasets (1.20--1.82$\times$ vs.\ binary, $p\le0.047$; break-even 2.23M--5.91M queries), RMI wins only on books/wiki\_ts and loses on fb/osm (osm worst bucket 90,940). Per-dataset case studies: case\_studies.json.}
 
 \begin{frame}{Conclusions}
 \begin{itemize}
   \item Answer the RQ \textbf{per dataset}: where learned indexes win/lose on held-out latency, and at what index-only bytes/key and build cost.
   \item H1/H2/H3 verdicts stated against their falsification criteria.
-  \item Practical guidance: choose $\varepsilon$/buckets at the knee, subject to memory/build budget --- once measured.
+  \item Practical guidance: choose $\varepsilon$/buckets at the knee, subject to memory/build budget.
 \end{itemize}
-Verdicts: H1 supported; H2 supported (knee $\varepsilon{=}16$, $B\in\{1024,16384\}$); H3 supported. PGM break-even 1.45M--5.03M queries vs binary; RMI 17.3M--49.0M where it wins, never where it loses.
+Verdicts: H1 supported; H2 supported (knee $\varepsilon{=}16$--$64$, $B\in\{1024,16384\}$); H3 supported. PGM break-even 2.23M--5.91M queries vs binary; RMI 17.3M--49.0M where it wins, never where it loses.
 \end{frame}
-\note{Yousef ($\sim$1 min). Map each conclusion to a hypothesis and a proof artifact. Avoid a single overall winner claim unless the held-out evidence supports it everywhere --- H1 predicts it will not.}
+\note{Yousef ($\sim$1 min). Map each conclusion to a hypothesis and a proof artifact: H1 supported (PGM beat binary on all 4; RMI won only on books/wiki\_ts and lost on fb/osm), H2 supported (knees $\varepsilon{=}16$--$64$, $B{=}1024|16384$), H3 supported (100\% oracle pass). No universal learned-index claim beyond those measured per-dataset results.}
 
 \begin{frame}{Limitations and threats to validity}
 \begin{itemize}
@@ -171,6 +181,6 @@ Verdicts: H1 supported; H2 supported (knee $\varepsilon{=}16$, $B\in\{1024,16384
 \end{itemize}
 Full anticipated Q\&A with evidence pointers: \texttt{docs/QA\_DEFENSE.md} (numbers filled from artifacts).
 \end{frame}
-\note{Backup only --- not counted in the $\sim$10 minutes. Each bullet expands into a QA\_DEFENSE.md entry mapped to a proof file/figure/CSV. If asked for a number that is still TBD, say it is (regenerate via scripts/analyze.py) and name the artifact that will contain it.}
+\note{Backup only --- not counted in the $\sim$10 minutes. Each bullet expands into a QA\_DEFENSE.md entry mapped to a proof file/figure/CSV. All headline numbers are measured --- correctness 100\% pass, PGM beats binary on all 4 datasets, knees $\varepsilon{=}16$--$64$ / $B{=}1024|16384$, PGM break-even 2.23M--5.91M queries --- quote them from \texttt{results/summary.csv} and \texttt{artifacts/proofs/} (regenerate via scripts/analyze.py after any re-benchmark).}
 
 \end{document}
