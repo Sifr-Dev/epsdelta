@@ -39,8 +39,16 @@ set(EPSDELTA_PGM_TAG "c6fcf3d34e55eb0061b01e2f49dfcbdb711f1407") # HEAD, no tags
 set(EPSDELTA_TLX_REPO "https://github.com/tlx/tlx.git")
 set(EPSDELTA_TLX_TAG "b6af589954fafd334f2f373b057a8886e1c6abc8") # v0.6.1 (peeled)
 
-set(EPSDELTA_RETRY_HELPER "/home/sifr/.config/opencode/bin/retry"
-    CACHE FILEPATH "Transient-failure retry helper used for dependency clones")
+if(DEFINED ENV{EPSDELTA_RETRY_HELPER})
+    set(EPSDELTA_RETRY_HELPER "$ENV{EPSDELTA_RETRY_HELPER}"
+        CACHE FILEPATH "Transient-failure retry helper used for dependency clones" FORCE)
+elseif(EXISTS "/home/sifr/.config/opencode/bin/retry")
+    set(EPSDELTA_RETRY_HELPER "/home/sifr/.config/opencode/bin/retry"
+        CACHE FILEPATH "Transient-failure retry helper used for dependency clones")
+else()
+    set(EPSDELTA_RETRY_HELPER ""
+        CACHE FILEPATH "Transient-failure retry helper used for dependency clones")
+endif()
 
 # epsdelta_try_seed_fetch(<name> <repo> <tag> <out_ok>)
 # Populates ${CMAKE_BINARY_DIR}/_deps/<name>-src at the pinned tag, or sets

@@ -54,3 +54,7 @@ Thumbs.db
 core
 core.*
 *.vtc
+
+# Regenerable per-dataset case dumps (merged proof in artifacts/proofs/case_studies.json)
+results/case_*.json
+results/case_studies_raw.json
