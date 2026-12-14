@@ -6,79 +6,96 @@
 
 #include "index.hpp"
 
-#include <algorithm>
 #include <cstddef>
 #include <cstdint>
-#include <iterator>
-#include <limits>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 #if EPSDELTA_HAVE_TLX
-#include "tlx/container/btree_multiset.hpp"
+#include "tlx/container/btree_map.hpp"
 #endif
 
 namespace epsdelta {
 
-// Wrapper around TLX's B+ tree (tlx/container/btree_multiset.hpp, pinned
-// v0.6.1). We use btree_multiset rather than btree_set so duplicate keys keep
-// their ranks: a set would silently collapse duplicates and its lower_bound
-// rank would no longer match std::lower_bound on the input array.
+// Wrapper around TLX's B+ tree (tlx/container/btree_map.hpp, pinned
+// v0.6.1) storing one (key, rank) pair per DISTINCT key in the input.
 //
-// Rank translation problem: TLX iterators expose only (leaf, slot) -- there
-// is no O(log n) rank/distance operation, and std::distance(begin, it) is a
-// linear leaf walk. Returning an iterator's rank is however the IIndex
-// contract, so build() additionally snapshots one sampled key per block of
-// kBlockSize consecutive keys (the "rank table"). lower_bound() then:
-//   1. it = tree.lower_bound(key)                    (genuine B+ tree search)
-//   2. succ = *it; locate succ's block via the sampled keys (binary search)
-//   3. walk *backwards* from it to the block's first key (at most kBlockSize
-//      steps) -- that key's first occurrence is exactly the block start
-//      whenever the block boundary is not a duplicate boundary.
-// If the block boundary falls inside a duplicate run, step 3 would start
-// before the block, so we fall back to the exact (linear) std::distance.
-// Duplicate-heavy inputs are handled correctly; unique sorted benchmark
-// data (SOSD) never takes the fallback. All rank-table memory is charged to
-// this index's size_bytes().
+// Why btree_map with dedup, not btree_multimap: btree_multimap does exist
+// in the pinned TLX and its bulk_load() copies the input range into leaves
+// sequentially, so in this build ranks of equal keys would in fact stay in
+// input order. But TLX itself does not guarantee that ordering for
+// duplicate keys (btree_multimap.hpp, operator== comment: "Beware of the
+// random ordering of duplicate keys"), and correctness on duplicate-heavy
+// inputs (all-same keys, long duplicate runs) is mandatory here. Keeping
+// only the FIRST rank per key in a btree_map is exact by construction --
+// lower_bound() never depends on TLX's ordering of equal keys -- and it
+// also stores strictly less for duplicate-heavy inputs. The pair vector
+// used for bulk_load is transient build scratch, freed by build().
 //
-// Footprint estimate: TLX exposes get_stats() (leaf/inner-node counts) but
-// no byte size. estimated_tree_bytes() mirrors the pinned upstream node
-// layouts with the public slot-count constants (leaf_slotmax/inner_slotmax):
-//   leaf  ~= padded node header + prev/next leaf pointers
-//            + leaf_slotmax * sizeof(key)
-//   inner ~= padded node header + inner_slotmax * sizeof(key)
-//            + (inner_slotmax+1) * sizeof(void*)
-// This is a documented lower-bound estimate: per-node allocator metadata and
-// malloc rounding are excluded (nodes are individually heap-allocated).
-// total_bytes() = estimated tree bytes + rank-table bytes;
-// data_bytes()  = logical key payload n*sizeof(uint64_t) (the tree itself is
-// the primary storage -- no separate sorted array is kept);
-// size_bytes()  = total_bytes() - data_bytes() (index-only overhead).
+// Rank translation is O(1) after the tree search: build() bulk-loads the
+// deduped (key, first_rank) pairs sorted by key (input is sorted
+// non-decreasing, so first occurrences appear in key order), and
+// lower_bound() is
+//   it = tree.lower_bound(key); return it == end ? n : it->second;
+// Correctness for missing keys: the successor distinct key's stored rank
+// is its first occurrence in the original input, which is exactly
+// std::lower_bound's answer. For a present key the unique stored pair
+// holds its first occurrence rank. Empty input returns 0; there is no
+// sentinel key, so UINT64_MAX keys/queries need no special casing.
+//
+// Memory accounting (honest; TLX exposes get_stats() leaf/inner counts
+// but no byte size, so estimated_tree_bytes() mirrors the pinned upstream
+// node layouts with the public slot-count constants):
+//   leaf_node_bytes  ~= padded node header (2 x unsigned short aligned to
+//                       pointer alignment) + prev/next leaf pointers
+//                       + leaf_slotmax * sizeof(pair<uint64_t,uint64_t>)
+//   inner_node_bytes ~= padded node header
+//                       + inner_slotmax * sizeof(uint64_t)   (slot keys)
+//                       + (inner_slotmax+1) * sizeof(void*)  (children)
+//   total_bytes()    = estimated_tree_bytes()
+//                    = leaves * leaf_node_bytes
+//                      + inner_nodes * inner_node_bytes   (via get_stats())
+//                    i.e. the full estimated node footprint: stored keys,
+//                    stored ranks, child/leaf pointers and the unused
+//                    slack inside partially filled nodes. Per-node
+//                    allocator metadata / malloc rounding are excluded
+//                    (documented lower-bound estimate; nodes are
+//                    individually heap-allocated).
+//   data_bytes()     = n_unique * sizeof(uint64_t)
+//                    the primary key payload concept: one 8-byte key per
+//                    distinct key stored in the leaves.
+//   size_bytes()     = total_bytes() - data_bytes()
+//                    index-only overhead beyond the key payload. This
+//                    therefore INCLUDES the stored rank values
+//                    (n_unique * sizeof(uint64_t)) in addition to node
+//                    headers, pointers and slack: ranks are charged to
+//                    index overhead, not to the key payload.
+//   element_count()  = n, the original input size (including duplicates).
 class TlxBTreeWrapper final : public IIndex {
 public:
-    static constexpr std::size_t kBlockSize = 32;
-
     TlxBTreeWrapper() = default;
 
     void build(const std::vector<std::uint64_t>& data) override {
 #if EPSDELTA_HAVE_TLX
         tree_.clear();
-        block_firsts_.clear();
-        block_boundary_dup_.clear();
         n_ = data.size();
-        if (!data.empty()) {
-            tree_.bulk_load(data.begin(), data.end());
-        }
-        // Snapshot sampled keys (and duplicate-boundary flags) in one pass.
-        std::uint64_t prev_key = 0;
-        std::size_t rank = 0;
-        for (auto it = tree_.begin(); it != tree_.end(); ++it, ++rank) {
-            if (rank % kBlockSize == 0) {
-                block_firsts_.push_back(*it);
-                block_boundary_dup_.push_back(rank > 0 && *it == prev_key);
+        n_unique_ = 0;
+        for (std::size_t i = 0; i < data.size(); ++i) {
+            if (i == 0 || data[i] != data[i - 1]) {
+                ++n_unique_;
             }
-            prev_key = *it;
+        }
+        if (n_unique_ > 0) {
+            std::vector<std::pair<std::uint64_t, std::uint64_t>> pairs;
+            pairs.reserve(n_unique_);
+            for (std::size_t i = 0; i < data.size(); ++i) {
+                if (i == 0 || data[i] != data[i - 1]) {
+                    pairs.emplace_back(data[i], static_cast<std::uint64_t>(i));
+                }
+            }
+            tree_.bulk_load(pairs.begin(), pairs.end());
         }
 #else
         (void)data;
@@ -89,43 +106,8 @@ public:
 
     std::size_t lower_bound(std::uint64_t key) const override {
 #if EPSDELTA_HAVE_TLX
-        if (n_ == 0) {
-            return 0;
-        }
         auto it = tree_.lower_bound(key);
-        if (it == tree_.end()) {
-            return n_;
-        }
-        const std::uint64_t succ = *it;
-        std::size_t idx = static_cast<std::size_t>(
-                              std::upper_bound(block_firsts_.begin(), block_firsts_.end(), succ) -
-                              block_firsts_.begin());
-        if (idx == 0) {
-            idx = 1; // succ >= first sampled key always; defensive only
-        }
-        --idx;
-        if (block_boundary_dup_[idx]) {
-            return rank_by_distance(it);
-        }
-        // Walk back over the contiguous run of elements >= this block's
-        // first key. With a duplicate-clean boundary that run starts exactly
-        // at the block start (rank idx*kBlockSize), even if the first key
-        // itself repeats inside the block.
-        auto cur = it;
-        std::size_t steps = 0;
-        while (cur != tree_.begin()) {
-            auto prev = cur;
-            --prev;
-            if (*prev < block_firsts_[idx]) {
-                break;
-            }
-            cur = prev;
-            ++steps;
-            if (steps > kBlockSize) {
-                return rank_by_distance(it);
-            }
-        }
-        return idx * kBlockSize + steps;
+        return it == tree_.end() ? n_ : static_cast<std::size_t>(it->second);
 #else
         (void)key;
         throw std::runtime_error("TlxBTreeWrapper: TLX not available");
@@ -136,24 +118,28 @@ public:
 #if EPSDELTA_HAVE_TLX
         const std::size_t total = total_bytes();
         const std::size_t payload = data_bytes();
-        return total > payload ? total - payload : total;
+        return total > payload ? total - payload : 0;
 #else
         return 0;
 #endif
     }
-    std::size_t data_bytes() const override { return n_ * sizeof(std::uint64_t); }
+    // One 8-byte key per distinct key (see header comment).
+    std::size_t data_bytes() const override {
+        return n_unique_ * sizeof(std::uint64_t);
+    }
     std::size_t element_count() const override { return n_; }
-    std::string name() const override { return "TlxBTree"; }
+    std::string name() const override { return "tlx_btree"; }
 
     std::size_t total_bytes() const override {
 #if EPSDELTA_HAVE_TLX
-        return estimated_tree_bytes() + snapshot_bytes();
+        return estimated_tree_bytes();
 #else
         return 0;
 #endif
     }
 
     // Accessors for reporting / case studies.
+    std::size_t unique_count() const { return n_unique_; }
     std::size_t leaf_count() const {
 #if EPSDELTA_HAVE_TLX
         return static_cast<std::size_t>(tree_.get_stats().leaves);
@@ -168,10 +154,6 @@ public:
         return 0;
 #endif
     }
-    std::size_t snapshot_bytes() const {
-        return block_firsts_.capacity() * sizeof(std::uint64_t) +
-               block_boundary_dup_.capacity() * sizeof(char);
-    }
     std::size_t estimated_tree_bytes() const {
 #if EPSDELTA_HAVE_TLX
         const auto stats = tree_.get_stats();
@@ -184,11 +166,7 @@ public:
 
 private:
 #if EPSDELTA_HAVE_TLX
-    using Tree = tlx::btree_multiset<std::uint64_t>;
-
-    std::size_t rank_by_distance(const typename Tree::const_iterator& it) const {
-        return static_cast<std::size_t>(std::distance(tree_.begin(), it));
-    }
+    using Tree = tlx::btree_map<std::uint64_t, std::uint64_t>;
 
     static constexpr std::size_t align_up(std::size_t v, std::size_t a) {
         return ((v + a - 1) / a) * a;
@@ -199,7 +177,8 @@ private:
     }
     static constexpr std::size_t leaf_node_bytes() {
         return node_header_bytes() + 2 * sizeof(void*) +
-               static_cast<std::size_t>(Tree::leaf_slotmax) * sizeof(std::uint64_t);
+               static_cast<std::size_t>(Tree::leaf_slotmax) *
+                   sizeof(typename Tree::value_type);
     }
     static constexpr std::size_t inner_node_bytes() {
         return node_header_bytes() +
@@ -209,9 +188,8 @@ private:
 
     Tree tree_;
 #endif
-    std::vector<std::uint64_t> block_firsts_;
-    std::vector<char> block_boundary_dup_;
     std::size_t n_ = 0;
+    std::size_t n_unique_ = 0;
 };
 
 } // namespace epsdelta
