@@ -1,0 +1,53 @@
+# Raw data (never commit SOSD datasets)
+data/*
+!data/.gitkeep
+
+# Build artifacts
+build/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+epsdelta_benchmark
+epsdelta_correctness
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# LaTeX auxiliary
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.toc
+*.nav
+*.snm
+*.synctex.gz
+*.xdv
+*.pdfsync
+*.run.xml
+*.bcf
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Misc caches
+.cache/
+*.part
+*.download
+core
+core.*
