@@ -162,6 +162,27 @@ def sig_marker(p) -> str:
     return ""
 
 
+def sig_direction_marker(p, median_a, median_b) -> str:
+    """Directional significance marker vs the binary baseline.
+
+    ``$^*$`` = significantly faster than binary (two-sided p<0.05 and
+    median_a lower); ``$^\\dagger$`` = significantly slower (p<0.05 and
+    median_a higher); '' otherwise -- in particular never a marker when
+    p>=0.05 or the medians are unavailable/equal.
+    """
+    try:
+        pf = float(p)
+        a = float(median_a)
+        b = float(median_b)
+    except (TypeError, ValueError):
+        return ""
+    if math.isnan(pf) or math.isnan(a) or math.isnan(b):
+        return ""
+    if pf >= 0.05 or a == b:
+        return ""
+    return r"$^*$" if a < b else r"$^\dagger$"
+
+
 def parse_param(text, patterns):
     """First float matched by any regex in *patterns*, else None."""
     if text is None:
@@ -184,6 +205,53 @@ PGM_EPS_PATTERNS = [
 RMI_MODEL_PATTERNS = [
     r"(?:second.?stage|stage2|buckets?|models?|n_?models?|k)\s*[=:_-]?\s*([0-9]+)",
 ]
+
+
+def short_dataset(s) -> str:
+    """Short paper label for a dataset file stem (books/fb/osm/wiki_ts)."""
+    name = str(s or "")
+    low = name.lower()
+    if low.startswith("books"):
+        return "books"
+    if low.startswith("fb"):
+        return "fb"
+    if low.startswith("osm"):
+        return "osm"
+    if low.startswith("wiki"):
+        return "wiki_ts"
+    name = re.sub(r"_(?:\d+[MKGB]_)?uint(?:32|64)$", "", name, flags=re.IGNORECASE)
+    name = re.sub(r"_200M$", "", name, flags=re.IGNORECASE)
+    return name or str(s or "")
+
+
+def parse_rmi_mode(text):
+    """Last-mile mode ('binary'/'linear') from a config string, else None."""
+    m = re.search(r"mode\s*=\s*([a-z]+)", str(text or ""), flags=re.IGNORECASE)
+    return m.group(1).lower() if m else None
+
+
+def _fmt_param(v) -> str:
+    fv = float(v)
+    return str(int(fv)) if fv == int(fv) else f"{fv:g}"
+
+
+def short_config(index, config) -> str:
+    """Compact table label for a config (drops redundant actual_eps/mode)."""
+    cfg = str(config or "")
+    if is_pgm_like(index, cfg):
+        eps = parse_param(cfg, PGM_EPS_PATTERNS)
+        if eps is not None:
+            return f"eps={_fmt_param(eps)}"
+        return re.sub(r";?actual_eps=[^;]*", "", cfg)
+    if is_rmi_like(index, cfg):
+        buckets = parse_param(cfg, RMI_MODEL_PATTERNS)
+        mode = parse_rmi_mode(cfg)
+        if buckets is not None and mode:
+            return f"{_fmt_param(buckets)}/{mode}"
+        if buckets is not None:
+            return _fmt_param(buckets)
+        return re.sub(r";?actual_eps=[^;]*", "", cfg)
+    return re.sub(r";?actual_eps=[^;]*", "", cfg)
 
 
 # --------------------------------------------------------------------------
@@ -641,9 +709,13 @@ def case_studies(summary, wilcoxon, raw_path: Path) -> dict:
     # --- break-even + smooth-win derived from the real summary CSVs ---
     be_table, smooth_wins = [], []
     if not summary.empty and "lookup_ns_per_query_median" in summary.columns:
+        # Exact binary-baseline rows only (index_b is binary): auxiliary
+        # pairs such as rmi-vs-pgm share the same index_a key but must not
+        # supply the vs-binary p-value.
         p_lookup = {(r["dataset"], r["n"], r["query_kind"], r["index_a"],
                      r["config_a"]): r["p_value"]
-                    for _, r in wilcoxon.iterrows()} if not wilcoxon.empty else {}
+                    for _, r in wilcoxon.iterrows()
+                    if is_binary_like(r.get("index_b"))} if not wilcoxon.empty else {}
         build_col = ("build_ms_median" if "build_ms_median" in summary.columns
                      else None)
         for (dataset, n_val, qk), sub in summary.groupby(
@@ -782,35 +854,48 @@ def _jsonable(x):
 # --------------------------------------------------------------------------
 
 def _sig_lookup(wilcoxon: pd.DataFrame) -> dict:
-    """(dataset,n,query_kind,index_a,config_a) -> smallest p vs binary.
+    """(dataset,n,query_kind,index_a,config_a) -> (p, median_a, median_b).
 
-    Only comparisons against a binary-search baseline (``baseline_kind``
-    == "binary" or a binary-like index_b) are used when such rows exist,
-    so markers in the main table always refer to the binary baseline,
-    never to the auxiliary pgm-vs-rmi pair.
+    Exact-key (dataset, n, query_kind, index, config) paired-Wilcoxon
+    comparisons against the binary-search baseline ONLY: rows whose
+    ``index_b`` is binary-like. The auxiliary pgm-vs-rmi pair is excluded
+    even though its group ``baseline_kind`` is also "binary" -- keying on
+    baseline_kind (and keeping the smallest p per index_a key) let the
+    rmi-vs-pgm p-value masquerade as the rmi-vs-binary p-value (e.g. wiki
+    missing-query RMI: p=0.297 vs binary was starred via p=0.016 vs pgm).
+    Never pooled across query kinds, configs, or baselines.
     """
     out = {}
     if wilcoxon.empty:
         return out
-    rows = wilcoxon.iterrows()
-    binary_rows = [
-        r for _, r in rows
-        if r.get("baseline_kind") == "binary" or is_binary_like(r.get("index_b"))
-    ]
-    use_rows = binary_rows if binary_rows else list(wilcoxon.to_dict("records"))
-    for r in use_rows:
+    for r in wilcoxon.to_dict("records"):
+        if not is_binary_like(r.get("index_b")):
+            continue
         key = (r["dataset"], r["n"], r["query_kind"], r["index_a"], r["config_a"])
-        p = r.get("p_value")
-        if key not in out or (pd.notna(p) and (pd.isna(out[key]) or p < out[key])):
-            out[key] = p
+        cand = (r.get("p_value"), r.get("median_a_ns"), r.get("median_b_ns"))
+        prev = out.get(key)
+        if prev is None:
+            out[key] = cand
+            continue
+        # Duplicate exact binary rows (not expected after aggregation):
+        # keep the smallest p deterministically; still binary-only.
+        try:
+            if pd.notna(cand[0]) and (pd.isna(prev[0])
+                                      or float(cand[0]) < float(prev[0])):
+                out[key] = cand
+        except (TypeError, ValueError):
+            pass
     return out
 
 
 TABLE_HEADER = (
     "% Generated by scripts/analyze.py -- do not edit by hand.\n"
-    "% Significance markers: * p<0.05, ** p<0.01, *** p<0.001 "
-    "(paired Wilcoxon signed-rank vs the binary-search baseline "
-    "where available; see artifacts/proofs/wilcoxon_stats.csv). "
+    "% Significance (main table, paired Wilcoxon vs the binary-search "
+    "baseline from artifacts/proofs/wilcoxon_stats.csv, exact "
+    "(dataset,N,query,index,config) rows only): $^*$ = significantly "
+    "faster than binary (two-sided p<0.05 and median lower); "
+    "$^\\dagger$ = significantly slower than binary (two-sided p<0.05 "
+    "and median higher); no marker = p>=0.05 or no binary comparison. "
     "Bold = best (minimum) median latency in its group.\n"
 )
 
@@ -853,14 +938,15 @@ def write_main_table(summary, wilcoxon, path: Path) -> None:
                 med_s = r"\textbf{" + med_s + "}"
             key = (row["dataset"], row["n"], row["query_kind"],
                    row["index"], row["config"])
-            marker = sig_marker(sig.get(key))
+            entry = sig.get(key)
+            marker = sig_direction_marker(*entry) if entry else ""
             iqr = fmt_num(row.get("lookup_ns_per_query_iqr"))
             lines.append(
-                f"{latex_escape(row.get('dataset'))} & "
+                f"{latex_escape(short_dataset(row.get('dataset')))} & "
                 f"{fmt_int(row.get('n'))} & "
                 f"{latex_escape(row.get('query_kind'))} & "
                 f"{latex_escape(row.get('index'))} & "
-                f"{latex_escape(row.get('config'))} & "
+                f"{latex_escape(short_config(row.get('index'), row.get('config')))} & "
                 f"{med_s} & {iqr} & {marker} \\\\"
             )
     lines.append(r"\hline")
@@ -882,8 +968,8 @@ def write_ablation_table(summary, path: Path, kind: str) -> None:
     lines.append(r"\begin{tabular}{lllrrrrrrr}")
     lines.append(r"\hline")
     lines.append(
-        r"Dataset & $N$ & Query & Config & Median (ns/query) & IQR & "
-        r"Build (ms) & Index bytes & Bytes/key & Max err. \\")
+        r"Dataset & $N$ & Query & Config & Med ns/q & IQR & "
+        r"Build ms & Idx B & B/key & MaxErr \\")
     lines.append(r"\hline")
     sub_all = summary
     if not summary.empty:
@@ -893,6 +979,21 @@ def write_ablation_table(summary, path: Path, kind: str) -> None:
         # table captions state); all groups remain in summary.csv.
         sub_all = summary[mask & (summary["n"] == 10_000_000)
                           & (summary["query_kind"] == "existing")]
+    if not sub_all.empty:
+        # Numeric (not lexicographic) order by the swept parameter parsed
+        # from the config: eps for PGM, buckets then mode for RMI.
+        sub_all = sub_all.copy()
+        if kind == "pgm":
+            sub_all["_param"] = [parse_param(r.get("config"), PGM_EPS_PATTERNS)
+                                 for _, r in sub_all.iterrows()]
+            sub_all["_mode"] = ""
+        else:
+            sub_all["_param"] = [parse_param(r.get("config"), RMI_MODEL_PATTERNS)
+                                 for _, r in sub_all.iterrows()]
+            sub_all["_mode"] = [parse_rmi_mode(r.get("config")) or ""
+                                for _, r in sub_all.iterrows()]
+        sub_all = sub_all.sort_values(
+            ["dataset", "_param", "_mode", "config"], kind="mergesort")
     if sub_all.empty:
         lines.append(r"\multicolumn{10}{l}{No data available.} \\")
     else:
@@ -909,10 +1010,10 @@ def write_ablation_table(summary, path: Path, kind: str) -> None:
             if idx in best_keys:
                 med_s = r"\textbf{" + med_s + "}"
             lines.append(
-                f"{latex_escape(row.get('dataset'))} & "
+                f"{latex_escape(short_dataset(row.get('dataset')))} & "
                 f"{fmt_int(row.get('n'))} & "
                 f"{latex_escape(row.get('query_kind'))} & "
-                f"{latex_escape(row.get('config'))} & "
+                f"{latex_escape(short_config(row.get('index'), row.get('config')))} & "
                 f"{med_s} & {fmt_num(row.get('lookup_ns_per_query_iqr'))} & "
                 f"{fmt_num(row.get('build_ms_median'))} & "
                 f"{fmt_int(row.get('size_bytes_index_only_median'))} & "
@@ -1049,17 +1150,14 @@ def plot_pareto(summary, path: Path) -> None:
     if summary.empty or lat not in summary.columns:
         return _placeholder(path, "Memory vs. latency (Pareto)")
     s = _largest_n_primary(summary).copy()
-    # Memory: bytes_per_key preferred, else index bytes / n.
-    if "bytes_per_key_median" in s.columns:
+    # Memory: INDEX-ONLY bytes/key (index bytes / n), NOT total bytes/key
+    # (which is ~8-9.7 for every index because it includes the raw keys).
+    if "size_bytes_index_only_median" in s.columns and "n" in s.columns:
+        s["mem"] = s["size_bytes_index_only_median"] / s["n"]
+        xlabel = "Index-only memory (bytes/key)"
+    elif "bytes_per_key_median" in s.columns:
         s["mem"] = s["bytes_per_key_median"]
-        miss = s["mem"].isna() | (s["mem"] <= 0)
-        if "size_bytes_index_only_median" in s.columns and "n" in s.columns:
-            s.loc[miss, "mem"] = (s.loc[miss, "size_bytes_index_only_median"]
-                                  / s.loc[miss, "n"])
-        xlabel = "Index memory (bytes/key)"
-    elif "size_bytes_index_only_median" in s.columns:
-        s["mem"] = s["size_bytes_index_only_median"]
-        xlabel = "Index-only size (bytes)"
+        xlabel = "Total memory (bytes/key; index-only unavailable)"
     else:
         return _placeholder(path, "Memory vs. latency (Pareto)")
     s = s[(s["mem"] > 0) & (s[lat] > 0)]
@@ -1111,7 +1209,8 @@ def plot_latency_by_dataset(summary, path: Path) -> None:
         ax.bar(x + i * width, vals, width=width, color=colors.get(idx_name, PALETTE[0]),
                label=idx_name, edgecolor="white", linewidth=0.5)
     ax.set_xticks(x + width * (len(indices) - 1) / 2)
-    ax.set_xticklabels(datasets, rotation=20, ha="right")
+    ax.set_xticklabels([short_dataset(ds) for ds in datasets],
+                       rotation=0, ha="center")
     ax.set_yscale("log")
     finite_vals = [v for v in best[lat].tolist() if pd.notna(v) and v > 0]
     if finite_vals:
@@ -1123,44 +1222,76 @@ def plot_latency_by_dataset(summary, path: Path) -> None:
 
 
 def plot_ablation(summary, path: Path, kind: str) -> None:
+    """Tuning-sweep plot at n=10^7 (existing queries), NOT largest N.
+
+    The tuning grids live at the 10M prefix (seed 777): PGM eps in
+    {4,16,64,256,1024}; RMI buckets in {1024,16384,262144} x
+    {binary,linear} (both last-mile series shown). At largest N only the
+    single main config exists, so the old largest-N selection plotted one
+    point per dataset.
+    """
     import matplotlib.pyplot as plt
+    import matplotlib.ticker as mticker
     lat = "lookup_ns_per_query_median"
     title = ("PGM $\\varepsilon$ ablation" if kind == "pgm"
              else "RMI second-stage ablation")
     if summary.empty or lat not in summary.columns:
         return _placeholder(path, title)
     pred = is_pgm_like if kind == "pgm" else is_rmi_like
-    patterns = PGM_EPS_PATTERNS if kind == "pgm" else RMI_MODEL_PATTERNS
     mask = summary.apply(lambda r: pred(r.get("index"), r.get("config")), axis=1)
     s = summary[mask & (summary[lat] > 0)].copy()
+    if "n" in s.columns:
+        s = s[s["n"] == 10_000_000]
+    if "query_kind" in s.columns:
+        s = s[s["query_kind"] == "existing"]
     if s.empty:
         return _placeholder(path, title)
-    s = _largest_n_primary(s)
-    s["param"] = [parse_param(f"{r.get('index')} {r.get('config')}", patterns)
+    s["param"] = [parse_param(f"{r.get('index')} {r.get('config')}",
+                             PGM_EPS_PATTERNS if kind == "pgm"
+                             else RMI_MODEL_PATTERNS)
                   for _, r in s.iterrows()]
-    use_numeric = s["param"].notna().all() and s["param"].nunique() >= 1
+    if kind == "pgm":
+        s = s[s["param"].isin([4, 16, 64, 256, 1024])]
+    else:
+        s["mode"] = [parse_rmi_mode(r.get("config")) for _, r in s.iterrows()]
+        s = s[s["param"].isin([1024, 16384, 262144])
+              & s["mode"].isin(["binary", "linear"])]
+    if s.empty:
+        return _placeholder(path, title)
     datasets = sorted(s["dataset"].astype(str).unique())
     colors = {ds: PALETTE[i % len(PALETTE)] for i, ds in enumerate(datasets)}
     fig, ax = plt.subplots(figsize=(6.5, 4.2))
-    for ds in datasets:
-        sub = s[s["dataset"] == ds].sort_values(
-            "param" if use_numeric else "config")
-        if use_numeric:
-            # Mean over configs sharing the same parsed parameter.
+    if kind == "pgm":
+        for ds in datasets:
+            sub = s[s["dataset"] == ds]
             agg = sub.groupby("param")[lat].median().reset_index()
-            ax.plot(agg["param"], agg[lat], marker="o", color=colors[ds], label=str(ds))
-            ax.set_xlabel("PGM $\\varepsilon$" if kind == "pgm"
-                          else "RMI second-stage models (buckets)")
-        else:
-            labels = [str(c) for c in sub["config"]]
-            ax.plot(range(len(sub)), sub[lat], marker="o", color=colors[ds], label=str(ds))
-            ax.set_xticks(range(len(sub)))
-            ax.set_xticklabels(labels, rotation=30, ha="right")
-            ax.set_xlabel("Config")
+            ax.plot(agg["param"], agg[lat], marker="o", color=colors[ds],
+                    label=short_dataset(ds))
+        ax.set_xscale("log")
+        ax.set_xticks([4, 16, 64, 256, 1024])
+        ax.xaxis.set_major_formatter(mticker.ScalarFormatter())
+        ax.set_xlim(3, 1500)
+        ax.set_xlabel("PGM $\\varepsilon$")
+    else:
+        styles = {"binary": ("-", "o"), "linear": ("--", "s")}
+        for ds in datasets:
+            for mode in ("binary", "linear"):
+                sub = s[(s["dataset"] == ds) & (s["mode"] == mode)]
+                if sub.empty:
+                    continue
+                agg = sub.groupby("param")[lat].median().reset_index()
+                ls, mk = styles[mode]
+                ax.plot(agg["param"], agg[lat], marker=mk, linestyle=ls,
+                        color=colors[ds], label=f"{short_dataset(ds)}/{mode}")
+        ax.set_xscale("log")
+        ax.set_xticks([1024, 16384, 262144])
+        ax.xaxis.set_major_formatter(mticker.ScalarFormatter())
+        ax.set_xlim(800, 350000)
+        ax.set_xlabel("RMI buckets")
     ax.set_yscale("log")
     ax.set_ylabel("Median lookup (ns/query)")
-    ax.set_title(title + " (largest $N$ per dataset)")
-    ax.legend(frameon=False)
+    ax.set_title(title + " ($N=10^7$, existing queries)")
+    ax.legend(frameon=False, ncol=2)
     _save(fig, path)
 
 

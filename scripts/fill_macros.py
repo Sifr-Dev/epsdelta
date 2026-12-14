@@ -5,9 +5,11 @@ Reads results/summary.csv, artifacts/proofs/wilcoxon_stats.csv and
 artifacts/proofs/case_studies.json (all produced by scripts/analyze.py from
 results/benchmarks.csv) and rewrites the \\newcommand{\\Res...}{...} values
 in paper/main.tex. Idempotent: safe to re-run after benchmarks re-run.
-Knee rule (documented in the paper): smallest PGM epsilon in {16,64,256}
-resp. RMI bucket count in {1024,16384,262144} whose median existing-query
-latency at n=10^7 is within 10% of that family's best at n=10^7.
+Knee rule (documented in the paper): PGM knee = LARGEST epsilon in
+{16,64,256} (memory-minimizing: larger epsilon => fewer segments) whose
+median existing-query latency at n=10^7 is within 10% of that family's
+best at n=10^7; RMI knee = SMALLEST bucket count in {1024,16384,262144}
+(memory-minimizing: fewer buckets => less memory) within 10% of best.
 """
 import json
 import re
@@ -33,6 +35,38 @@ MAIN = {
 }
 
 
+def replace_macro(text, name, value):
+    """Replace the body of \\newcommand{\\name}{...} via a balanced scan.
+
+    A ``[^{}]*`` regex cannot match values containing nested braces
+    (e.g. \\MachineInfo contains \\texttt{-O3 -DNDEBUG}); scan brace
+    depth instead, skipping backslash-escaped braces. Returns
+    (text, 1) on success, (text, 0) when the macro is absent/unbalanced.
+    """
+    marker = "\\newcommand{\\" + name + "}"
+    start = text.find(marker)
+    if start < 0:
+        return text, 0
+    brace_open = text.find("{", start + len(marker))
+    if brace_open < 0:
+        return text, 0
+    depth = 0
+    i = brace_open
+    while i < len(text):
+        ch = text[i]
+        if ch == "\\":
+            i += 2
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[:brace_open + 1] + value + text[i:], 1
+        i += 1
+    return text, 0
+
+
 def get(s, ds, n, idx, cfg, kind):
     r = s[(s["dataset"] == ds) & (s["n"] == n) & (s["index"] == idx)
           & (s["config"] == cfg) & (s["query_kind"] == kind)]
@@ -47,7 +81,8 @@ def knee_pgm(s, ds):
         r = get(s, ds, 10_000_000, "pgm", f"eps={eps};actual_eps={eps}", "existing")
         vals[eps] = float(r["lookup_ns_per_query_median"])
     mn = min(vals.values())
-    return min(e for e, v in vals.items() if v <= 1.10 * mn)
+    # Largest eps within 10% of the best latency: memory-minimizing knee.
+    return max(e for e, v in vals.items() if v <= 1.10 * mn)
 
 
 def knee_rmi(s, ds):
@@ -110,8 +145,7 @@ def main():
     text = TEX.read_text()
     missing = []
     for name, value in sorted(vals.items()):
-        pat = re.compile(r"(\\newcommand\{\\" + re.escape(name) + r"\})\{[^{}]*\}")
-        text, k = pat.subn(lambda mo: mo.group(1) + "{" + value + "}", text, count=1)
+        text, k = replace_macro(text, name, value)
         if k == 0:
             missing.append(name)
     if missing:

@@ -8,7 +8,7 @@ ROOT="$(pwd)"
 echo "== epsdelta reproduce =="
 echo "date: $(date -Is)"
 echo "git: $(git rev-parse HEAD 2>/dev/null || echo nogit) branch=$(git branch --show-current 2>/dev/null || echo -)"
-echo "host: $(hostname)"
+echo "host: $(uname -n)"
 
 mkdir -p artifacts/proofs build results paper/figures paper/tables
 
@@ -45,7 +45,6 @@ grep -q "PASS" artifacts/proofs/correctness_test.log
 echo "== benchmarks =="
 if [ -x scripts/run_benchmarks.sh ]; then
   bash scripts/run_benchmarks.sh --fresh 2>&1 | tee -a artifacts/proofs/reproduce_run.log || true
-  uv run python scripts/fill_macros.py || true
 else
   echo "scripts/run_benchmarks.sh not present; skipping (no data)"
 fi
@@ -59,6 +58,13 @@ echo "== python analysis =="
 if [ -f pyproject.toml ]; then
   uv sync
   uv run python scripts/analyze.py
+fi
+
+# Order matters: analyze.py (summary/wilcoxon/case studies) must run BEFORE
+# fill_macros.py (which reads those outputs); both before the LaTeX build.
+echo "== fill paper macros =="
+if [ -f pyproject.toml ]; then
+  uv run python scripts/fill_macros.py || true
 fi
 
 echo "== latex =="
