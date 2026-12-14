@@ -27,7 +27,7 @@ exist. Anticipated defense questions and their evidence pointers are in
 | 5 | Scaling behaviour / fits across configurations | `artifacts/proofs/scaling_fits.json` | progress report (initial results), slides (conclusions), QA Q7 | [VERIFIED] |
 | 6 | Per-dataset case studies, incl. where learned indexes fail (e.g. `osm_cellids`) and why | `artifacts/proofs/case_studies.json` | slides (results/limitations), QA Q6 | [VERIFIED] |
 | 7 | Citations audit: every literature claim checked against its source | `artifacts/proofs/citations_audit.md` | paper, QA Q9 | [VERIFIED] |
-| 8 | Reproduction: one-command run log for `./scripts/reproduce.sh` (configs, split seed, warmup/order policy, dataset manifest) | `artifacts/proofs/reproduce_run.log` | README, QA Q2/Q9, slides (backup) | [pending reproduce run] |
+| 8 | Reproduction: one-command run log for `./scripts/reproduce.sh` (configs, split seed, warmup/order policy, dataset manifest) | `artifacts/proofs/reproduce_run.log` | README, QA Q2/Q9, slides (backup) | [VERIFIED] |
 
 ## Supporting outputs referenced by the rows above
 
@@ -43,9 +43,13 @@ they become citable only once produced by a logged run (row 8):
 ## Status legend
 
 - `[VERIFIED]` — artifact exists and was produced by the executed pipeline.
-- `[pending reproduce run]` — the one-command reproduction log is generated
-  last by `./scripts/reproduce.sh` (see Proofs §7 in the task spec); all other
-  artifacts already exist from the logged benchmark runs.
+- `[VERIFIED]` — `./scripts/reproduce.sh` ran end-to-end EXIT 0 in 13m34s
+  (build, correctness, fresh benchmarks, analysis, all PDFs, zero undefined
+  references). Its replicate benchmark magnitudes drift +1..32% vs the primary
+  clean run2 (sustained-load thermal/frequency state) with identical rankings
+  on all datasets; primary reported numbers remain clean run2
+  (`results/benchmarks.csv`), replicate CSV preserved in
+  `artifacts/proofs/run1_interfered/benchmarks_reproduce_run3.csv`.
 - If a requirement is dropped (e.g. a dataset cannot be fetched within RAM/download
   limits), mark the row `removed — see limitations` in the paper/progress report
   rather than deleting the row, so the audit trail stays honest.

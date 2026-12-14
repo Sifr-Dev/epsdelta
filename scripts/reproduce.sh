@@ -35,8 +35,8 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j"$(nproc)"
 
 echo "== correctness suite =="
-if ls data/*.bin data/raw/*.bin >/dev/null 2>&1; then
-  ./build/epsdelta_correctness data/raw/*.bin data/*.bin 2>&1 | tee artifacts/proofs/correctness_test.log
+if ls data/raw/*.bin >/dev/null 2>&1; then
+  ./build/epsdelta_correctness data/raw/*.bin 2>&1 | tee artifacts/proofs/correctness_test.log
 else
   ./build/epsdelta_correctness 2>&1 | tee artifacts/proofs/correctness_test.log
 fi

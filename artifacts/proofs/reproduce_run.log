@@ -1,0 +1,1241 @@
+== epsdelta reproduce ==
+date: 2026-12-14T18:08:59+02:00
+git: 9d67906e64fe928f1e64273f43341660db6adce9 branch=main
+./scripts/reproduce.sh: line 11: hostname: command not found
+host: 
+== machine info ==
+date: 2026-12-14T18:08:59+02:00
+--- lscpu ---
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 7 7435HS
+CPU family:                              25
+Model:                                   68
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                1
+Microcode version:                       0xa40410a
+Frequency boost:                         enabled
+CPU(s) scaling MHz:                      97%
+CPU max MHz:                             4553.9829
+CPU min MHz:                             411.5050
+BogoMIPS:                                6188.26
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap
+Virtualization:                          AMD-V
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; Safe RET
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Mitigation; Clear CPU buffers
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+--- free ---
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       5.8Gi       5.4Gi        29Mi       4.4Gi       9.6Gi
+Swap:          4.0Gi          0B       4.0Gi
+--- uname ---
+Linux mobilis 7.3.6-zen1-1-zen #1 ZEN SMP PREEMPT_DYNAMIC Tue, 24 Nov 2026 04:07:57 +0000 x86_64 GNU/Linux
+--- os-release ---
+NAME="Arch Linux"
+PRETTY_NAME="Arch Linux"
+ID=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://archlinux.org/"
+DOCUMENTATION_URL="https://wiki.archlinux.org/"
+SUPPORT_URL="https://bbs.archlinux.org/"
+BUG_REPORT_URL="https://gitlab.archlinux.org/groups/archlinux/-/issues"
+PRIVACY_POLICY_URL="https://terms.archlinux.org/docs/privacy-policy/"
+LOGO=archlinux-logo
+--- g++ ---
+g++ (GCC) 16.2.1 20260810
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+--- cmake ---
+cmake version 4.5.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+--- python ---
+Python 3.14.10
+--- uv ---
+uv 0.13.12 (093e301bd 2026-12-01 x86_64-unknown-linux-gnu)
+--- latex ---
+pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux)
+kpathsea version 6.4.2
+--- git HEAD ---
+9d67906e64fe928f1e64273f43341660db6adce9
+--- git status ---
+ M artifacts/proofs/machine_info.txt
+ M docs/progress_report.tex
+ M scripts/reproduce.sh
+?? PROOFS.md
+?? README.md
+?? artifacts/proofs/reproduce_run.log
+?? artifacts/proofs/sanity_check.md
+?? data/
+?? docs/QA_DEFENSE.md
+?? docs/progress_report.pdf
+?? docs/proposal.pdf
+?? slides/
+--- compiler flags: -O3 -DNDEBUG -std=c++20 (Release) ---
+        FetchContent_Declare(pgm_index
+            GIT_TAG "${EPSDELTA_PGM_TAG}")
+        FetchContent_Declare(tlx
+            GIT_TAG "${EPSDELTA_TLX_TAG}")
+== configure & build (Release, -O3 -DNDEBUG) ==
+-- OpenMP found
+CMake Warning (deprecated) at build/_deps/tlx-src/CMakeLists.txt:11 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- TLX CMAKE_CXX_FLAGS: -Wshadow -Wold-style-cast -std=c++20 -g -W -Wall -Wextra -fPIC  -Wcast-qual -Winit-self -Wnoexcept -Woverloaded-virtual -Wredundant-decls
+-- epsdelta: EPSDELTA_HAVE_PGM=ON EPSDELTA_HAVE_TLX=ON
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/sifr/epsdelta/build
+[ 86%] Built target tlx
+[ 92%] Built target epsdelta_core
+[100%] Built target epsdelta_benchmark
+[100%] Built target epsdelta_correctness
+== correctness suite ==
+PASS  sosd_layout [file] count header dropped, pure-raw preserved
+PASS  sosdhdr_header_file [sosdhdr] index=binary config=binary queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=rmi config=buckets=1024;mode=binary queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=rmi config=buckets=1024;mode=linear queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=rmi config=buckets=4;mode=binary queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=pgm config=eps=64;actual_eps=64 queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=pgm config=eps=4;actual_eps=4 queries=41
+PASS  sosdhdr_header_file [sosdhdr] index=tlx_btree config=tlx_btree queries=41
+PASS  edge_empty [edge] index=binary config=binary queries=18
+PASS  edge_empty [edge] index=rmi config=buckets=1024;mode=binary queries=18
+PASS  edge_empty [edge] index=rmi config=buckets=1024;mode=linear queries=18
+PASS  edge_empty [edge] index=rmi config=buckets=4;mode=binary queries=18
+PASS  edge_empty [edge] index=pgm config=eps=64;actual_eps=64 queries=18
+PASS  edge_empty [edge] index=pgm config=eps=4;actual_eps=4 queries=18
+PASS  edge_empty [edge] index=tlx_btree config=tlx_btree queries=18
+PASS  edge_single [edge] index=binary config=binary queries=21
+PASS  edge_single [edge] index=rmi config=buckets=1024;mode=binary queries=21
+PASS  edge_single [edge] index=rmi config=buckets=1024;mode=linear queries=21
+PASS  edge_single [edge] index=rmi config=buckets=4;mode=binary queries=21
+PASS  edge_single [edge] index=pgm config=eps=64;actual_eps=64 queries=21
+PASS  edge_single [edge] index=pgm config=eps=4;actual_eps=4 queries=21
+PASS  edge_single [edge] index=tlx_btree config=tlx_btree queries=21
+PASS  edge_zero [edge] index=binary config=binary queries=20
+PASS  edge_zero [edge] index=rmi config=buckets=1024;mode=binary queries=20
+PASS  edge_zero [edge] index=rmi config=buckets=1024;mode=linear queries=20
+PASS  edge_zero [edge] index=rmi config=buckets=4;mode=binary queries=20
+PASS  edge_zero [edge] index=pgm config=eps=64;actual_eps=64 queries=20
+PASS  edge_zero [edge] index=pgm config=eps=4;actual_eps=4 queries=20
+PASS  edge_zero [edge] index=tlx_btree config=tlx_btree queries=20
+PASS  edge_max_only [edge] index=binary config=binary queries=20
+PASS  edge_max_only [edge] index=rmi config=buckets=1024;mode=binary queries=20
+PASS  edge_max_only [edge] index=rmi config=buckets=1024;mode=linear queries=20
+PASS  edge_max_only [edge] index=rmi config=buckets=4;mode=binary queries=20
+PASS  edge_max_only [edge] index=pgm config=eps=64;actual_eps=64 queries=20
+PASS  edge_max_only [edge] index=pgm config=eps=4;actual_eps=4 queries=20
+PASS  edge_max_only [edge] index=tlx_btree config=tlx_btree queries=20
+PASS  edge_max_tail [edge] index=binary config=binary queries=33
+PASS  edge_max_tail [edge] index=rmi config=buckets=1024;mode=binary queries=33
+PASS  edge_max_tail [edge] index=rmi config=buckets=1024;mode=linear queries=33
+PASS  edge_max_tail [edge] index=rmi config=buckets=4;mode=binary queries=33
+PASS  edge_max_tail [edge] index=pgm config=eps=64;actual_eps=64 queries=33
+PASS  edge_max_tail [edge] index=pgm config=eps=4;actual_eps=4 queries=33
+PASS  edge_max_tail [edge] index=tlx_btree config=tlx_btree queries=33
+PASS  edge_all_max [edge] index=binary config=binary queries=28
+PASS  edge_all_max [edge] index=rmi config=buckets=1024;mode=binary queries=28
+PASS  edge_all_max [edge] index=rmi config=buckets=1024;mode=linear queries=28
+PASS  edge_all_max [edge] index=rmi config=buckets=4;mode=binary queries=28
+PASS  edge_all_max [edge] index=pgm config=eps=64;actual_eps=64 queries=28
+PASS  edge_all_max [edge] index=pgm config=eps=4;actual_eps=4 queries=28
+PASS  edge_all_max [edge] index=tlx_btree config=tlx_btree queries=28
+PASS  edge_duplicates [edge] index=binary config=binary queries=49
+PASS  edge_duplicates [edge] index=rmi config=buckets=1024;mode=binary queries=49
+PASS  edge_duplicates [edge] index=rmi config=buckets=1024;mode=linear queries=49
+PASS  edge_duplicates [edge] index=rmi config=buckets=4;mode=binary queries=49
+PASS  edge_duplicates [edge] index=pgm config=eps=64;actual_eps=64 queries=49
+PASS  edge_duplicates [edge] index=pgm config=eps=4;actual_eps=4 queries=49
+PASS  edge_duplicates [edge] index=tlx_btree config=tlx_btree queries=49
+PASS  edge_all_same [edge] index=binary config=binary queries=3018
+PASS  edge_all_same [edge] index=rmi config=buckets=1024;mode=binary queries=3018
+PASS  edge_all_same [edge] index=rmi config=buckets=1024;mode=linear queries=3018
+PASS  edge_all_same [edge] index=rmi config=buckets=4;mode=binary queries=3018
+PASS  edge_all_same [edge] index=pgm config=eps=64;actual_eps=64 queries=3018
+PASS  edge_all_same [edge] index=pgm config=eps=4;actual_eps=4 queries=3018
+PASS  edge_all_same [edge] index=tlx_btree config=tlx_btree queries=3018
+PASS  edge_dup_straddle [edge] index=binary config=binary queries=3020
+PASS  edge_dup_straddle [edge] index=rmi config=buckets=1024;mode=binary queries=3020
+PASS  edge_dup_straddle [edge] index=rmi config=buckets=1024;mode=linear queries=3020
+PASS  edge_dup_straddle [edge] index=rmi config=buckets=4;mode=binary queries=3020
+PASS  edge_dup_straddle [edge] index=pgm config=eps=64;actual_eps=64 queries=3020
+PASS  edge_dup_straddle [edge] index=pgm config=eps=4;actual_eps=4 queries=3020
+PASS  edge_dup_straddle [edge] index=tlx_btree config=tlx_btree queries=3020
+PASS  edge_sequential_dense [edge] index=binary config=binary queries=3017
+PASS  edge_sequential_dense [edge] index=rmi config=buckets=1024;mode=binary queries=3017
+PASS  edge_sequential_dense [edge] index=rmi config=buckets=1024;mode=linear queries=3017
+PASS  edge_sequential_dense [edge] index=rmi config=buckets=4;mode=binary queries=3017
+PASS  edge_sequential_dense [edge] index=pgm config=eps=64;actual_eps=64 queries=3017
+PASS  edge_sequential_dense [edge] index=pgm config=eps=4;actual_eps=4 queries=3017
+PASS  edge_sequential_dense [edge] index=tlx_btree config=tlx_btree queries=3017
+PASS  edge_powers_of_two [edge] index=binary config=binary queries=333
+PASS  edge_powers_of_two [edge] index=rmi config=buckets=1024;mode=binary queries=333
+PASS  edge_powers_of_two [edge] index=rmi config=buckets=1024;mode=linear queries=333
+PASS  edge_powers_of_two [edge] index=rmi config=buckets=4;mode=binary queries=333
+PASS  edge_powers_of_two [edge] index=pgm config=eps=64;actual_eps=64 queries=333
+PASS  edge_powers_of_two [edge] index=pgm config=eps=4;actual_eps=4 queries=333
+PASS  edge_powers_of_two [edge] index=tlx_btree config=tlx_btree queries=333
+-- dataset synthetic_uniform n=176923 random_queries=1000000 (expected precomputed)
+PASS  synthetic_uniform [random] index=binary config=binary queries=1000000
+PASS  synthetic_uniform [random] index=rmi config=buckets=1024;mode=binary queries=1000000
+PASS  synthetic_uniform [random] index=rmi config=buckets=1024;mode=linear queries=1000000
+PASS  synthetic_uniform [random] index=rmi config=buckets=4;mode=binary queries=1000000
+PASS  synthetic_uniform [random] index=pgm config=eps=64;actual_eps=64 queries=1000000
+PASS  synthetic_uniform [random] index=pgm config=eps=4;actual_eps=4 queries=1000000
+PASS  synthetic_uniform [random] index=tlx_btree config=tlx_btree queries=1000000
+-- dataset synthetic_sequential n=200000 random_queries=1000000 (expected precomputed)
+PASS  synthetic_sequential [random] index=binary config=binary queries=1000000
+PASS  synthetic_sequential [random] index=rmi config=buckets=1024;mode=binary queries=1000000
+PASS  synthetic_sequential [random] index=rmi config=buckets=1024;mode=linear queries=1000000
+PASS  synthetic_sequential [random] index=rmi config=buckets=4;mode=binary queries=1000000
+PASS  synthetic_sequential [random] index=pgm config=eps=64;actual_eps=64 queries=1000000
+PASS  synthetic_sequential [random] index=pgm config=eps=4;actual_eps=4 queries=1000000
+PASS  synthetic_sequential [random] index=tlx_btree config=tlx_btree queries=1000000
+-- dataset synthetic_gapped n=200000 random_queries=1000000 (expected precomputed)
+PASS  synthetic_gapped [random] index=binary config=binary queries=1000000
+PASS  synthetic_gapped [random] index=rmi config=buckets=1024;mode=binary queries=1000000
+PASS  synthetic_gapped [random] index=rmi config=buckets=1024;mode=linear queries=1000000
+PASS  synthetic_gapped [random] index=rmi config=buckets=4;mode=binary queries=1000000
+PASS  synthetic_gapped [random] index=pgm config=eps=64;actual_eps=64 queries=1000000
+PASS  synthetic_gapped [random] index=pgm config=eps=4;actual_eps=4 queries=1000000
+PASS  synthetic_gapped [random] index=tlx_btree config=tlx_btree queries=1000000
+-- dataset synthetic_clustered n=174892 random_queries=1000000 (expected precomputed)
+PASS  synthetic_clustered [random] index=binary config=binary queries=1000000
+PASS  synthetic_clustered [random] index=rmi config=buckets=1024;mode=binary queries=1000000
+PASS  synthetic_clustered [random] index=rmi config=buckets=1024;mode=linear queries=1000000
+PASS  synthetic_clustered [random] index=rmi config=buckets=4;mode=binary queries=1000000
+PASS  synthetic_clustered [random] index=pgm config=eps=64;actual_eps=64 queries=1000000
+PASS  synthetic_clustered [random] index=pgm config=eps=4;actual_eps=4 queries=1000000
+PASS  synthetic_clustered [random] index=tlx_btree config=tlx_btree queries=1000000
+-- dataset synthetic_zipf n=200000 random_queries=1000000 (expected precomputed)
+PASS  synthetic_zipf [random] index=binary config=binary queries=1000000
+PASS  synthetic_zipf [random] index=rmi config=buckets=1024;mode=binary queries=1000000
+PASS  synthetic_zipf [random] index=rmi config=buckets=1024;mode=linear queries=1000000
+PASS  synthetic_zipf [random] index=rmi config=buckets=4;mode=binary queries=1000000
+PASS  synthetic_zipf [random] index=pgm config=eps=64;actual_eps=64 queries=1000000
+PASS  synthetic_zipf [random] index=pgm config=eps=4;actual_eps=4 queries=1000000
+PASS  synthetic_zipf [random] index=tlx_btree config=tlx_btree queries=1000000
+SUMMARY datasets=17 config_runs=119 skipped=0 passed_queries=35067327 failed_queries=0
+RESULT: PASS
+== benchmarks ==
+datasets: data/raw/books_200M_uint64.bin data/raw/fb_200M_uint64.bin data/raw/osm_cellids_200M_uint64.bin data/raw/wiki_ts_200M_uint64.bin
+datasets: data/raw/books_200M_uint64.bin data/raw/fb_200M_uint64.bin data/raw/osm_cellids_200M_uint64.bin data/raw/wiki_ts_200M_uint64.bin
+===== books_200M_uint64 =====
+===== books_200M_uint64 =====
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+books_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=74.653
+books_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=47.388
+books_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=44.011
+books_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=44.760
+books_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=43.952
+books_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=74.653
+books_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=47.388
+books_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=44.011
+books_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=44.760
+books_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=43.952
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+books_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=218.909
+books_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=218.909
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+books_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=196.506
+books_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=196.506
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+books_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=202.312
+books_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=202.312
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+books_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=200.468
+books_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=200.468
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+books_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=204.489
+books_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=204.489
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+books_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=205.187
+books_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=205.187
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+books_200M_uint64 n=200000000 index=binary config=binary median_build_ms=235.880
+books_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3988.707
+books_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=693.452
+books_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=717.656
+books_200M_uint64 n=200000000 index=binary config=binary median_build_ms=235.880
+books_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3988.707
+books_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=693.452
+books_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=717.656
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+books_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.046
+books_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.285
+books_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=2.116
+books_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.199
+books_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.585
+books_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=19.540
+books_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=3.117
+books_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.325
+books_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.523
+books_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=200.101
+books_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=32.802
+books_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=72.472
+books_200M_uint64 n=200000000 index=binary config=binary median_build_ms=234.197
+books_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3969.646
+books_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=624.708
+books_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=1279.666
+books_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.046
+books_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.285
+books_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=2.116
+books_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.199
+books_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.585
+books_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=19.540
+books_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=3.117
+books_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.325
+books_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.523
+books_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=200.101
+books_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=32.802
+books_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=72.472
+books_200M_uint64 n=200000000 index=binary config=binary median_build_ms=234.197
+books_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3969.646
+books_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=624.708
+books_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=1279.666
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+books_200M_uint64 n=100000000 index=binary config=binary median_build_ms=99.904
+books_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=1904.449
+books_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=280.483
+books_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=318.849
+books_200M_uint64 n=100000000 index=binary config=binary median_build_ms=99.904
+books_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=1904.449
+books_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=280.483
+books_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=318.849
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_books_200M_uint64.json
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_books_200M_uint64.json
+case-study: data/raw/books_200M_uint64.bin n=200000000 buckets=16384 max_abs_error=3359
+case-study: data/raw/books_200M_uint64.bin n=200000000 buckets=16384 max_abs_error=3359
+===== fb_200M_uint64 =====
+===== fb_200M_uint64 =====
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+fb_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=54.971
+fb_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=44.957
+fb_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=41.413
+fb_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=41.584
+fb_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=40.485
+fb_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=54.971
+fb_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=44.957
+fb_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=41.413
+fb_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=41.584
+fb_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=40.485
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+fb_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=193.072
+fb_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=193.072
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+fb_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=191.024
+fb_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=191.024
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+fb_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=191.273
+fb_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=191.273
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+fb_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=194.645
+fb_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=194.645
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+fb_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=200.505
+fb_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=200.505
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+fb_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=198.727
+fb_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=198.727
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+fb_200M_uint64 n=200000000 index=binary config=binary median_build_ms=235.437
+fb_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3813.299
+fb_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=783.992
+fb_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=734.018
+fb_200M_uint64 n=200000000 index=binary config=binary median_build_ms=235.437
+fb_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3813.299
+fb_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=783.992
+fb_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=734.018
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+fb_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.032
+fb_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.262
+fb_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=2.057
+fb_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.174
+fb_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.500
+fb_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=18.983
+fb_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=4.270
+fb_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.215
+fb_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.365
+fb_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=192.502
+fb_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=41.906
+fb_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=68.980
+fb_200M_uint64 n=200000000 index=binary config=binary median_build_ms=213.947
+fb_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3845.421
+fb_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=977.912
+fb_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=1385.473
+fb_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.032
+fb_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.262
+fb_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=2.057
+fb_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.174
+fb_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.500
+fb_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=18.983
+fb_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=4.270
+fb_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.215
+fb_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.365
+fb_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=192.502
+fb_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=41.906
+fb_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=68.980
+fb_200M_uint64 n=200000000 index=binary config=binary median_build_ms=213.947
+fb_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3845.421
+fb_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=977.912
+fb_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=1385.473
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+fb_200M_uint64 n=100000000 index=binary config=binary median_build_ms=105.323
+fb_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=1905.727
+fb_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=400.540
+fb_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=382.084
+fb_200M_uint64 n=100000000 index=binary config=binary median_build_ms=105.323
+fb_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=1905.727
+fb_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=400.540
+fb_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=382.084
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_fb_200M_uint64.json
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_fb_200M_uint64.json
+case-study: data/raw/fb_200M_uint64.bin n=200000000 buckets=16384 max_abs_error=6100
+case-study: data/raw/fb_200M_uint64.bin n=200000000 buckets=16384 max_abs_error=6100
+===== osm_cellids_200M_uint64 =====
+===== osm_cellids_200M_uint64 =====
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=58.299
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=48.860
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=41.828
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=49.546
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=47.372
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=58.299
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=48.860
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=41.828
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=49.546
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=47.372
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=199.810
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=199.810
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=199.792
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=199.792
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=198.833
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=198.833
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=202.362
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=202.362
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=208.315
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=208.315
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=204.513
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=204.513
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+osm_cellids_200M_uint64 n=200000000 index=binary config=binary median_build_ms=244.947
+osm_cellids_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=4021.253
+osm_cellids_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=876.721
+osm_cellids_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=844.053
+osm_cellids_200M_uint64 n=200000000 index=binary config=binary median_build_ms=244.947
+osm_cellids_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=4021.253
+osm_cellids_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=876.721
+osm_cellids_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=844.053
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+osm_cellids_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.036
+osm_cellids_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.268
+osm_cellids_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=0.691
+osm_cellids_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.180
+osm_cellids_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.664
+osm_cellids_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=19.045
+osm_cellids_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=4.889
+osm_cellids_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.304
+osm_cellids_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.439
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=191.014
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=44.125
+osm_cellids_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=66.273
+osm_cellids_200M_uint64 n=200000000 index=binary config=binary median_build_ms=209.455
+osm_cellids_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3814.286
+osm_cellids_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=888.163
+osm_cellids_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=1484.572
+osm_cellids_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.036
+osm_cellids_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.268
+osm_cellids_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=0.691
+osm_cellids_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.180
+osm_cellids_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.664
+osm_cellids_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=19.045
+osm_cellids_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=4.889
+osm_cellids_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.304
+osm_cellids_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.439
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=191.014
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=44.125
+osm_cellids_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=66.273
+osm_cellids_200M_uint64 n=200000000 index=binary config=binary median_build_ms=209.455
+osm_cellids_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3814.286
+osm_cellids_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=888.163
+osm_cellids_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=1484.572
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+osm_cellids_200M_uint64 n=100000000 index=binary config=binary median_build_ms=120.478
+osm_cellids_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=2062.025
+osm_cellids_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=453.304
+osm_cellids_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=422.188
+osm_cellids_200M_uint64 n=100000000 index=binary config=binary median_build_ms=120.478
+osm_cellids_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=2062.025
+osm_cellids_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=453.304
+osm_cellids_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=422.188
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_osm_cellids_200M_uint64.json
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_osm_cellids_200M_uint64.json
+case-study: data/raw/osm_cellids_200M_uint64.bin n=200000000 buckets=16384 max_abs_error=90940
+case-study: data/raw/osm_cellids_200M_uint64.bin n=200000000 buckets=16384 max_abs_error=90940
+===== wiki_ts_200M_uint64 =====
+===== wiki_ts_200M_uint64 =====
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=46.416
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=39.937
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=44.168
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=41.431
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=41.163
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=46.416
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=39.937
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=44.168
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=41.431
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=41.163
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=200.520
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=200.520
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=201.415
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=201.415
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=203.655
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=203.655
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=205.247
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=205.247
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=207.564
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=207.564
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=206.850
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=206.850
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+wiki_ts_200M_uint64 n=90437011 index=binary config=binary median_build_ms=107.049
+wiki_ts_200M_uint64 n=90437011 index=rmi config=buckets=16384;mode=binary median_build_ms=1826.352
+wiki_ts_200M_uint64 n=90437011 index=pgm config=eps=64 median_build_ms=337.872
+wiki_ts_200M_uint64 n=90437011 index=tlx_btree config=tlx_btree median_build_ms=324.718
+wiki_ts_200M_uint64 n=90437011 index=binary config=binary median_build_ms=107.049
+wiki_ts_200M_uint64 n=90437011 index=rmi config=buckets=16384;mode=binary median_build_ms=1826.352
+wiki_ts_200M_uint64 n=90437011 index=pgm config=eps=64 median_build_ms=337.872
+wiki_ts_200M_uint64 n=90437011 index=tlx_btree config=tlx_btree median_build_ms=324.718
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+wiki_ts_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.039
+wiki_ts_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.308
+wiki_ts_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=2.080
+wiki_ts_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.180
+wiki_ts_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.561
+wiki_ts_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=19.721
+wiki_ts_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=5.339
+wiki_ts_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.404
+wiki_ts_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.492
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=202.228
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=42.977
+wiki_ts_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=75.559
+wiki_ts_200M_uint64 n=90437011 index=binary config=binary median_build_ms=104.891
+wiki_ts_200M_uint64 n=90437011 index=rmi config=buckets=16384;mode=binary median_build_ms=1823.138
+wiki_ts_200M_uint64 n=90437011 index=pgm config=eps=64 median_build_ms=335.490
+wiki_ts_200M_uint64 n=90437011 index=tlx_btree config=tlx_btree median_build_ms=677.243
+wiki_ts_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.039
+wiki_ts_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.308
+wiki_ts_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=2.080
+wiki_ts_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.180
+wiki_ts_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.561
+wiki_ts_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=19.721
+wiki_ts_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=5.339
+wiki_ts_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.404
+wiki_ts_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.492
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=202.228
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=42.977
+wiki_ts_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=75.559
+wiki_ts_200M_uint64 n=90437011 index=binary config=binary median_build_ms=104.891
+wiki_ts_200M_uint64 n=90437011 index=rmi config=buckets=16384;mode=binary median_build_ms=1823.138
+wiki_ts_200M_uint64 n=90437011 index=pgm config=eps=64 median_build_ms=335.490
+wiki_ts_200M_uint64 n=90437011 index=tlx_btree config=tlx_btree median_build_ms=677.243
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+wiki_ts_200M_uint64 n=90437011 index=binary config=binary median_build_ms=123.587
+wiki_ts_200M_uint64 n=90437011 index=rmi config=buckets=16384;mode=binary median_build_ms=2058.069
+wiki_ts_200M_uint64 n=90437011 index=pgm config=eps=64 median_build_ms=435.873
+wiki_ts_200M_uint64 n=90437011 index=tlx_btree config=tlx_btree median_build_ms=323.611
+wiki_ts_200M_uint64 n=90437011 index=binary config=binary median_build_ms=123.587
+wiki_ts_200M_uint64 n=90437011 index=rmi config=buckets=16384;mode=binary median_build_ms=2058.069
+wiki_ts_200M_uint64 n=90437011 index=pgm config=eps=64 median_build_ms=435.873
+wiki_ts_200M_uint64 n=90437011 index=tlx_btree config=tlx_btree median_build_ms=323.611
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_wiki_ts_200M_uint64.json
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_wiki_ts_200M_uint64.json
+case-study: data/raw/wiki_ts_200M_uint64.bin n=90437011 buckets=16384 max_abs_error=2935
+case-study: data/raw/wiki_ts_200M_uint64.bin n=90437011 buckets=16384 max_abs_error=2935
+merged 4 case-study records
+merged 4 case-study records
+benchmarks written to results/benchmarks.csv (1961 lines)
+benchmarks written to results/benchmarks.csv (1961 lines)
+WARNING not found in tex: ['MachineInfo']
+filled 118/119 macros; remaining TODO placeholders: 0
+benchmark CSVs present in results/
+== python analysis ==
+Resolved 17 packages in 1ms
+Checked 13 packages in 0.35ms
+analyze.py: rows=1960 summary_groups=224 wilcoxon_pairs=224
+  summary     -> /home/sifr/epsdelta/results/summary.csv
+  wilcoxon    -> /home/sifr/epsdelta/artifacts/proofs/wilcoxon_stats.csv
+  scaling     -> /home/sifr/epsdelta/artifacts/proofs/scaling_fits.json
+  case studies-> /home/sifr/epsdelta/artifacts/proofs/case_studies.json
+  tables      -> /home/sifr/epsdelta/paper/tables
+  figures     -> /home/sifr/epsdelta/paper/figures
+== latex ==
+-- compiling docs/proposal.tex --
+Rc files read:
+  NONE
+Latexmk: This is Latexmk, John Collins, 15 June 2025. Version 4.87.
+Latexmk: Nothing to do for 'proposal.tex'.
+Latexmk: All targets (proposal.pdf) are up-to-date
+
+-- compiling docs/progress_report.tex --
+Rc files read:
+  NONE
+Latexmk: This is Latexmk, John Collins, 15 June 2025. Version 4.87.
+Latexmk: Nothing to do for 'progress_report.tex'.
+Latexmk: All targets (progress_report.pdf) are up-to-date
+
+-- compiling paper/main.tex --
+Rc files read:
+  NONE
+Latexmk: This is Latexmk, John Collins, 15 June 2025. Version 4.87.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  figures/ablation_pgm.pdf
+  figures/ablation_rmi.pdf
+  figures/latency_by_dataset.pdf
+  figures/pareto.pdf
+  figures/scaling.pdf
+  tables/ablation_pgm.tex
+  tables/ablation_rmi.tex
+  tables/main_results.tex
+Category 'changed_user':
+  figures/ablation_pgm.pdf
+  figures/ablation_rmi.pdf
+  figures/latency_by_dataset.pdf
+  figures/pareto.pdf
+  figures/scaling.pdf
+  tables/ablation_pgm.tex
+  tables/ablation_rmi.tex
+  tables/main_results.tex
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -recorder  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(./lipics-v2021.cls
+Document Class: lipics-v2021 2023/05/12 v3.1.3 LIPIcs articles
+(/usr/share/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/share/texmf-dist/tex/latex/base/fleqn.clo)
+(/usr/share/texmf-dist/tex/latex/base/size10.clo))
+(/usr/share/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/share/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/share/texmf-dist/tex/latex/fontawesome5/fontawesome5.sty
+(/usr/share/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def))
+(/usr/share/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty)
+(/usr/share/texmf-dist/tex/latex/l3packages/xparse/xparse.sty)
+(/usr/share/texmf-dist/tex/latex/fontawesome5/fontawesome5-generic-helper.sty
+(/usr/share/texmf-dist/tex/latex/fontawesome5/fontawesome5-mapping.def)))
+(/usr/share/texmf-dist/tex/latex/base/fontenc.sty
+(/usr/share/texmf-dist/tex/latex/lm/t1lmr.fd))
+(/usr/share/texmf-dist/tex/latex/base/textcomp.sty)
+(/usr/share/texmf-dist/tex/latex/amsfonts/eucal.sty)
+(/usr/share/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texmf-dist/tex/generic/soul/soul.sty
+(/usr/share/texmf-dist/tex/generic/soul/soul-ori.sty)
+(/usr/share/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/usr/share/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+(/usr/share/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/share/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/share/texmf-dist/tex/generic/babel/nil.ldf))
+(/usr/share/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texmf-dist/tex/latex/tools/enumerate.sty)
+(/usr/share/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/share/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texmf-dist/tex/latex/multirow/multirow.sty)
+(/usr/share/texmf-dist/tex/latex/tools/tabularx.sty)
+(/usr/share/texmf-dist/tex/latex/threeparttable/threeparttable.sty)
+(/usr/share/texmf-dist/tex/latex/listings/listings.sty
+(/usr/share/texmf-dist/tex/latex/listings/lstpatch.sty)
+(/usr/share/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texmf-dist/tex/latex/listings/listings.cfg))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(/usr/share/texmf-dist/tex/latex/lineno/lineno.sty
+(/usr/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/share/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)))
+(/usr/share/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty))
+(/usr/share/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty))
+(/usr/share/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/share/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texmf-dist/tex/latex/totpages/totpages.sty
+(/usr/share/texmf-dist/tex/latex/everyshi/everyshi.sty))
+(/usr/share/texmf-dist/tex/latex/caption/caption.sty
+(/usr/share/texmf-dist/tex/latex/caption/caption3.sty))
+(/usr/share/texmf-dist/tex/latex/graphics/rotating.sty
+(/usr/share/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texmf-dist/tex/latex/caption/subcaption.sty)
+(/usr/share/texmf-dist/tex/generic/xstring/xstring.sty
+(/usr/share/texmf-dist/tex/generic/xstring/xstring.tex))
+(/usr/share/texmf-dist/tex/latex/comment/comment.sty
+Excluding comment 'comment') Excluding comment 'CCSXML'
+(/usr/share/texmf-dist/tex/latex/amscls/amsthm.sty))
+(/usr/share/texmf-dist/tex/latex/booktabs/booktabs.sty) (./main.aux)
+(/usr/share/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/share/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (./main.out)
+(./main.out) (/usr/share/texmf-dist/tex/latex/lm/t1lmss.fd)
+(/usr/share/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/share/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/share/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/share/texmf-dist/tex/latex/lm/omxlmex.fd)
+(/usr/share/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/share/texmf-dist/tex/latex/lm/t1lmtt.fd)
+Overfull \hbox (1.54375pt too wide) in paragraph at lines 292--305
+\T1/lmtt/m/n/10 artifacts/proofs/correctness_test.log\T1/lmr/m/n/10 (-20) ). Se
+cond, hyperparameters are tuned on disjoint
+[1.1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/f
+onts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf-dist/fonts/enc/dvips/lm/lm-mathit
+.enc}{/usr/share/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf-
+dist/fonts/enc/dvips/lm/lm-rm.enc}]
+Overfull \hbox (21.6321pt too wide) in paragraph at lines 319--322
+[]\T1/lmr/m/n/10 (-20) Pinned reproducible pipeline (fixed commits/flags; numbe
+rs traceable to \T1/lmtt/m/n/10 results/summary.csv
+[2.2]
+Overfull \hbox (4.89182pt too wide) in paragraph at lines 406--412
+\T1/lmr/m/n/10 (-20) The baseline owns the sorted keys and answers with \T1/lmt
+t/m/n/10 std::lower_bound\T1/lmr/m/n/10 (-20) : $\OML/lmm/m/it/10 O\OT1/lmr/m/n
+/10 (-20) ([] \OML/lmm/m/it/10 N\OT1/lmr/m/n/10 (-20) )$ \T1/lmr/m/n/10 (-20) c
+omparisons,
+
+Overfull \hbox (22.3915pt too wide) in paragraph at lines 414--429
+\T1/lmtt/m/n/10 b6af589954fafd334f2f373b057a8886e1c6abc8\T1/lmr/m/n/10 (-20) ) 
+in \T1/lmtt/m/n/10 include/tlx_btree_wrapper.hpp \T1/lmr/m/n/10 (-20) (multiset
+,
+[3.3]
+Overfull \hbox (179.8861pt too wide) in paragraph at lines 448--465
+\T1/lmr/m/n/10 (-20) The baseline wraps upstream [[]] (\T1/lmtt/m/n/10 include/
+pgm_index_wrapper.hpp\T1/lmr/m/n/10 (-20) ; pinned commit \T1/lmtt/m/n/10 c6fcf
+3d34e55eb0061b01e2f49dfcbdb711f1407\T1/lmr/m/n/10 (-20) ).
+
+Underfull \hbox (badness 10000) in paragraph at lines 476--476
+[]|\T1/lmr/m/n/9 (+20) Binary
+
+Underfull \hbox (badness 10000) in paragraph at lines 476--477
+[]|\T1/lmr/m/n/9 (+20) by
+
+Underfull \hbox (badness 10000) in paragraph at lines 477--477
+[]|\T1/lmr/m/n/9 (+20) B+-tree
+
+Underfull \hbox (badness 10000) in paragraph at lines 477--477
+[]|$\OML/lmm/m/it/9 O\OT1/lmr/m/n/9 (+20) ([][] \OML/lmm/m/it/9 N\OT1/lmr/m/n/9
+ (+20) )$ \T1/lmr/m/n/9 (+20) descent
+
+Underfull \hbox (badness 10000) in paragraph at lines 477--477
+[]|$\OML/lmm/m/it/9 O\OT1/lmr/m/n/9 (+20) (\OML/lmm/m/it/9 N\OT1/lmr/m/n/9 (+20
+) )$ \T1/lmr/m/n/9 (+20) nodes
+
+Underfull \hbox (badness 1189) in paragraph at lines 477--477
+\OT1/lmr/m/n/9 (+20) + \OML/lmm/m/it/9 O\OT1/lmr/m/n/9 (+20) (\OML/lmm/m/it/9 N
+=k\OT1/lmr/m/n/9 (+20) )$ \T1/lmr/m/n/9 (+20) table
+
+Underfull \hbox (badness 10000) in paragraph at lines 477--478
+[]|\T1/lmr/m/n/9 (+20) tree search
+
+Underfull \hbox (badness 10000) in paragraph at lines 478--478
+[]|$\OML/lmm/m/it/9 O\OT1/lmr/m/n/9 (+20) ([] \OML/lmm/m/it/9 B\OT1/lmr/m/n/9 (
++20) )$ \T1/lmr/m/n/9 (+20) select
+
+Underfull \hbox (badness 3780) in paragraph at lines 478--478
+\OT1/lmr/m/n/9 (+20) + \OML/lmm/m/it/9 O\OT1/lmr/m/n/9 (+20) ([] \OML/lmm/m/it/
+9 W\OT1/lmr/m/n/9 (+20) )$ \T1/lmr/m/n/9 (+20) / $\OML/lmm/m/it/9 O\OT1/lmr/m/n
+/9 (+20) (\OML/lmm/m/it/9 W\OT1/lmr/m/n/9 (+20) )$
+
+Underfull \hbox (badness 10000) in paragraph at lines 478--479
+\OT1/lmr/m/n/9 (+20) +$ \T1/lmr/m/n/9 (+20) neighbour
+
+Underfull \hbox (badness 10000) in paragraph at lines 479--479
+[]|$\OML/lmm/m/it/9 O\OT1/lmr/m/n/9 (+20) ([] \OML/lmm/m/it/9 S\OT1/lmr/m/n/9 (
++20) )$ \T1/lmr/m/n/9 (+20) locate
+
+Underfull \hbox (badness 10000) in paragraph at lines 479--480
+[]|$\OML/lmm/m/it/9 "$\T1/lmr/m/n/9 (+20) -guaranteed
+
+Underfull \hbox (badness 10000) in paragraph at lines 479--480
+\T1/lmr/m/n/9 (+20) window $\OT1/lmr/m/n/9 (+20) +$
+[4.4] [5.5] (./tables/main_results.tex)
+Overfull \hbox (153.81956pt too wide) in paragraph at lines 4--588
+ [][] 
+[6.6 <./figures/latency_by_dataset.pdf>] [7.7] (./tables/ablation_pgm.tex)
+Overfull \hbox (279.52464pt too wide) in paragraph at lines 6--725
+ [][] 
+(./tables/ablation_rmi.tex)
+Overfull \hbox (290.80104pt too wide) in paragraph at lines 6--738
+ [][] 
+
+Overfull \hbox (25.84413pt too wide) in paragraph at lines 767--774
+\T1/lmr/m/n/10 (-20) Figure []5[] tracks held-out latency over the ladder ($\OT
+1/lmr/m/n/10 (-20) 10[]\OML/lmm/m/it/10 ; \OT1/lmr/m/n/10 (-20) 10[]\OML/lmm/m/
+it/10 ; \OT1/lmr/m/n/10 (-20) 10[]\OML/lmm/m/it/10 ; \OT1/lmr/m/n/10 (-20) 10[]
+$\T1/lmr/m/n/10 (-20) , full $\OML/lmm/m/it/10 N$\T1/lmr/m/n/10 (-20) ; fits in
+ \T1/lmtt/m/n/10 artifacts/proofs/
+[8.8 <./figures/pareto.pdf>] [9.9] [10.10 <./figures/ablation_pgm.pdf> <./figur
+es/ablation_rmi.pdf>]
+Overfull \hbox (1.2552pt too wide) in paragraph at lines 813--826
+\T1/lmtt/m/n/10 IIndex \T1/lmr/m/n/10 (-20) dispatch inflates absolute ns/query
+ (cancelling in comparisons)---hence rankings/ratios,
+[11.11 <./figures/scaling.pdf>]
+Overfull \hbox (1.51976pt too wide) in paragraph at lines 889--905
+\T1/lmr/m/n/10 (-20) 323.7/557.5 vs. 439.1/ 1209.8 on \T1/lmtt/m/n/10 fb\T1/lmr
+/m/n/10 (-20) , 323.4/575.0 vs. 435.6/1212.0 on \T1/lmtt/m/n/10 osm_cellids\T1/
+lmr/m/n/10 (-20) , 249.5/293.4
+[12.12] (./main.bbl [13.13]) [14.14] (./main.aux) )
+(see the transcript file for additional information)</usr/share/texmf-dist/font
+s/type1/public/lm/lmbx10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmbx1
+2.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf-
+dist/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf-dist/fonts/type1/public
+/lm/lmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/shar
+e/texmf-dist/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf-dist/fonts/type1
+/public/lm/lmr10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmr6.pfb></us
+r/share/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf-dist/fonts/
+type1/public/lm/lmr9.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmri10.pf
+b></usr/share/texmf-dist/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf-dist
+/fonts/type1/public/lm/lmss8.pfb></usr/share/texmf-dist/fonts/type1/public/lm/l
+mssbx10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/share
+/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf-dist/fonts/type1/
+public/lm/lmsy9.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmtk10.pfb></u
+sr/share/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf-dist/fon
+ts/type1/public/lm/lmtt9.pfb>
+Output written on main.pdf (14 pages, 578641 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.fls'
+Latexmk: Examining 'main.log'
+Latexmk: Found input bbl file 'main.bbl'
+Latexmk: Log file says output to 'main.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file 'main.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: All targets (main.pdf) are up-to-date
+
+-- compiling slides/presentation.tex --
+Rc files read:
+  NONE
+Latexmk: This is Latexmk, John Collins, 15 June 2025. Version 4.87.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  ../paper/figures/ablation_pgm.pdf
+  ../paper/figures/ablation_rmi.pdf
+  ../paper/figures/latency_by_dataset.pdf
+  ../paper/figures/pareto.pdf
+Category 'changed_user':
+  ../paper/figures/ablation_pgm.pdf
+  ../paper/figures/ablation_rmi.pdf
+  ../paper/figures/latency_by_dataset.pdf
+  ../paper/figures/pareto.pdf
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -recorder  "presentation.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./presentation.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/share/texmf-dist/tex/latex/beamer/beamer.cls
+Document Class: beamer 2026/01/22 v3.77 A class for typesetting presentations
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasemodes.sty
+(/usr/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasedecode.sty))
+(/usr/share/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbaseoptions.sty
+(/usr/share/texmf-dist/tex/latex/graphics/keyval.sty))
+(/usr/share/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texmf-dist/tex/generic/iftex/ifvtex.sty))
+(/usr/share/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def)
+(/usr/share/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/usr/share/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/usr/share/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.te
+x))) (/usr/share/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code
+.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.te
+x) (/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics
+.code.tex) (/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)))
+(/usr/share/texmf-dist/tex/latex/base/size11.clo)
+(/usr/share/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/usr/share/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/usr/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+(/usr/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def)))
+(/usr/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex))
+(/usr/share/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/usr/share/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+) (/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex)
+
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.t
+ex) (/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.te
+x) (/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex)
+ (/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex)
+(/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex)))
+(/usr/share/texmf-dist/tex/latex/pgf/utilities/xxcolor.sty)
+(/usr/share/texmf-dist/tex/latex/base/atbegshi-ltx.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+
+Package hyperref Message: Stopped early.
+
+) (/usr/share/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbaserequires.sty
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasecompatibility.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasefont.sty
+(/usr/share/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texmf-dist/tex/latex/sansmathaccent/sansmathaccent.sty
+(/usr/share/texmf-dist/tex/latex/koma-script/scrlfile.sty
+(/usr/share/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+(/usr/share/texmf-dist/tex/latex/koma-script/scrlogo.sty)))))
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasetranslator.sty
+(/usr/share/texmf-dist/tex/latex/translator/translator.sty))
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasemisc.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasetwoscreens.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbaseoverlay.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasetitle.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasesection.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbaseframe.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbaseverbatim.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbaseframesize.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbaseframecomponents.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasecolor.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasenotes.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasetoc.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasetemplates.sty
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbaseauxtemplates.sty
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbaseboxes.sty)))
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbaselocalstructure.sty
+(/usr/share/texmf-dist/tex/latex/tools/enumerate.sty))
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasenavigation.sty
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasenavigationsymbols.tex))
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasetheorems.sty
+(/usr/share/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texmf-dist/tex/latex/amscls/amsthm.sty))
+(/usr/share/texmf-dist/tex/latex/beamer/beamerbasethemes.sty))
+(/usr/share/texmf-dist/tex/latex/beamer/beamerthemedefault.sty
+(/usr/share/texmf-dist/tex/latex/beamer/beamerfontthemedefault.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamercolorthemedefault.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerinnerthemedefault.sty)
+(/usr/share/texmf-dist/tex/latex/beamer/beamerouterthemedefault.sty)))
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\\' on input line 13.
+
+(/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./presentation.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(./presentation.out) (./presentation.out)
+(/usr/share/texmf-dist/tex/latex/translator/translator-basic-dictionary-English
+.dict)
+(/usr/share/texmf-dist/tex/latex/translator/translator-bibliography-dictionary-
+English.dict)
+(/usr/share/texmf-dist/tex/latex/translator/translator-environment-dictionary-E
+nglish.dict)
+(/usr/share/texmf-dist/tex/latex/translator/translator-months-dictionary-Englis
+h.dict)
+(/usr/share/texmf-dist/tex/latex/translator/translator-numbers-dictionary-Engli
+sh.dict)
+(/usr/share/texmf-dist/tex/latex/translator/translator-theorem-dictionary-Engli
+sh.dict) (./presentation.nav) (/usr/share/texmf-dist/tex/latex/amsfonts/umsa.fd
+) (/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texmf-dist/tex/latex/sansmathaccent/ot1mathkerncmss.fd) [1{/var/lib
+/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] [4] [5] [6] [7]
+Overfull \vbox (219.31812pt too high) detected at line 106
+[8 <../paper/figures/ablation_pgm.pdf> <../paper/figures/ablation_rmi.pdf>]
+[9] [10]
+Overfull \vbox (254.00769pt too high) detected at line 140
+[11 <../paper/figures/latency_by_dataset.pdf> <../paper/figures/pareto.pdf>]
+[12] [13] [14] (./presentation.aux) )
+(see the transcript file for additional information)</usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmmi12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/c
+mss10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></us
+r/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/share/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmssi10.pfb></usr/share/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
+8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/sh
+are/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
+Output written on presentation.pdf (14 pages, 233655 bytes).
+Transcript written on presentation.log.
+Latexmk: Getting log file 'presentation.log'
+Latexmk: Examining 'presentation.fls'
+Latexmk: Examining 'presentation.log'
+Latexmk: Log file says output to 'presentation.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+Latexmk: All targets (presentation.pdf) are up-to-date
+
+--- undefined reference check ---
+no undefined references in logs
+docs/proposal.pdf: Pages:           2
+docs/progress_report.pdf: Pages:           2
+paper/main.pdf: Pages:           14
+slides/presentation.pdf: Pages:           14
+== reproduce complete ==
+artifacts/proofs/:
+total 412K
+-rw-r--r-- 1 sifr sifr  93K Dec 14 18:22 case_studies.json
+-rw-r--r-- 1 sifr sifr 6.1K Dec 14 04:54 citations_audit.md
+-rw-r--r-- 1 sifr sifr 9.9K Dec 14 18:09 correctness_test.log
+-rw-r--r-- 1 sifr sifr 5.5K Dec 14 18:08 machine_info.txt
+-rw-r--r-- 1 sifr sifr  92K Dec 14 18:22 reproduce_run.log
+drwxr-xr-x 2 sifr sifr   81 Dec 14 14:58 run1_interfered
+-rw-r--r-- 1 sifr sifr  34K Dec 14 18:05 sanity_check.md
+-rw-r--r-- 1 sifr sifr 8.2K Dec 14 18:22 scaling_fits.json
+-rw-r--r-- 1 sifr sifr  15K Dec 14 05:51 sosd_provenance.md
+-rw-r--r-- 1 sifr sifr  31K Dec 14 18:22 wilcoxon_stats.csv
+
+paper/figures/:
+total 132K
+-rw-r--r-- 1 sifr sifr 22K Dec 14 18:22 ablation_pgm.pdf
+-rw-r--r-- 1 sifr sifr 22K Dec 14 18:22 ablation_rmi.pdf
+-rw-r--r-- 1 sifr sifr 21K Dec 14 18:22 latency_by_dataset.pdf
+-rw-r--r-- 1 sifr sifr 23K Dec 14 18:22 pareto.pdf
+-rw-r--r-- 1 sifr sifr 36K Dec 14 18:22 scaling.pdf
+
+results/:
+total 26M
+-rw-r--r-- 1 sifr sifr  24K Dec 14 14:57 benchmark_run.log
+-rw-r--r-- 1 sifr sifr 216K Dec 14 18:22 benchmarks.csv
+-rw-r--r-- 1 sifr sifr 3.3M Dec 14 18:12 case_books_200M_uint64.json
+-rw-r--r-- 1 sifr sifr 3.2M Dec 14 18:16 case_fb_200M_uint64.json
+-rw-r--r-- 1 sifr sifr 3.3M Dec 14 18:19 case_osm_cellids_200M_uint64.json
+-rw-r--r-- 1 sifr sifr  13M Dec 14 18:22 case_studies_raw.json
+-rw-r--r-- 1 sifr sifr 3.1M Dec 14 18:22 case_wiki_ts_200M_uint64.json
+-rw-r--r-- 1 sifr sifr  88K Dec 14 18:22 summary.csv
