@@ -1,205 +1,185 @@
 datasets: data/raw/books_200M_uint64.bin data/raw/fb_200M_uint64.bin data/raw/osm_cellids_200M_uint64.bin data/raw/wiki_ts_200M_uint64.bin
-===== books_200M_uint64 =====
+===== books_200M_uint64 (deduped N=200000000) =====
 >> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-books_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=49.602
-books_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=33.220
-books_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=29.208
-books_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=29.556
-books_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=29.933
+books_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=50.945
+books_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=34.514
+books_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=30.296
+books_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=28.651
+books_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=28.853
 >> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-books_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=190.819
+books_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=190.555
 >> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-books_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=193.658
+books_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=194.400
 >> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-books_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=193.719
+books_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=194.662
 >> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-books_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=192.228
+books_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=194.367
 >> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-books_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=196.281
+books_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=197.006
 >> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-books_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=200.655
+books_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=196.715
 >> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
-books_200M_uint64 n=200000000 index=binary config=binary median_build_ms=192.617
-books_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3800.812
-books_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=603.125
-books_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=622.504
->> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
-books_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.030
-books_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.271
-books_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=0.530
-books_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.171
-books_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.532
-books_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=18.978
-books_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=2.459
-books_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.125
-books_200M_uint64 n=10000000 index=binary config=binary median_build_ms=9.950
-books_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=190.483
-books_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=28.310
-books_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=66.438
-books_200M_uint64 n=200000000 index=binary config=binary median_build_ms=206.324
-books_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3804.352
-books_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=623.255
-books_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=1277.300
+books_200M_uint64 n=200000000 index=binary config=binary median_build_ms=614.405
+books_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3802.136
+books_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=613.453
+books_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=2518.927
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+books_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.036
+books_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.313
+books_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=2.009
+books_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.279
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 1000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+books_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.526
+books_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=18.968
+books_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=3.968
+books_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=5.166
+>> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+books_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.054
+books_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=127.395
 >> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
-books_200M_uint64 n=100000000 index=binary config=binary median_build_ms=104.764
-books_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=1904.822
-books_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=281.792
-books_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=315.393
+books_200M_uint64 n=100000000 index=binary config=binary median_build_ms=107.091
+books_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=1901.177
+books_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=285.718
+books_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=1246.670
 >> ./build/epsdelta_benchmark --files data/raw/books_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_books_200M_uint64.json
 case-study: data/raw/books_200M_uint64.bin n=200000000 buckets=16384 max_abs_error=3359
-===== fb_200M_uint64 =====
+===== fb_200M_uint64 (deduped N=200000000) =====
 >> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-fb_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=54.922
-fb_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=46.515
-fb_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=43.939
-fb_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=39.775
-fb_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=34.561
+fb_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=54.124
+fb_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=45.598
+fb_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=42.109
+fb_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=39.523
+fb_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=34.302
 >> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-fb_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=193.265
+fb_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=190.234
 >> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-fb_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=193.298
+fb_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=189.950
 >> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-fb_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=193.562
+fb_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=190.352
 >> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-fb_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=193.630
+fb_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=192.974
 >> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-fb_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=196.207
+fb_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=197.019
 >> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-fb_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=195.955
+fb_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=199.701
 >> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
-fb_200M_uint64 n=200000000 index=binary config=binary median_build_ms=192.788
-fb_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3801.338
-fb_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=783.971
-fb_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=752.892
->> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
-fb_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.032
-fb_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.294
-fb_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=2.061
-fb_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.173
-fb_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.490
-fb_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=19.571
-fb_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=6.603
-fb_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.473
-fb_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.964
-fb_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=195.349
-fb_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=53.154
-fb_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=70.663
-fb_200M_uint64 n=200000000 index=binary config=binary median_build_ms=225.497
-fb_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3808.212
-fb_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=790.660
-fb_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=1328.858
+fb_200M_uint64 n=200000000 index=binary config=binary median_build_ms=275.194
+fb_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3819.579
+fb_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=786.374
+fb_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=2531.494
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+fb_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.055
+fb_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.280
+fb_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=2.121
+fb_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.412
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 1000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+fb_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.628
+fb_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=19.859
+fb_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=6.187
+fb_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=5.620
+>> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+fb_200M_uint64 n=10000000 index=binary config=binary median_build_ms=11.742
+fb_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=134.798
 >> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
-fb_200M_uint64 n=100000000 index=binary config=binary median_build_ms=104.568
-fb_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=1940.638
-fb_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=422.901
-fb_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=369.779
+fb_200M_uint64 n=100000000 index=binary config=binary median_build_ms=103.993
+fb_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=1959.317
+fb_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=438.818
+fb_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=1346.429
 >> ./build/epsdelta_benchmark --files data/raw/fb_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_fb_200M_uint64.json
 case-study: data/raw/fb_200M_uint64.bin n=200000000 buckets=16384 max_abs_error=6100
-===== osm_cellids_200M_uint64 =====
+===== osm_cellids_200M_uint64 (deduped N=200000000) =====
 >> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=51.515
-osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=45.945
-osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=46.739
-osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=46.657
-osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=46.301
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=54.310
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=46.052
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=41.081
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=39.501
+osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=39.064
 >> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=190.402
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=190.657
 >> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=192.657
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=194.118
 >> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=193.796
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=190.651
 >> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=190.431
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=190.454
 >> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=195.605
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=196.163
 >> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
-osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=199.327
+osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=198.848
 >> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
-osm_cellids_200M_uint64 n=200000000 index=binary config=binary median_build_ms=198.895
-osm_cellids_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3799.732
-osm_cellids_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=762.170
-osm_cellids_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=776.980
->> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
-osm_cellids_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.031
-osm_cellids_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.307
-osm_cellids_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=0.693
-osm_cellids_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.176
-osm_cellids_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.454
-osm_cellids_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=19.347
-osm_cellids_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=4.138
-osm_cellids_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.219
-osm_cellids_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.285
-osm_cellids_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=194.496
-osm_cellids_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=41.748
-osm_cellids_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=68.669
-osm_cellids_200M_uint64 n=200000000 index=binary config=binary median_build_ms=197.986
-osm_cellids_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3860.343
-osm_cellids_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=762.504
-osm_cellids_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=1303.762
+osm_cellids_200M_uint64 n=200000000 index=binary config=binary median_build_ms=205.820
+osm_cellids_200M_uint64 n=200000000 index=rmi config=buckets=16384;mode=binary median_build_ms=3808.335
+osm_cellids_200M_uint64 n=200000000 index=pgm config=eps=64 median_build_ms=766.959
+osm_cellids_200M_uint64 n=200000000 index=tlx_btree config=tlx_btree median_build_ms=2481.989
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+osm_cellids_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.033
+osm_cellids_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.320
+osm_cellids_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=0.484
+osm_cellids_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.288
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 1000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+osm_cellids_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.458
+osm_cellids_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=18.950
+osm_cellids_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=3.808
+osm_cellids_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=5.353
+>> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+osm_cellids_200M_uint64 n=10000000 index=binary config=binary median_build_ms=9.397
+osm_cellids_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=125.649
 >> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
-osm_cellids_200M_uint64 n=100000000 index=binary config=binary median_build_ms=106.777
-osm_cellids_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=1929.947
-osm_cellids_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=392.656
-osm_cellids_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=367.740
+osm_cellids_200M_uint64 n=100000000 index=binary config=binary median_build_ms=96.597
+osm_cellids_200M_uint64 n=100000000 index=rmi config=buckets=16384;mode=binary median_build_ms=1895.186
+osm_cellids_200M_uint64 n=100000000 index=pgm config=eps=64 median_build_ms=392.356
+osm_cellids_200M_uint64 n=100000000 index=tlx_btree config=tlx_btree median_build_ms=1241.811
 >> ./build/epsdelta_benchmark --files data/raw/osm_cellids_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_osm_cellids_200M_uint64.json
 case-study: data/raw/osm_cellids_200M_uint64.bin n=200000000 buckets=16384 max_abs_error=90940
-===== wiki_ts_200M_uint64 =====
+===== wiki_ts_200M_uint64 (deduped N=90437011) =====
 >> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode ablation_pgm --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
 warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
-wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=42.543
-wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=37.019
-wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=35.503
-wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=36.207
-wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=36.137
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=4 median_build_ms=42.409
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=16 median_build_ms=40.769
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=36.790
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=256 median_build_ms=37.074
+wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=1024 median_build_ms=36.593
 >> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
 warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
-wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=190.411
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=binary median_build_ms=190.224
 >> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 1024 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
 warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
-wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=189.897
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=1024;mode=linear median_build_ms=189.561
 >> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
 warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
-wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=190.312
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=190.938
 >> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 16384 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
 warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
-wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=191.026
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=linear median_build_ms=190.745
 >> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
 warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
-wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=196.868
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=binary median_build_ms=195.773
 >> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes rmi --rmi-buckets 262144 --rmi-mode linear --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 777
 warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
-wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=197.008
+wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=262144;mode=linear median_build_ms=197.320
 >> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
 warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
-wiki_ts_200M_uint64 n=90437011 index=binary config=binary median_build_ms=96.038
-wiki_ts_200M_uint64 n=90437011 index=rmi config=buckets=16384;mode=binary median_build_ms=1746.140
-wiki_ts_200M_uint64 n=90437011 index=pgm config=eps=64 median_build_ms=293.402
-wiki_ts_200M_uint64 n=90437011 index=tlx_btree config=tlx_btree median_build_ms=287.094
->> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode scaling --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+wiki_ts_200M_uint64 n=90437011 index=binary config=binary median_build_ms=93.448
+wiki_ts_200M_uint64 n=90437011 index=rmi config=buckets=16384;mode=binary median_build_ms=1719.337
+wiki_ts_200M_uint64 n=90437011 index=pgm config=eps=64 median_build_ms=294.949
+wiki_ts_200M_uint64 n=90437011 index=tlx_btree config=tlx_btree median_build_ms=1104.511
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
 warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
-wiki_ts_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.030
-wiki_ts_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.257
-wiki_ts_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=0.679
-wiki_ts_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.168
-wiki_ts_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.450
-wiki_ts_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=18.967
-wiki_ts_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=3.887
-wiki_ts_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=2.498
-wiki_ts_200M_uint64 n=10000000 index=binary config=binary median_build_ms=11.340
-wiki_ts_200M_uint64 n=10000000 index=rmi config=buckets=16384;mode=binary median_build_ms=191.072
-wiki_ts_200M_uint64 n=10000000 index=pgm config=eps=64 median_build_ms=37.333
-wiki_ts_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=66.462
-wiki_ts_200M_uint64 n=90437011 index=binary config=binary median_build_ms=93.892
-wiki_ts_200M_uint64 n=90437011 index=rmi config=buckets=16384;mode=binary median_build_ms=1721.659
-wiki_ts_200M_uint64 n=90437011 index=pgm config=eps=64 median_build_ms=293.092
-wiki_ts_200M_uint64 n=90437011 index=tlx_btree config=tlx_btree median_build_ms=593.638
->> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 100000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+wiki_ts_200M_uint64 n=100000 index=binary config=binary median_build_ms=0.056
+wiki_ts_200M_uint64 n=100000 index=rmi config=buckets=16384;mode=binary median_build_ms=2.281
+wiki_ts_200M_uint64 n=100000 index=pgm config=eps=64 median_build_ms=0.691
+wiki_ts_200M_uint64 n=100000 index=tlx_btree config=tlx_btree median_build_ms=0.343
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,rmi,pgm,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 1000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
 warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
-wiki_ts_200M_uint64 n=90437011 index=binary config=binary median_build_ms=87.710
-wiki_ts_200M_uint64 n=90437011 index=rmi config=buckets=16384;mode=binary median_build_ms=1721.387
-wiki_ts_200M_uint64 n=90437011 index=pgm config=eps=64 median_build_ms=297.340
-wiki_ts_200M_uint64 n=90437011 index=tlx_btree config=tlx_btree median_build_ms=280.858
+wiki_ts_200M_uint64 n=1000000 index=binary config=binary median_build_ms=0.533
+wiki_ts_200M_uint64 n=1000000 index=rmi config=buckets=16384;mode=binary median_build_ms=19.333
+wiki_ts_200M_uint64 n=1000000 index=pgm config=eps=64 median_build_ms=3.452
+wiki_ts_200M_uint64 n=1000000 index=tlx_btree config=tlx_btree median_build_ms=5.077
+>> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --out results/benchmarks.csv --mode main --indexes binary,tlx --pgm-eps 64 --rmi-buckets 16384 --rmi-mode binary --n 10000000 --repetitions 7 --warmup 2 --queries-per-batch 100000 --seed 42
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before benchmarking
+wiki_ts_200M_uint64 n=10000000 index=binary config=binary median_build_ms=10.846
+wiki_ts_200M_uint64 n=10000000 index=tlx_btree config=tlx_btree median_build_ms=131.077
 >> ./build/epsdelta_benchmark --files data/raw/wiki_ts_200M_uint64.bin --rmi-buckets 16384 --rmi-mode binary --case-study results/case_wiki_ts_200M_uint64.json
 case-study: data/raw/wiki_ts_200M_uint64.bin n=90437011 buckets=16384 max_abs_error=2935
 merged 4 case-study records
-benchmarks written to results/benchmarks.csv (1961 lines)
+benchmarks written to results/benchmarks.csv (1569 lines)

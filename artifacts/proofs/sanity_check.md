@@ -355,22 +355,22 @@ group key). Cells below are filled from our run 2; published numbers were NOT pa
 
 | index | dataset | latency ns/query (median) | memory bytes-per-key | source group key |
 |---|---|---|---|---|
-| binary search | books | 426.4 | 8.0000 (index-only 0.0000) | summary.csv books n=200000000 existing |
-| binary search | fb | 439.1 | 8.0000 (0.0000) | fb n=200000000 existing |
-| binary search | osm_cellids | 435.6 | 8.0000 (0.0000) | osm n=200000000 existing |
-| binary search | wiki_ts | 387.5 | 8.0000 (0.0000) | wiki n=90437011 existing |
-| B-tree (TLX wrapper) | books | 1168.9 | 9.6587 (1.6587) | tlx_btree config |
-| B-tree (TLX wrapper) | fb | 1209.8 | 9.6587 (1.6587) | tlx_btree |
-| B-tree (TLX wrapper) | osm_cellids | 1212.0 | 9.6587 (1.6587) | tlx_btree |
-| B-tree (TLX wrapper) | wiki_ts | 1031.7 | 9.6987 (1.6987) | tlx_btree, n=90437011 |
-| RMI (B=16384, binary last-mile) | books | 353.0 | 8.0066 (0.0066) | tuning knee B=1024; eval B=16384 |
-| RMI (B=16384) | fb | 557.5 | 8.0066 (0.0066) | knee B=16384 |
-| RMI (B=16384) | osm_cellids | 575.0 | 8.0066 (0.0066) | knee B=16384; max bucket err 90940 |
-| RMI (B=16384) | wiki_ts | 293.4 | 8.0145 (0.0145) | knee B=16384 |
-| PGM-index (eps=64) | books | 233.8 | 8.0065 (0.0065) | knee eps=16 |
-| PGM-index (eps=64) | fb | 323.7 | 8.0426 (0.0426) | knee eps=16 |
-| PGM-index (eps=64) | osm_cellids | 323.4 | 8.0269 (0.0269) | knee eps=16 |
-| PGM-index (eps=64) | wiki_ts | 249.5 | 8.0021 (0.0021) | knee eps=16 |
+| binary search | books | 421.9 | 8.0000 (index-only 0.0000) | summary.csv books n=200000000 existing |
+| binary search | fb | 420.7 | 8.0000 (0.0000) | fb n=200000000 existing |
+| binary search | osm_cellids | 436.7 | 8.0000 (0.0000) | osm n=200000000 existing |
+| binary search | wiki_ts | 386.6 | 8.0000 (0.0000) | wiki n=90437011 existing |
+| B-tree (TLX btree_map) | books | 701.8 | 18.5625 (10.5625) | tlx_btree config |
+| B-tree (TLX btree_map) | fb | 702.6 | 18.5625 (10.5625) | tlx_btree |
+| B-tree (TLX btree_map) | osm_cellids | 702.8 | 18.5625 (10.5625) | tlx_btree |
+| B-tree (TLX btree_map) | wiki_ts | 845.0 | 18.5625 (10.5625) | tlx_btree, n=90437011 |
+| RMI (B=16384, binary last-mile) | books | 351.9 | 8.0066 (0.0066) | tuning knee B=1024; eval B=16384 |
+| RMI (B=16384) | fb | 550.5 | 8.0066 (0.0066) | knee B=16384 |
+| RMI (B=16384) | osm_cellids | 567.4 | 8.0066 (0.0066) | knee B=16384; max bucket err 90940 |
+| RMI (B=16384) | wiki_ts | 298.8 | 8.0145 (0.0145) | knee B=16384 |
+| PGM-index (eps=64) | books | 232.1 | 8.0065 (0.0065) | knee eps=64 (largest within 10%) |
+| PGM-index (eps=64) | fb | 320.0 | 8.0426 (0.0426) | knee eps=16 |
+| PGM-index (eps=64) | osm_cellids | 314.8 | 8.0269 (0.0269) | knee eps=16 |
+| PGM-index (eps=64) | wiki_ts | 321.5 | 8.0021 (0.0021) | knee eps=16 |
 
 Comparison anchors from §2 to fill against (copy-in aid only — these are
 *published* values, already in §2; the rows above must come from our runs):
@@ -386,11 +386,11 @@ Bullet template — complete each bullet with our §5 values vs. the §2 anchor
 named in it; record order-of-magnitude agreement (within 10× = same order;
 outside 10× = investigate before claiming) and protocol differences:
 
-- [x] **Binary search order of magnitude:** ours 387.5–439.1 ns vs SOSD'21 741.69 ns and RMI'18 ≈900 ns: same order (within ~2×), faster — expected: 64-bit keys at N=200M vs 32-bit amzn at larger N, Ryzen boost vs Xeon 2.1 GHz. No harness alarm. ours (§5) vs SOSD'21 Table 2
+- [x] **Binary search order of magnitude:** ours 386.6–436.7 ns vs SOSD'21 741.69 ns and RMI'18 ≈900 ns: same order (within ~2×), faster — expected: 64-bit keys at N=200M vs 32-bit amzn at larger N, Ryzen boost vs Xeon 2.1 GHz. No harness alarm. ours (§5) vs SOSD'21 Table 2
   741.69 ns (amzn-32, X6230) and RMI'18 §2.3 ≈900 ns (Weblogs, n/s).
   Agree within 10×? If not: check harness (fence/warmup/query mix), N, key
   width (32 vs 64) before concluding anything about hardware.
-- [x] **B-tree vs binary search direction:** DISAGREES with SOSD'21 (BTree 482 < BS 742). Ours: TLX 1031.7–1212.0 ns is 2.7–3.0× SLOWER than binary search on every dataset. Explanation (implementation, not hardware): TLX iterators carry no rank, so our wrapper translates iterator→rank via a 32-key block sample table plus a bounded linear scan (see docs/QA_DEFENSE.md); SOSD's BTree entries are rank-native optimized implementations. Flagged as a known wrapper cost, not a B+-tree theorem. published: BTree faster than
+- [x] **B-tree vs binary search direction:** DISAGREES with SOSD'21 (BTree 482 < BS 742). Ours (fair (key,rank) btree_map, O(1) rank): TLX 701.8–845.0 ns is still 1.6–2.2× SLOWER than binary search on every dataset (speedups 0.46–0.62×, all p=0.0156), though ~1.5–1.7× faster than our previous sample-table wrapper (1032–1212 ns in the pre-audit run). Remaining gap is structural: 16-slot nodes, pointer chasing and an 18.56 B/key footprint vs an 8 B/key flat array; SOSD's BTree entries are rank-native optimized implementations with different node layouts. Direction disagreement persists but narrowed; it is an implementation/layout effect, not a B+-tree theorem. published: BTree faster than
   BS in SOSD'21 Table 2 (482.11 vs 741.69 ns, amzn-32). Ours: §5 B-tree vs
   binary search per dataset — same direction on which datasets?
 - [x] **Learned vs B-tree:** PGM beats our TLX B-tree on all 4 datasets (direction agrees with SOSD/RMI'18). Vs binary search: PGM wins everywhere; RMI wins books/wiki_ts and loses fb/osm_cellids — qualitatively matching SOSD'21 'learned fails on osm' (ours also fails on fb for the textbook 2-stage linear RMI). published: learned wins
@@ -399,12 +399,12 @@ outside 10× = investigate before claiming) and protocol differences:
   wiki_ts: which datasets agree, which flip (expected candidate:
   osm_cellids)? For any flip, state whether §4 cache/protocol effects
   explain it or it stands as a disagreement.
-- [x] **PGM vs RMI ranking:** ours sides with PGM'20 — PGM (eps=64) beats RMI (B=16384) on all 4 datasets (233.8<353.0, 323.7<557.5, 323.4<575.0, 249.5<293.4 ns). Caveat: our RMI is a textbook 2-stage linear model, not SOSD's tuned multi-stage RMI, while PGM is the upstream optimized implementation; SOSD'21's contrary finding used tuned versions of both. We therefore claim only 'upstream PGM beats our textbook RMI', not a universal law. published disagreement to acknowledge:
+- [x] **PGM vs RMI ranking:** ours mostly sides with PGM'20 — PGM (eps=64) beats RMI (B=16384) on books/fb/osm (232.1<351.9, 320.0<550.5, 314.8<565.6 ns) but RMI edges PGM on wiki_ts in the reproduce run (298.8<321.5 ns; wiki_ts PGM vs binary p=0.0469). Caveat: our RMI is a textbook 2-stage linear model, not SOSD's tuned multi-stage RMI, while PGM is the upstream optimized implementation; SOSD'21's contrary finding used tuned versions of both. We therefore claim only 'upstream PGM beats our textbook RMI on 3 of 4 datasets here', not a universal law. published disagreement to acknowledge:
   PGM'20 claims PGM dominates its RMI (§7.2, p.1171); SOSD'21 finds PGM
   worse than RMI on 3/4 datasets with tuned implementations (§4.2, p.6).
   Ours (§5): where do we land, and is our RMI/PGM implementation closer to
   which paper's? Do not claim "PGM beats RMI" (or vice versa) without this caveat.
-- [x] **Memory scale:** ours (index-only, 200M keys): PGM 0.19–8.51 MB (eps=64; wiki_ts smallest), RMI fixed 1.31 MB (B=16384), TLX +331.7 MB overhead (9.66 B/key total). Published SOSD'21 Table 2 (32-bit amzn, N differs): PGM 14.0 MB, RMI 48.0 MB, BTree 166.0 MB. Same order of magnitude for PGM; our RMI is far smaller because B is fixed at 16384 (SOSD's tuned RMI uses far more models); TLX overhead is larger (multiset + rank table). ours bytes/key (§5) vs published index sizes
+- [x] **Memory scale:** ours (index-only, 200M keys): PGM 0.19–8.51 MB (eps=64; wiki_ts smallest), RMI fixed 1.31 MB (B=16384), TLX (key,rank) map 2,112 MB overhead at 200M (10.5625 B/key; 18.5625 total — pair slots and node slack dominate). Published SOSD'21 Table 2 (32-bit amzn, N differs): PGM 14.0 MB, RMI 48.0 MB, BTree 166.0 MB. Same order of magnitude for PGM; our RMI is far smaller because B is fixed at 16384 (SOSD's tuned RMI uses far more models); TLX overhead is larger (16-byte pair slots in 280 B leaf nodes). ours bytes/key (§5) vs published index sizes
   (SOSD'21 Table 2 MB; RMI'18 Fig.4 MB; PGM'20 4 MiB matched-CSS /
   87 KiB matched-B+ on Web logs). Convert only our own bytes/key to MB/MiB
   for display, labelled as our conversion; published values stay as printed.
@@ -414,12 +414,12 @@ outside 10× = investigate before claiming) and protocol differences:
   index fits cache (§7.2); RMI'18 Fig.4 latency improves Map/LogNormal up
   to ~100k then flattens/regresses at 200k, Web improves monotonically to
   200k (§3.1). Ours: same qualitative shape per dataset?
-- [x] **Build order:** ours at 200M: RMI 3.80–3.85 s (slowest) > TLX bulk-load 0.95–1.05 s ≈ PGM 0.62–0.78 s > binary copy 0.20 s. Relative ordering RMI-slowest agrees with both SOSD'21 (RMI 80 s > PGM 38 s at 800M) and PGM'20 (RMI 30.4 s >> PGM 2.1 s). Absolute seconds differ with N/hardware; ordering-only comparison as instructed. published anchors: SOSD'21 fastest-variant
+- [x] **Build order:** ours at 200M: RMI 3.80 s (slowest) > TLX bulk-load 2.48 s > PGM 0.62–0.79 s > binary copy 0.19–0.20 s. Relative ordering RMI-slowest agrees with both SOSD'21 (RMI 80 s > PGM 38 s at 800M) and PGM'20 (RMI 30.4 s >> PGM 2.1 s). Absolute seconds differ with N/hardware; ordering-only comparison as instructed. published anchors: SOSD'21 fastest-variant
   builds at 800M amzn (RMI 80 s / PGM 38 s / RS 20 s, §4.6) vs PGM'20
   Web-logs builds (PGM 2.1 s / RMI 30.4 s, §7.2). Ours from run logs:
   same relative ordering (RMI slowest) or not? Note N differs — compare
   ordering, not absolute seconds, unless N matches.
-- [x] **Final verdict:** corroborated at order-of-magnitude level — PGM beats binary search everywhere at MB-scale memory, textbook RMI is distribution-sensitive (wins books/wiki_ts, loses fb/osm_cellids), RMI build is slowest; contradicted on B-tree-vs-binary direction, traced to our TLX rank-translation wrapper cost rather than to B+-trees in principle. one sentence stating which
+- [x] **Final verdict:** corroborated at order-of-magnitude level — PGM beats binary search everywhere at MB-scale memory, textbook RMI is distribution-sensitive (wins books/wiki_ts, loses fb/osm_cellids), RMI build is slowest; contradicted on B-tree-vs-binary direction, traced to TLX node-layout/pointer-chasing costs of our (key,rank) map wrapper rather than to B+-trees in principle (fair map halved the gap vs the old sample-table wrapper). one sentence stating which
   published trends our numbers corroborate at order-of-magnitude level and
   which they contradict, each contradiction traced to a §4 hardware/
   protocol explanation or flagged as unexplained.

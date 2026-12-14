@@ -5,288 +5,288 @@
       "index": "binary",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.24635409042825995,
-      "intercept_log10": 0.6113699107407669,
-      "r_squared": 0.9861034006444057
+      "slope_loglog": 0.24122161186487345,
+      "intercept_log10": 0.6526103092014823,
+      "r_squared": 0.9846783133565191
     },
     {
       "dataset": "books_200M_uint64",
       "index": "binary",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.24669376112787172,
-      "intercept_log10": 0.60707686232802,
-      "r_squared": 0.982659573374282
+      "slope_loglog": 0.2425656354344253,
+      "intercept_log10": 0.6393327632010614,
+      "r_squared": 0.985344827063535
     },
     {
       "dataset": "books_200M_uint64",
       "index": "pgm",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.19660872090062403,
-      "intercept_log10": 0.7451539760724459,
-      "r_squared": 0.9741988078356182
+      "slope_loglog": 0.19544601470126774,
+      "intercept_log10": 0.760144106347617,
+      "r_squared": 0.9805641449214828
     },
     {
       "dataset": "books_200M_uint64",
       "index": "pgm",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.1999167544665515,
-      "intercept_log10": 0.6981239959758007,
-      "r_squared": 0.9719964612433571
+      "slope_loglog": 0.20378416061851265,
+      "intercept_log10": 0.6754572641727707,
+      "r_squared": 0.9689430253567087
     },
     {
       "dataset": "books_200M_uint64",
       "index": "rmi",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.1267745731753974,
-      "intercept_log10": 1.4362641730575159,
-      "r_squared": 0.9417750937680345
+      "slope_loglog": 0.11871357702286056,
+      "intercept_log10": 1.5034689197534652,
+      "r_squared": 0.9191925329239355
     },
     {
       "dataset": "books_200M_uint64",
       "index": "rmi",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.1205937515794423,
-      "intercept_log10": 1.4801608559639743,
-      "r_squared": 0.9315295168660497
+      "slope_loglog": 0.11949404307173836,
+      "intercept_log10": 1.493702180231834,
+      "r_squared": 0.9316750462305026
     },
     {
       "dataset": "books_200M_uint64",
       "index": "tlx_btree",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.28138546341178067,
-      "intercept_log10": 0.7493842183190025,
-      "r_squared": 0.9935290033956771
+      "slope_loglog": 0.2719297154620497,
+      "intercept_log10": 0.6413115723504776,
+      "r_squared": 0.9823795353251585
     },
     {
       "dataset": "books_200M_uint64",
       "index": "tlx_btree",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.281597630695028,
-      "intercept_log10": 0.7427260136559009,
-      "r_squared": 0.9927340058909252
+      "slope_loglog": 0.26778533787660586,
+      "intercept_log10": 0.656981358846815,
+      "r_squared": 0.981737525334503
     },
     {
       "dataset": "fb_200M_uint64",
       "index": "binary",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.24427812223362133,
-      "intercept_log10": 0.6456634987171572,
-      "r_squared": 0.9741130053895254
+      "slope_loglog": 0.23892820568609355,
+      "intercept_log10": 0.6808554505348158,
+      "r_squared": 0.9716277967193447
     },
     {
       "dataset": "fb_200M_uint64",
       "index": "binary",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.24067143203065963,
-      "intercept_log10": 0.6633980659305861,
-      "r_squared": 0.962780124024528
+      "slope_loglog": 0.23463262128187365,
+      "intercept_log10": 0.7102522416167351,
+      "r_squared": 0.9677746186614895
     },
     {
       "dataset": "fb_200M_uint64",
       "index": "pgm",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.18482528402897339,
-      "intercept_log10": 0.9712311056116332,
-      "r_squared": 0.9798764118128579
+      "slope_loglog": 0.2007930204355702,
+      "intercept_log10": 0.8266299165916706,
+      "r_squared": 0.983399765880414
     },
     {
       "dataset": "fb_200M_uint64",
       "index": "pgm",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.17980295312533082,
-      "intercept_log10": 0.9829728931181351,
-      "r_squared": 0.9824862149927869
+      "slope_loglog": 0.1937277704269173,
+      "intercept_log10": 0.853547908865949,
+      "r_squared": 0.9845829961721004
     },
     {
       "dataset": "fb_200M_uint64",
       "index": "rmi",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.20644899142744008,
-      "intercept_log10": 1.0761084666572776,
-      "r_squared": 0.988121895415771
+      "slope_loglog": 0.20343639690955176,
+      "intercept_log10": 1.070287969963357,
+      "r_squared": 0.9930275404913149
     },
     {
       "dataset": "fb_200M_uint64",
       "index": "rmi",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.19697229502868044,
-      "intercept_log10": 1.1334126487133132,
-      "r_squared": 0.9817402825878665
+      "slope_loglog": 0.1968544319034216,
+      "intercept_log10": 1.1056662843772607,
+      "r_squared": 0.9840542843904253
     },
     {
       "dataset": "fb_200M_uint64",
       "index": "tlx_btree",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.2748403916611686,
-      "intercept_log10": 0.8311322712567935,
-      "r_squared": 0.9866328393534565
+      "slope_loglog": 0.272414575532405,
+      "intercept_log10": 0.648764523102575,
+      "r_squared": 0.9713800133818127
     },
     {
       "dataset": "fb_200M_uint64",
       "index": "tlx_btree",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.26218526144014725,
-      "intercept_log10": 0.9153072341098893,
-      "r_squared": 0.979565734314174
+      "slope_loglog": 0.2643237206353434,
+      "intercept_log10": 0.6974014122696917,
+      "r_squared": 0.9472481648243841
     },
     {
       "dataset": "osm_cellids_200M_uint64",
       "index": "binary",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.24681445314296876,
-      "intercept_log10": 0.6211607541835947,
-      "r_squared": 0.9803044178800109
+      "slope_loglog": 0.24558348788130327,
+      "intercept_log10": 0.6255554510569713,
+      "r_squared": 0.9840947729754276
     },
     {
       "dataset": "osm_cellids_200M_uint64",
       "index": "binary",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.24787458525921605,
-      "intercept_log10": 0.6080029358913529,
-      "r_squared": 0.980438792456653
+      "slope_loglog": 0.24472997803610638,
+      "intercept_log10": 0.6265572393818178,
+      "r_squared": 0.9838947468508921
     },
     {
       "dataset": "osm_cellids_200M_uint64",
       "index": "pgm",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.1978705585859982,
-      "intercept_log10": 0.8935878975197723,
-      "r_squared": 0.9931508035691401
+      "slope_loglog": 0.20046183793019334,
+      "intercept_log10": 0.8667725150140065,
+      "r_squared": 0.9916990304305936
     },
     {
       "dataset": "osm_cellids_200M_uint64",
       "index": "pgm",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.20559842530484448,
-      "intercept_log10": 0.8169617228432545,
-      "r_squared": 0.9896174067979377
+      "slope_loglog": 0.20350457048900145,
+      "intercept_log10": 0.8269268971124759,
+      "r_squared": 0.9871007255647989
     },
     {
       "dataset": "osm_cellids_200M_uint64",
       "index": "rmi",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.20852082831662114,
-      "intercept_log10": 1.0430423504649409,
-      "r_squared": 0.995328641324495
+      "slope_loglog": 0.2083116482562627,
+      "intercept_log10": 1.0299656407469748,
+      "r_squared": 0.9983322206117015
     },
     {
       "dataset": "osm_cellids_200M_uint64",
       "index": "rmi",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.20810863120923645,
-      "intercept_log10": 1.0437505090531902,
-      "r_squared": 0.9929922078462365
+      "slope_loglog": 0.20766999317521567,
+      "intercept_log10": 1.038769344683018,
+      "r_squared": 0.9920046881663469
     },
     {
       "dataset": "osm_cellids_200M_uint64",
       "index": "tlx_btree",
       "query_kind": "existing",
       "n_points": 5,
-      "slope_loglog": 0.28090218861589705,
-      "intercept_log10": 0.7616562189227574,
-      "r_squared": 0.9954360623620833
+      "slope_loglog": 0.27018538686053667,
+      "intercept_log10": 0.6490183537959725,
+      "r_squared": 0.9825315859605479
     },
     {
       "dataset": "osm_cellids_200M_uint64",
       "index": "tlx_btree",
       "query_kind": "missing",
       "n_points": 5,
-      "slope_loglog": 0.2786862289376901,
-      "intercept_log10": 0.7726093222843788,
-      "r_squared": 0.9952941738588271
+      "slope_loglog": 0.2678139795827483,
+      "intercept_log10": 0.6589661756064713,
+      "r_squared": 0.9831479625128202
     },
     {
       "dataset": "wiki_ts_200M_uint64",
       "index": "binary",
       "query_kind": "existing",
       "n_points": 4,
-      "slope_loglog": 0.26199164502990246,
-      "intercept_log10": 0.5406844127694954,
-      "r_squared": 0.9679535642056047
+      "slope_loglog": 0.25516307598489807,
+      "intercept_log10": 0.8173460227781447,
+      "r_squared": 0.573789175667182
     },
     {
       "dataset": "wiki_ts_200M_uint64",
       "index": "binary",
       "query_kind": "missing",
       "n_points": 4,
-      "slope_loglog": 0.23533664901777693,
-      "intercept_log10": 0.6820753603814901,
-      "r_squared": 0.939051138488057
+      "slope_loglog": 0.21747614869549187,
+      "intercept_log10": 1.0637994783358216,
+      "r_squared": 0.4637011375812289
     },
     {
       "dataset": "wiki_ts_200M_uint64",
       "index": "pgm",
       "query_kind": "existing",
       "n_points": 4,
-      "slope_loglog": 0.18119549149566974,
-      "intercept_log10": 0.9474777630854251,
-      "r_squared": 0.9983315780813042
+      "slope_loglog": 0.13400698025336322,
+      "intercept_log10": 1.3990136642085693,
+      "r_squared": 0.5953285838527749
     },
     {
       "dataset": "wiki_ts_200M_uint64",
       "index": "pgm",
       "query_kind": "missing",
       "n_points": 4,
-      "slope_loglog": 0.1722485947757474,
-      "intercept_log10": 0.9579458745566384,
-      "r_squared": 0.9831242815785584
+      "slope_loglog": 0.14252077977021152,
+      "intercept_log10": 1.3035854898894161,
+      "r_squared": 0.6156213621985229
     },
     {
       "dataset": "wiki_ts_200M_uint64",
       "index": "rmi",
       "query_kind": "existing",
       "n_points": 4,
-      "slope_loglog": 0.13106306311620478,
-      "intercept_log10": 1.4408438716052485,
-      "r_squared": 0.9893643128269785
+      "slope_loglog": 0.04082639286342084,
+      "intercept_log10": 2.1614498777997815,
+      "r_squared": 0.18172099218791005
     },
     {
       "dataset": "wiki_ts_200M_uint64",
       "index": "rmi",
       "query_kind": "missing",
       "n_points": 4,
-      "slope_loglog": 0.13592307914223808,
-      "intercept_log10": 1.4142167773407868,
-      "r_squared": 0.9991731312127295
+      "slope_loglog": 0.05535357685401084,
+      "intercept_log10": 2.072447280794038,
+      "r_squared": 0.24708496895037557
     },
     {
       "dataset": "wiki_ts_200M_uint64",
       "index": "tlx_btree",
       "query_kind": "existing",
       "n_points": 4,
-      "slope_loglog": 0.28217865474314563,
-      "intercept_log10": 0.7707522613433667,
-      "r_squared": 0.9994124226759401
+      "slope_loglog": 0.27541886767116036,
+      "intercept_log10": 0.926964568316949,
+      "r_squared": 0.7310203389259846
     },
     {
       "dataset": "wiki_ts_200M_uint64",
       "index": "tlx_btree",
       "query_kind": "missing",
       "n_points": 4,
-      "slope_loglog": 0.23853903260799905,
-      "intercept_log10": 1.015136186405625,
-      "r_squared": 0.9814321527241504
+      "slope_loglog": 0.23761326669508295,
+      "intercept_log10": 1.1320159125599212,
+      "r_squared": 0.6104996508076534
     }
   ],
   "definition": "log10(median lookup_ns_per_query) vs log10(n), ordinary least squares; per (dataset,n,index,query_kind) the minimum-median config is used."
