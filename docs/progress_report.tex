@@ -24,7 +24,7 @@ $\boxtimes$ SOSD pipeline: Harvard Dataverse (doi:10.7910/DVN/JGVF9A) resumable 
 \section{Correctness (gate before timing)}
 Every configuration was checked against \texttt{std::lower\_bound} before any timing: adversarial edges (empty, singletons, duplicates, $0$, \texttt{UINT64\_MAX} neighbourhoods, missing interior keys) plus $\ge$1M random queries per dataset. Result: \textbf{100\% pass} --- 35,067,327 synthetic queries and 28,000,576 real SOSD queries (books/fb/osm $n{=}200{,}000{,}000$; wiki\_ts deduped to $90{,}437{,}011$), 0 failures, ASan/UBSan clean (\texttt{artifacts/proofs/correctness\_test.log}).
 
-\section{Initial results (held-out, full size, existing queries)}
+\section{Results (held-out, full size, existing queries)}
 Protocol: tuning grids on seed-777 10M prefixes; headline numbers below on seed-42 held-out queries at full deduped $N$, median over 7 repetitions (full IQRs in \texttt{results/summary.csv}).
 
 \begin{center}\footnotesize
@@ -49,7 +49,7 @@ PGM-index ($\varepsilon{=}64$) is fastest on books/fb/osm\_cellids and second on
 Published SOSD/PGM/RMI trends~\cite{kraska2018rmi,ferragina2020pgm,marcus2020sosd} were extracted from primary sources into \texttt{sanity\_check.md} (in \texttt{artifacts/proofs/}) (note: SOSD Table~2 is 32-bit \texttt{amzn} on a Xeon Gold 6230, so only orders of magnitude/trends transfer). SOSD'21 Table~2 reports the B+-tree \emph{faster} than binary search there (482 vs.\ 742~ns/query). Our previous TLX wrapper was slower still ($\approx$1.0--1.2~$\mu$s) because of iterator-to-rank translation cost. The audited replacement --- a (key,rank) \texttt{btree\_map} with $O(1)$ rank --- halves that gap (702--845~ns/query here, still slower than binary search on this flat-array workload; see the table above) but does not reverse the direction, which we attribute to TLX node layout/pointer chasing rather than to B+-trees in principle. Differences in constants are attributed to hardware (Ryzen~7 7435HS, 16~MiB L3) and to RMI bucketing/error windows, detailed in the proof file.
 
 \section{Remaining plan}
-$\boxtimes$ Ablations (PGM $\varepsilon\in\{16,64,256\}$ frontier; RMI $B\in\{1024,16384,262144\}\times$last-mile) and power-of-10 scaling to full $N$ --- complete, in \texttt{results/}. Remaining before submission: final paper polish from artifacts only, 10-minute slides + defense sheet, one-command \texttt{reproduce.sh} verification run, citation audit sign-off (\texttt{citations\_audit.md}: 12 publications verified, three incorrect arXiv IDs from early notes corrected), and repository hygiene/tagging. Owners: Mohamed (harness/oracle), Essam (RMI/PGM ablations), Yousef (pipeline/statistics/figures); writing shared.
+$\boxtimes$ Ablations (PGM $\varepsilon\in\{16,64,256\}$ frontier; RMI $B\in\{1024,16384,262144\}\times$last-mile) and power-of-10 scaling to full $N$ --- complete, in \texttt{results/}. Completed since the milestone draft: final paper and 10-minute slides from artifacts only, defense sheet (\texttt{QA\_DEFENSE.md}), one-command \texttt{reproduce.sh} verification run (EXIT 0, correctness PASS), citation audit sign-off (\texttt{citations\_audit.md}: 12 publications verified, three incorrect arXiv IDs from early notes corrected), and repository hygiene with release tag v1.1.0. Owners: Mohamed (harness/oracle), Essam (RMI/PGM ablations), Yousef (pipeline/statistics/figures); writing shared.
 
 \bibliographystyle{plain}
 \bibliography{../paper/references}

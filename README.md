@@ -12,7 +12,7 @@ Topic 2: Learned indexes vs. classic search
 2. Essam Mohamed Abo El-Magd — Learned index implementations (2-stage linear RMI + PGM-index integration) & epsilon/bucket ablations
 3. Yousef Mohamed Ibrahim Shahata — SOSD data pipeline, statistical analysis (Wilcoxon), plotting, and paper/presentation figures
 
-> **Results status: complete (clean run 2).** Every number below traces to
+> **Results status: complete (v1.1.0 reproduce run).** Every number below traces to
 > `results/benchmarks.csv` / `results/summary.csv` and `artifacts/proofs/`
 > (see `PROOFS.md`). Headline: PGM-index (eps=64) is fastest on books/fb/osm_cellids (RMI edges it on wiki_ts) and beats binary search on all four SOSD
 > datasets (232.1-321.5 ns/query vs binary search 386.6-436.7; paired Wilcoxon
@@ -153,7 +153,7 @@ lscpu; free -h   # full capture -> artifacts/proofs/machine_info.txt
 
 ## Results summary
 
-Clean run 2 (`results/benchmarks.csv`, 1960 rows; summaries in
+v1.1.0 reproduce run (`results/benchmarks.csv`, 1,568 rows; summaries in
 `results/summary.csv`). Median held-out existing-query latency (ns/query) at full
 deduped N, 7 reps — binary / RMI(B=16384) / PGM(eps=64) / TLX B+-tree:
 
@@ -166,8 +166,8 @@ deduped N, 7 reps — binary / RMI(B=16384) / PGM(eps=64) / TLX B+-tree:
 
 Index-only memory at those configs: PGM 0.19-8.51 MB (dataset-dependent),
 RMI fixed 1.31 MB, TLX index-only 10.5625 B/key (955 MB @90.4M / 2,112 MB @200M; pair slots + node slack).
-Build medians: binary copy 94-214 ms, PGM 293-784 ms, TLX bulk-load 287-1055 ms,
-RMI 1753-3808 ms (slowest); TLX bulk-load 1284-2488 ms. PGM break-even vs binary: 2.23M-5.91M queries.
+Build medians: binary copy 90-199 ms, PGM 353-787 ms, RMI 1753-3808 ms (slowest),
+TLX bulk-load 1284-2488 ms. PGM break-even vs binary: 2.23M-5.91M queries.
 Tuning knees (10M prefixes, largest-eps-within-10% rule): PGM eps=64 (books) / 16 (others), RMI B=1024 (books) /
 16384 (fb/osm/wiki_ts). Full tables: `paper/tables/`, figures: `paper/figures/`,
 proofs: `PROOFS.md`. A first interfered run is preserved (labelled) under

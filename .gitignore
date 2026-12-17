@@ -58,3 +58,6 @@ core.*
 # Regenerable per-dataset case dumps (merged proof in artifacts/proofs/case_studies.json)
 results/case_*.json
 results/case_studies_raw.json
+
+# Submission bundle (built locally, never committed)
+dist/

@@ -168,7 +168,7 @@ variance — each stated, none hidden.
 - *Statistical conclusion:* multiplicity across many comparisons — handled by the
   pre-specified correction and effect-size-first reporting (Q3).
 
-**Cite:** `artifacts/proofs/sanity_check.md` (complete: PGM-win/RMI-build-order trends corroborated; B-tree-vs-binary direction contradicts SOSD'21, traced to TLX rank-translation cost); paper Limitations; `machine_info.txt`.
+**Cite:** `artifacts/proofs/sanity_check.md` (complete: PGM-win/RMI-build-order trends corroborated; B-tree-vs-binary direction contradicts SOSD'21, traced to TLX node layout/pointer chasing after the (key,rank) rank-translation fix); paper Limitations; `machine_info.txt`.
 
 ## 9. How is this reproducible?
 

@@ -44,13 +44,13 @@ they become citable only once produced by a logged run (row 8):
 ## Status legend
 
 - `[VERIFIED]` — artifact exists and was produced by the executed pipeline.
-- Reproduction run (`[VERIFIED]`, row 8) — `./scripts/reproduce.sh` ran end-to-end EXIT 0 in 13m34s
-  (build, correctness, fresh benchmarks, analysis, all PDFs, zero undefined
-  references). Its replicate benchmark magnitudes drift +1..32% vs the primary
-  clean run2 (sustained-load thermal/frequency state) with identical rankings
-  on all datasets; primary reported numbers remain clean run2
-  (`results/benchmarks.csv`), replicate CSV preserved in
-  `artifacts/proofs/run1_interfered/benchmarks_reproduce_run3.csv`.
+- Reproduction run (`[VERIFIED]`, row 8) — `./scripts/reproduce.sh` ran end-to-end
+  EXIT 0 in 12m54s (build, correctness PASS on all SOSD files, fresh benchmarks,
+  analysis, all PDFs, zero undefined references). This run is the primary
+  reported run: `results/benchmarks.csv` (1,568 rows; every group exactly 7 reps),
+  the summaries, tables, figures, and paper macros all come from it. An earlier
+  interfered run (parallel compiles during timing) is preserved and labelled in
+  `artifacts/proofs/run1_interfered/`; rankings agree.
 - If a requirement is dropped (e.g. a dataset cannot be fetched within RAM/download
   limits), mark the row `removed — see limitations` in the paper/progress report
   rather than deleting the row, so the audit trail stays honest.
