@@ -1,5 +1,20 @@
 # Epsilon Delta — Learned Indexes vs. Classic Search
 
+Reproducible C++20 systems benchmark suite comparing **Binary search**, **TLX B+-tree**, **Two-stage linear RMI**, and **PGM-index** on four SOSD real key distributions (`books`, `fb`, `osm_cellids`, `wiki_ts`).
+
+> **Results status: complete (v1.1.0 reproduce run).** Every number below traces to
+> `results/benchmarks.csv` / `results/summary.csv` and `artifacts/proofs/`
+> (see `PROOFS.md`).
+
+| Method | Latency (ns/query) | Key Finding (SOSD held-out queries) |
+|---|---:|---|
+| PGM-index (`eps=64`) | `232.1–321.5` | Fastest on `books`, `fb`, `osm_cellids`; beats binary search on all 4 datasets (`1.20–1.82x` paired Wilcoxon, `p <= 0.047`) |
+| 2-stage linear RMI | — | Edges PGM on `wiki_ts`; beats binary search only on `books` and `wiki_ts` (existing queries) |
+| Binary search (`std::lower_bound`) | `386.6–436.7` | Zero index-only memory overhead |
+| TLX B+-tree (`key, rank` map) | `701.8–845.0` | Slowest everywhere; `10.5625 B/key` index-only (`18.5625 B/key` total) at every `N` |
+
+## Attribution & Research Question
+
 *Introduction to Algorithms — Experimental Algorithmics Project*
 (Faculty of Artificial Intelligence, Kafrelsheikh University; Instructor: Dr. Fatma M. Talaat)
 Topic 2: Learned indexes vs. classic search
@@ -11,15 +26,6 @@ Topic 2: Learned indexes vs. classic search
 1. Mohamed Abdullah Abdullhamid — Classic baselines, C++ benchmark harness, correctness oracle, experimental rigor
 2. Essam Mohamed Abo El-Magd — Learned index implementations (2-stage linear RMI + PGM-index integration) & epsilon/bucket ablations
 3. Yousef Mohamed Ibrahim Shahata — SOSD data pipeline, statistical analysis (Wilcoxon), plotting, and paper/presentation figures
-
-> **Results status: complete (v1.1.0 reproduce run).** Every number below traces to
-> `results/benchmarks.csv` / `results/summary.csv` and `artifacts/proofs/`
-> (see `PROOFS.md`). Headline: PGM-index (eps=64) is fastest on books/fb/osm_cellids (RMI edges it on wiki_ts) and beats binary search on all four SOSD
-> datasets (232.1-321.5 ns/query vs binary search 386.6-436.7; paired Wilcoxon
-> speedups 1.20-1.82x, p<=0.047); the textbook 2-stage RMI beats binary
-> search only on books/wiki_ts (existing queries); the TLX B+-tree (key,rank map)
-> is slowest everywhere (701.8-845.0 ns/query) with 10.5625 B/key index-only
-> overhead (18.5625 B/key total) at every N.
 
 ## Overview
 
