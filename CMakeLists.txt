@@ -173,6 +173,14 @@ target_link_libraries(epsdelta_correctness PRIVATE epsdelta_core)
 add_executable(epsdelta_tail_verify src/tail_verify.cpp)
 target_link_libraries(epsdelta_tail_verify PRIVATE epsdelta_core)
 
+# Frontier (MLP) harness and its self-test. New targets only: the benchmark,
+# correctness and tail-verify targets above are unchanged.
+add_executable(epsdelta_frontier src/frontier_benchmark.cpp)
+target_link_libraries(epsdelta_frontier PRIVATE epsdelta_core)
+
+add_executable(epsdelta_frontier_selftest tests/frontier_selftest.cpp)
+target_link_libraries(epsdelta_frontier_selftest PRIVATE epsdelta_core)
+
 # Our targets only: strict warnings, optimised Release (no -march=native, so
 # results stay portable/reproducible across the machines that matter here).
 foreach(_tgt epsdelta_core epsdelta_benchmark epsdelta_correctness epsdelta_tail_verify)
@@ -181,6 +189,14 @@ foreach(_tgt epsdelta_core epsdelta_benchmark epsdelta_correctness epsdelta_tail
         $<$<CONFIG:Release>:$<$<CXX_COMPILER_ID:GNU,Clang>:-O3 -DNDEBUG>>)
 endforeach()
 
+foreach(_tgt epsdelta_frontier epsdelta_frontier_selftest)
+    target_compile_options(${_tgt} PRIVATE
+        $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra>
+        $<$<CONFIG:Release>:$<$<CXX_COMPILER_ID:GNU,Clang>:-O3 -DNDEBUG>>)
+endforeach()
+
 enable_testing()
 add_test(NAME correctness COMMAND epsdelta_correctness)
 set_tests_properties(correctness PROPERTIES TIMEOUT 1200)
+add_test(NAME frontier_selftest COMMAND epsdelta_frontier_selftest)
+set_tests_properties(frontier_selftest PROPERTIES TIMEOUT 600)
