@@ -907,20 +907,33 @@ protocol has RMI slower: isolated p50/p99 favor RMI on both
 
 A controlled re-measurement (\texttt{tail\_reversal\_verify.json}: 100,000
 queries per index and kind, one build, the same query set and the same
-oracle-verified warmup for both indexes, three timing shapes in fixed order)
-checks whether the reversal is a timer or warming artifact. It is not: the
-ordering persists when the \texttt{lfence} fence is removed (plain
-\texttt{rdtsc}, which lets the CPU overlap the timer reads with the lookup),
-with a reversal gap of \ResVerifyFbGapLfence{} / \ResVerifyFbGapPlain{}~ns on
-\texttt{fb} and \ResVerifyOsmGapLfence{} / \ResVerifyOsmGapPlain{}~ns on
-\texttt{osm\_cellids} (fenced / plain). The measured null-loop timer overhead
-is a constant per sample (\ResVerifyOverheadLfence{}~ns fenced in that run)
-and smaller than the gap; a constant additive shift does not reorder
-samples. Within the run, the serialized-over-batch ratio is far larger for
-binary than for RMI (\texttt{fb} \ResVerifyFbBinRatio{} vs.\
-\ResVerifyFbRmiRatio; \texttt{osm\_cellids} \ResVerifyOsmBinRatio{} vs.\
-\ResVerifyOsmRmiRatio), the signature of cross-query overlap that the batch
-loop provides and the serialized measurement removes. The controlled check
+oracle-verified warmup for both indexes) checks whether the reversal is a
+timer or warming artifact. It is not: the ordering persists when the
+\texttt{lfence} fence is removed (plain \texttt{rdtsc}, which lets the CPU
+overlap the timer reads with the lookup). Each gap reported here is a
+difference of p50 latency, binary minus RMI, on the same query kind, so a
+positive value means binary is the slower index: the gaps are
+\ResVerifyFbGapLfence{} / \ResVerifyFbGapPlain{}~ns on \texttt{fb} and
+\ResVerifyOsmGapLfence{} / \ResVerifyOsmGapPlain{}~ns on \texttt{osm\_cellids}
+(fenced / plain), all positive. Timer overhead explains none of this, for two
+separate reasons. First, a constant additive per-sample shift from the same
+timer on both configurations cannot reorder samples, and therefore cannot move
+a percentile or change the sign of a gap between them; this holds whatever the
+size of the shift, so it needs no number. Second, and independently, the shift
+is empirically small: the null-loop overhead measured in that run was
+\ResVerifyOverheadLfence{}~ns fenced, well below both gaps above, which is
+too small to explain the reversal. Within the run, each
+serialized-over-batch ratio is the serialized (fenced) p50 divided by the
+batch median for the same index and kind, and that ratio is far larger for
+binary than for RMI: on \texttt{fb} the binary ratio is
+\ResVerifyFbBinRatio{} while the RMI ratio is \ResVerifyFbRmiRatio{}, and on
+\texttt{osm\_cellids} the binary ratio is \ResVerifyOsmBinRatio{} while the
+RMI ratio is \ResVerifyOsmRmiRatio{}. This is the signature of cross-query
+overlap that the batch loop provides and the serialized measurement removes.
+The three timing shapes ran in a fixed order (A: fenced serialized, B: plain
+serialized, C: batch), so this check cannot separate a shape effect from drift
+across the run; an interleaved, alternating-order run planned on this branch
+will supersede or cross-check it. The controlled check
 ran at a lower CPU clock than the production benchmark (its null-loop
 overhead is \ResVerifyOverheadLfence{}~ns vs.\ \ResTailOverheadNs{}~ns there,
 and its absolute ns are correspondingly higher), so it is cited for ordering
