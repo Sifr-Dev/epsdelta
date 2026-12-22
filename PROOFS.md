@@ -1,6 +1,6 @@
-# PROOFS.md — Master Proof-Artifact Index
+# PROOFS.md: Master Proof-Artifact Index
 
-Team Epsilon Delta — *Introduction to Algorithms — Experimental Algorithmics Project*
+Team Epsilon Delta, *Introduction to Algorithms, Experimental Algorithmics Project*
 (Faculty of Artificial Intelligence, Kafrelsheikh University; Instructor: Dr. Fatma M. Talaat)
 Topic 2: Learned indexes vs. classic search
 
@@ -24,11 +24,12 @@ are in `docs/QA_DEFENSE.md`.
 | 1 | Correctness: every method returns the oracle's `lower_bound` position on tuning + held-out queries (proposal H3) | `artifacts/proofs/correctness_test.log` | proposal (H3), progress report (correctness plan), slides (oracle slide), `docs/QA_DEFENSE.md` Q1 | [VERIFIED] |
 | 2 | Environment: CPU/RAM/OS/compiler/flags for every timing claim | `artifacts/proofs/machine_info.txt` | progress report (harness), slides (harness), QA Q4/Q8/Q9 | [VERIFIED] |
 | 3 | Sanity check vs. published SOSD/PGM trends (qualitative directions, investigated before trusting numbers) | `artifacts/proofs/sanity_check.md` | progress report (sanity-check plan), QA Q8 | [VERIFIED] |
-| 4 | Statistical comparisons: paired Wilcoxon signed-rank tests, effect sizes, multiplicity handling | `artifacts/proofs/wilcoxon_stats.csv` | proposal (measures), slides (statistics), QA Q3 | [VERIFIED] |
+| 4 | Statistical comparisons: paired Wilcoxon signed-rank tests, effect sizes (median speedup ratio, rank-biserial r, median paired difference), multiplicity handling | `artifacts/proofs/wilcoxon_stats.csv` | proposal (measures), slides (statistics), QA Q3, paper (Metrics and statistics) | [VERIFIED] |
 | 5 | Scaling behaviour / fits across configurations | `artifacts/proofs/scaling_fits.json` | progress report (initial results), slides (conclusions), QA Q7 | [VERIFIED] |
 | 6 | Per-dataset case studies, incl. where learned indexes fail (e.g. `osm_cellids`) and why | `artifacts/proofs/case_studies.json` | slides (results/limitations), QA Q6 | [VERIFIED] |
 | 7 | Citations audit: every literature claim checked against its source | `artifacts/proofs/citations_audit.md` | paper, QA Q9 | [VERIFIED] |
 | 8 | Reproduction: one-command run log for `./scripts/reproduce.sh` (configs, split seed, warmup/order policy, dataset manifest) | `artifacts/proofs/reproduce_run.log` | README, QA Q2/Q9, slides (backup) | [VERIFIED] |
+| 9 | Phase 2 tail latency: per-query sampling (100,000 oracle-verified samples per dataset/index/kind at full deduped N, held-out seed 42), `lfence+rdtsc` timer calibration and null-loop overhead, exact p50/p95/p99 percentiles, and a cross-check of each per-query mean against the committed batch-mean median | `artifacts/proofs/tail_latency.json` (+ `results/tail_latency_summary.csv`, `results/tail_metadata.jsonl`, `artifacts/proofs/tail_run.log`) | paper (Tail latency subsection, tab:tail, fig:tailcdf), README | [VERIFIED] |
 
 ## Supporting outputs referenced by the rows above
 
@@ -39,12 +40,14 @@ they become citable only once produced by a logged run (row 8):
 |---|---|---|
 | Results CSV/JSON: per (dataset, method, configuration) latency ns/query median+IQR over 7 reps, index-only & total memory bytes and bytes/key, build ms median | proposal measures, progress-report results table, `paper/figures/latency_by_dataset.pdf`, `paper/figures/pareto.pdf` | [VERIFIED] |
 | Ablation outputs: PGM ε grid, RMI bucket (second-stage model) grid, selected on tuning queries, reported on held-out | `paper/figures/ablation_pgm.pdf`, `paper/figures/ablation_rmi.pdf`, QA Q2/Q7 | [VERIFIED] |
+| Phase 2 sweep/curve figures: tuning-split memory--latency sweep (all ε and bucket/last-mile configs, knees starred) and build-time break-even curves C(Q)=build+Q x latency from measured full-N medians | `paper/figures/pareto_sweep.pdf`, `paper/figures/break_even_curves.pdf` | [VERIFIED] |
+| Tail-latency table/figure: per-query percentiles and empirical CDFs, generated from the raw tail samples (row 9) | `paper/tables/tail_latency.tex`, `paper/figures/tail_cdf.pdf` | [VERIFIED] |
 | Dataset manifest: SOSD source, checksums/counts for `books`, `fb`, `osm_cellids`, `wiki_ts`; deterministic tuning/held-out split seed | QA Q2, README data section | [VERIFIED] |
 
 ## Status legend
 
-- `[VERIFIED]` — artifact exists and was produced by the executed pipeline.
-- Reproduction run (`[VERIFIED]`, row 8) — `./scripts/reproduce.sh` ran end-to-end
+- `[VERIFIED]`: artifact exists and was produced by the executed pipeline.
+- Reproduction run (`[VERIFIED]`, row 8): `./scripts/reproduce.sh` ran end-to-end
   EXIT 0 in 12m54s (build, correctness PASS on all SOSD files, fresh benchmarks,
   analysis, all PDFs, zero undefined references). This run is the primary
   reported run: `results/benchmarks.csv` (1,568 rows; every group exactly 7 reps),
@@ -52,5 +55,5 @@ they become citable only once produced by a logged run (row 8):
   interfered run (parallel compiles during timing) is preserved and labelled in
   `artifacts/proofs/run1_interfered/`; rankings agree.
 - If a requirement is dropped (e.g. a dataset cannot be fetched within RAM/download
-  limits), mark the row `removed — see limitations` in the paper/progress report
+  limits), mark the row `removed: see limitations` in the paper/progress report
   rather than deleting the row, so the audit trail stays honest.

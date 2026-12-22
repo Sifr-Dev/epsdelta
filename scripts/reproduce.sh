@@ -54,14 +54,27 @@ else
   echo "WARNING: no benchmark CSVs in results/ - paper tables will be empty until benchmarks run"
 fi
 
+# Phase 2 tail-latency experiment: per-query sampling with an oracle gate.
+# One dataset per harness invocation (bounds RAM); log captured as a proof.
+echo "== tail latency (Phase 2) =="
+if [ -x scripts/run_tail.sh ]; then
+  bash scripts/run_tail.sh --fresh 2>&1 | tee artifacts/proofs/tail_run.log || true
+else
+  echo "scripts/run_tail.sh not present; skipping tail run"
+fi
+
 echo "== python analysis =="
 if [ -f pyproject.toml ]; then
   uv sync
   uv run python scripts/analyze.py
+  # tail_stats.py reads the raw tail CSV/metadata and writes the tail summary,
+  # proof, figure, and table; must run BEFORE fill_macros.py (reads the summary).
+  uv run python scripts/tail_stats.py
 fi
 
-# Order matters: analyze.py (summary/wilcoxon/case studies) must run BEFORE
-# fill_macros.py (which reads those outputs); both before the LaTeX build.
+# Order matters: analyze.py (summary/wilcoxon/case studies) and tail_stats.py
+# (tail summary) must run BEFORE fill_macros.py (which reads those outputs);
+# all before the LaTeX build.
 echo "== fill paper macros =="
 if [ -f pyproject.toml ]; then
   uv run python scripts/fill_macros.py || true

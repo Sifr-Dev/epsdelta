@@ -1,0 +1,44 @@
+tail datasets: data/raw/books_200M_uint64.bin data/raw/fb_200M_uint64.bin data/raw/osm_cellids_200M_uint64.bin data/raw/wiki_ts_200M_uint64.bin
+tail queries per group: 100000, seed: 42 (tail mode: one build per config, verification pass doubles as warmup)
+===== books_200M_uint64 =====
+tail: timer=lfence+rdtsc ns_per_tick=0.324190 tsc_ghz=3.084607 null_overhead_ns=30.209 tail_queries=100000 seed=42
+tail: books_200M_uint64 n=200000000 binary binary existing samples=100000 done (build_ms=211.177)
+tail: books_200M_uint64 n=200000000 binary binary missing samples=100000 done (build_ms=211.177)
+tail: books_200M_uint64 n=200000000 rmi buckets=16384;mode=binary existing samples=100000 done (build_ms=3906.717)
+tail: books_200M_uint64 n=200000000 rmi buckets=16384;mode=binary missing samples=100000 done (build_ms=3906.717)
+tail: books_200M_uint64 n=200000000 pgm eps=64;actual_eps=64 existing samples=100000 done (build_ms=619.426)
+tail: books_200M_uint64 n=200000000 pgm eps=64;actual_eps=64 missing samples=100000 done (build_ms=619.426)
+tail: books_200M_uint64 n=200000000 tlx_btree tlx_btree existing samples=100000 done (build_ms=2406.282)
+tail: books_200M_uint64 n=200000000 tlx_btree tlx_btree missing samples=100000 done (build_ms=2406.282)
+===== fb_200M_uint64 =====
+tail: timer=lfence+rdtsc ns_per_tick=0.323342 tsc_ghz=3.092700 null_overhead_ns=30.844 tail_queries=100000 seed=42
+tail: fb_200M_uint64 n=200000000 binary binary existing samples=100000 done (build_ms=207.523)
+tail: fb_200M_uint64 n=200000000 binary binary missing samples=100000 done (build_ms=207.523)
+tail: fb_200M_uint64 n=200000000 rmi buckets=16384;mode=binary existing samples=100000 done (build_ms=3807.033)
+tail: fb_200M_uint64 n=200000000 rmi buckets=16384;mode=binary missing samples=100000 done (build_ms=3807.033)
+tail: fb_200M_uint64 n=200000000 pgm eps=64;actual_eps=64 existing samples=100000 done (build_ms=774.141)
+tail: fb_200M_uint64 n=200000000 pgm eps=64;actual_eps=64 missing samples=100000 done (build_ms=774.141)
+tail: fb_200M_uint64 n=200000000 tlx_btree tlx_btree existing samples=100000 done (build_ms=2370.679)
+tail: fb_200M_uint64 n=200000000 tlx_btree tlx_btree missing samples=100000 done (build_ms=2370.679)
+===== osm_cellids_200M_uint64 =====
+tail: timer=lfence+rdtsc ns_per_tick=0.322361 tsc_ghz=3.102116 null_overhead_ns=29.856 tail_queries=100000 seed=42
+tail: osm_cellids_200M_uint64 n=200000000 binary binary existing samples=100000 done (build_ms=213.048)
+tail: osm_cellids_200M_uint64 n=200000000 binary binary missing samples=100000 done (build_ms=213.048)
+tail: osm_cellids_200M_uint64 n=200000000 rmi buckets=16384;mode=binary existing samples=100000 done (build_ms=3905.611)
+tail: osm_cellids_200M_uint64 n=200000000 rmi buckets=16384;mode=binary missing samples=100000 done (build_ms=3905.611)
+tail: osm_cellids_200M_uint64 n=200000000 pgm eps=64;actual_eps=64 existing samples=100000 done (build_ms=795.788)
+tail: osm_cellids_200M_uint64 n=200000000 pgm eps=64;actual_eps=64 missing samples=100000 done (build_ms=795.788)
+tail: osm_cellids_200M_uint64 n=200000000 tlx_btree tlx_btree existing samples=100000 done (build_ms=2378.281)
+tail: osm_cellids_200M_uint64 n=200000000 tlx_btree tlx_btree missing samples=100000 done (build_ms=2378.281)
+===== wiki_ts_200M_uint64 =====
+tail: timer=lfence+rdtsc ns_per_tick=0.322923 tsc_ghz=3.096713 null_overhead_ns=30.555 tail_queries=100000 seed=42
+warning: data/raw/wiki_ts_200M_uint64.bin was sorted with 109562989 duplicate(s); sorted+deduped before tail sampling
+tail: wiki_ts_200M_uint64 n=90437011 binary binary existing samples=100000 done (build_ms=97.054)
+tail: wiki_ts_200M_uint64 n=90437011 binary binary missing samples=100000 done (build_ms=97.054)
+tail: wiki_ts_200M_uint64 n=90437011 rmi buckets=16384;mode=binary existing samples=100000 done (build_ms=1763.741)
+tail: wiki_ts_200M_uint64 n=90437011 rmi buckets=16384;mode=binary missing samples=100000 done (build_ms=1763.741)
+tail: wiki_ts_200M_uint64 n=90437011 pgm eps=64;actual_eps=64 existing samples=100000 done (build_ms=307.232)
+tail: wiki_ts_200M_uint64 n=90437011 pgm eps=64;actual_eps=64 missing samples=100000 done (build_ms=307.232)
+tail: wiki_ts_200M_uint64 n=90437011 tlx_btree tlx_btree existing samples=100000 done (build_ms=1120.324)
+tail: wiki_ts_200M_uint64 n=90437011 tlx_btree tlx_btree missing samples=100000 done (build_ms=1120.324)
+tail latency written to results/tail_latency_raw.csv (3200001 lines), metadata to results/tail_metadata.jsonl

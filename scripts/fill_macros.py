@@ -137,6 +137,78 @@ def main():
         b = be.get((ds, n, "pgm"))
         vals[f"ResBreakEven{tag}"] = "never (slower per query)" if b is None else f"{b:,.0f}"
         vals[f"Res{tag}PGMMaxErr"] = "64"
+
+    # Phase 2 tail-latency macros (Section "Tail latency (Phase 2)"):
+    # existing-query percentiles from results/tail_latency_summary.csv
+    # (scripts/run_tail.sh + scripts/tail_stats.py), calibration ranges from
+    # results/tail_metadata.jsonl. Only the macros the prose actually uses
+    # are filled; the full percentile grid lives in the generated table.
+    tail_path = ROOT / "results" / "tail_latency_summary.csv"
+    tail_meta_path = ROOT / "results" / "tail_metadata.jsonl"
+    if tail_path.exists():
+        tail = pd.read_csv(tail_path)
+
+        def trow(ds, idx, kind="existing"):
+            r = tail[(tail["dataset"] == ds) & (tail["index"] == idx)
+                     & (tail["query_kind"] == kind)]
+            if not len(r):
+                raise SystemExit(f"missing tail row: {ds} {idx} {kind}")
+            return r.iloc[0]
+
+        DS_T = {
+            "Books": "books_200M_uint64",
+            "Fb": "fb_200M_uint64",
+            "Osm": "osm_cellids_200M_uint64",
+            "Wiki": "wiki_ts_200M_uint64",
+        }
+        TAIL_MACROS = {
+            "Books": [("Binary", "P50"), ("PGM", "P50"), ("RMI", "P50"),
+                      ("PGM", "P99"), ("Binary", "P99")],
+            "Fb": [("Binary", "P50"), ("RMI", "P50"),
+                   ("Binary", "P99"), ("RMI", "P99")],
+            "Osm": [("Binary", "P50"), ("RMI", "P50"),
+                    ("Binary", "P99"), ("RMI", "P99")],
+            "Wiki": [("PGM", "P50"), ("BTree", "P50"),
+                     ("BTree", "P99"), ("Binary", "P99")],
+        }
+        IDX_T = {"Binary": "binary", "PGM": "pgm", "RMI": "rmi",
+                 "BTree": "tlx_btree"}
+        # TeX control words cannot contain digits, so the macro suffixes are
+        # Med (p50) and Tail (p99); the prose and tables use the p-notation.
+        TAIL_SUFFIX = {"P50": "Med", "P99": "Tail"}
+        for tag, entries in TAIL_MACROS.items():
+            ds = DS_T[tag]
+            for lab, stat in entries:
+                r = trow(ds, IDX_T[lab])
+                col = "p50_ns" if stat == "P50" else "p99_ns"
+                vals[f"ResTail{tag}{lab}{TAIL_SUFFIX[stat]}"] = \
+                    f"{float(r[col]):,.1f}"
+        # Ratio/speedup macros (prose-defined derived values).
+        bk_b = trow(DS_T["Books"], "binary")
+        bk_p = trow(DS_T["Books"], "pgm")
+        vals["ResTailBooksMedianSpeedup"] = (
+            f"{float(bk_b['p50_ns']) / float(bk_p['p50_ns']):.2f}")
+        vals["ResTailBooksPGMRatio"] = (
+            f"{float(bk_p['p99_ns']) / float(bk_p['p50_ns']):.2f}")
+        vals["ResTailBooksBinaryRatio"] = (
+            f"{float(bk_b['p99_ns']) / float(bk_b['p50_ns']):.2f}")
+        wk_p = trow(DS_T["Wiki"], "pgm")
+        vals["ResTailWikiPGMRatio"] = (
+            f"{float(wk_p['p99_ns']) / float(wk_p['p50_ns']):.2f}")
+        if tail_meta_path.exists():
+            metas = [json.loads(line) for line in tail_meta_path.open()
+                     if line.strip()]
+            ghz = [float(m["tsc_ghz"]) for m in metas if m.get("tsc_ghz")]
+            ov = [float(m["null_overhead_ns"]) for m in metas
+                  if m.get("null_overhead_ns") is not None]
+            if ghz:
+                vals["ResTailTscGhz"] = f"{min(ghz):.2f}--{max(ghz):.2f}"
+            if ov:
+                vals["ResTailOverheadNs"] = f"{min(ov):.1f}--{max(ov):.1f}"
+    else:
+        print("WARNING: results/tail_latency_summary.csv missing; "
+              "tail macros keep their committed values", file=sys.stderr)
+
     ow = c["osm_worst_bucket"]
     wb = ow["worst_bucket"]
     vals["ResOsmRMIWorstBucketErr"] = f"{int(wb['max_abs_error']):,}"

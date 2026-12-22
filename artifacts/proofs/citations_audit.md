@@ -1,4 +1,4 @@
-# Citations audit — `paper/references.bib`
+# Citations audit: `paper/references.bib`
 
 Every entry was checked against a publisher page, the arXiv abstract page,
 the VLDB PDF itself, DBLP, or a DOI landing page (URLs in the last column).
@@ -54,11 +54,39 @@ Also flagged during verification:
 | `wu2021lipp` | Proc. VLDB Endow. 14(8):1276–1288, 2021 | DOI 10.14778/3457390.3457393 | https://www.vldb.org/pvldb/vol14/p1276-wu.pdf (PVLDB reference format with DOI); DBLP BibTeX at https://github.com/thu-west/LIPP |
 | `ferragina2020learned` | In *Recent Trends in Learning From Data*, Studies in Computational Intelligence 896, Springer, pp. 5–41, 2020 | DOI 10.1007/978-3-030-43883-8_2 | https://doi.org/10.1007/978-3-030-43883-8_2 (SpringerLink chapter page) |
 | `almamun2024survey` | arXiv preprint, 2024 (no peer-reviewed venue claimed) | arXiv:2403.06456 | https://arxiv.org/abs/2403.06456 |
-| `pgmsoftware` (software) | GitHub repository (authors' PGM-index implementation) | — | https://github.com/gvinciguerra/PGM-index |
-| `bingmann2018tlx` (software) | GitHub repository; author/year as cited in PVLDB BP-Tree references | — | https://github.com/tlx/tlx (title); author/year “Timo Bingmann. 2018. TLX: Collection of Sophisticated C++ Data Structures…” from the reference list of https://dl.acm.org/doi/10.14778/3611479.3611502 |
+| `pgmsoftware` (software) | GitHub repository (authors' PGM-index implementation) | n/a | https://github.com/gvinciguerra/PGM-index |
+| `bingmann2018tlx` (software) | GitHub repository; author/year as cited in PVLDB BP-Tree references | n/a | https://github.com/tlx/tlx (title); author/year “Timo Bingmann. 2018. TLX: Collection of Sophisticated C++ Data Structures…” from the reference list of https://dl.acm.org/doi/10.14778/3611479.3611502 |
 
 ## LIPIcs template
 
 Fetched unmodified from the official Dagstuhl download (see
 `paper/LIPICS_FETCH_NOTES.md` for URLs, SHA-256 hashes, and the list of
 auxiliary files copied into `paper/`).
+
+## Phase 2 re-verification (this release)
+
+During Phase 2 finalization every publication entry was re-checked live against
+Crossref (api.crossref.org) or arXiv (export.arxiv.org / arxiv.org/abs). Every
+title below matched the bib record; no entry was fabricated.
+
+| Key | Live source | Confirmed title |
+|---|---|---|
+| `kraska2018rmi` | Crossref 10.1145/3183713.3196909 | The Case for Learned Index Structures |
+| `ding2020alex` | Crossref 10.1145/3318464.3389711 | ALEX: An Updatable Adaptive Learned Index |
+| `galakatos2019fiting` | Crossref 10.1145/3299869.3319860 | FITing-Tree |
+| `wu2021lipp` | Crossref 10.14778/3457390.3457393 | Updatable learned index with precise positions |
+| `ferragina2020pgm` | Crossref 10.14778/3389133.3389135 | The PGM-index |
+| `marcus2020sosd` | Crossref 10.14778/3421424.3421425 | Benchmarking learned indexes |
+| `comer1979btree` | Crossref 10.1145/356770.356776 | Ubiquitous B-Tree |
+| `bayer1972btree` | Crossref 10.1007/BF00288683 | Organization and maintenance of large ordered indexes |
+| `ferragina2020learned` | Crossref 10.1007/978-3-030-43883-8_2 | Learned Data Structures |
+| `kipf2020learned` | arXiv 2004.14541 | RadixSpline: A Single-Pass Learned Index |
+| `almamun2024survey` | arXiv 2403.06456 | A Survey of Learned Indexes for the Multi-dimensional Space |
+| `wilcoxon1945` | JSTOR 10.2307/3001968 (original audit) | Individual Comparisons by Ranking Methods, Biometrics Bulletin 1(6):80-83, 1945 |
+
+`wilcoxon1945` is the foundational signed-rank paper; it was verified via the
+original audit's JSTOR record above (Crossref was rate-limiting the live re-check
+during this pass, so the established JSTOR DOI record stands). The two software
+entries (`pgmsoftware`, `bingmann2018tlx`) are public GitHub repositories. The
+bib title for `almamun2024survey` capitalizes "Multi-Dimensional"; arXiv renders
+it "Multi-dimensional" (BibTeX title-casing, not a mismatch).
