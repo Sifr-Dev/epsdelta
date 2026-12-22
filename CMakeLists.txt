@@ -181,6 +181,28 @@ target_link_libraries(epsdelta_frontier PRIVATE epsdelta_core)
 add_executable(epsdelta_frontier_selftest tests/frontier_selftest.cpp)
 target_link_libraries(epsdelta_frontier_selftest PRIVATE epsdelta_core)
 
+# Track B (execution-layer co-design: SIMD last mile, group prefetch,
+# cache-line-aware epsilon). New targets only, same rule: nothing above moves.
+#
+# The B1 last mile is AVX2 code. -mavx2 is applied to these two targets alone
+# so the rest of the project keeps building for the generic x86-64 baseline;
+# the kernel headers guard every intrinsic behind __AVX2__ and fall back to a
+# scalar scan, so a build without the flag still produces the same answers
+# (just slower). The host probe of this machine reported AVX2 and no AVX-512.
+include(CheckCXXCompilerFlag)
+check_cxx_compiler_flag("-mavx2" EPSDELTA_HAS_MAVX2)
+add_executable(epsdelta_frontier_kernels src/frontier_kernels.cpp)
+target_link_libraries(epsdelta_frontier_kernels PRIVATE epsdelta_core)
+add_executable(epsdelta_frontier_kernel_selftest tests/frontier_kernel_selftest.cpp)
+target_link_libraries(epsdelta_frontier_kernel_selftest PRIVATE epsdelta_core)
+if(EPSDELTA_HAS_MAVX2)
+    message(STATUS "epsdelta: Track B kernels built with -mavx2")
+    target_compile_options(epsdelta_frontier_kernels PRIVATE -mavx2)
+    target_compile_options(epsdelta_frontier_kernel_selftest PRIVATE -mavx2)
+else()
+    message(STATUS "epsdelta: -mavx2 unavailable, Track B kernels use the scalar fallback")
+endif()
+
 # Our targets only: strict warnings, optimised Release (no -march=native, so
 # results stay portable/reproducible across the machines that matter here).
 foreach(_tgt epsdelta_core epsdelta_benchmark epsdelta_correctness epsdelta_tail_verify)
@@ -189,7 +211,8 @@ foreach(_tgt epsdelta_core epsdelta_benchmark epsdelta_correctness epsdelta_tail
         $<$<CONFIG:Release>:$<$<CXX_COMPILER_ID:GNU,Clang>:-O3 -DNDEBUG>>)
 endforeach()
 
-foreach(_tgt epsdelta_frontier epsdelta_frontier_selftest)
+foreach(_tgt epsdelta_frontier epsdelta_frontier_selftest epsdelta_frontier_kernels
+        epsdelta_frontier_kernel_selftest)
     target_compile_options(${_tgt} PRIVATE
         $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra>
         $<$<CONFIG:Release>:$<$<CXX_COMPILER_ID:GNU,Clang>:-O3 -DNDEBUG>>)
@@ -200,3 +223,5 @@ add_test(NAME correctness COMMAND epsdelta_correctness)
 set_tests_properties(correctness PROPERTIES TIMEOUT 1200)
 add_test(NAME frontier_selftest COMMAND epsdelta_frontier_selftest)
 set_tests_properties(frontier_selftest PROPERTIES TIMEOUT 600)
+add_test(NAME frontier_kernel_selftest COMMAND epsdelta_frontier_kernel_selftest)
+set_tests_properties(frontier_kernel_selftest PROPERTIES TIMEOUT 900)
