@@ -87,22 +87,55 @@ public:
         }
     }
 
+    // Stage-1 result: resolved bucket plus the exact search window inside it.
+    // Exposed so an external driver (the frontier harness) can run the model
+    // evaluation and the window search as separate, interleavable phases
+    // while staying bit-identical to lower_bound().
+    struct Plan {
+        std::size_t bucket = 0;    // resolved bucket index
+        std::int64_t pred = 0;     // integer model prediction
+        std::size_t lo = 0;        // window start (inclusive), clamped to segment
+        std::size_t hi = 0;        // window end (exclusive), clamped to segment
+    };
+
+    Plan plan(std::uint64_t key) const {
+        Plan p;
+        if (buckets_.empty()) {
+            return p;
+        }
+        p.bucket = bucket_for_key(key);
+        const BucketInfo& bucket = buckets_[p.bucket];
+        p.pred = predict_position(bucket, key);
+        window_bounds(bucket, p.pred, p.lo, p.hi);
+        return p;
+    }
+
+    // Window [lo, hi) in which a present key's true position must lie; the
+    // single definition used by both lower_bound() and plan().
+    void window_bounds(const BucketInfo& bucket, std::int64_t pred, std::size_t& lo,
+                       std::size_t& hi) const {
+        const __int128 lo128 = static_cast<__int128>(pred) - bucket.max_err;
+        const __int128 hi128 = static_cast<__int128>(pred) - bucket.min_err; // inclusive
+        lo = clamp_to_segment(lo128, bucket);
+        hi = clamp_to_segment(hi128 + 1, bucket); // exclusive
+        if (hi < lo) {
+            hi = lo;
+        }
+    }
+
+    std::int64_t predict_position(const BucketInfo& bucket, std::uint64_t key) const {
+        return predict(bucket, key);
+    }
+    std::size_t bucket_index_for(std::uint64_t key) const { return bucket_for_key(key); }
+
     std::size_t lower_bound(std::uint64_t key) const override {
         const std::size_t n = data_.size();
         if (n == 0 || buckets_.empty()) {
             return 0;
         }
-        const BucketInfo& bucket = buckets_[bucket_for_key(key)];
-        const std::int64_t pred = predict(bucket, key);
-
-        // True position of a present key lies in [pred-max_err, pred-min_err].
-        const __int128 lo128 = static_cast<__int128>(pred) - bucket.max_err;
-        const __int128 hi128 = static_cast<__int128>(pred) - bucket.min_err; // inclusive
-        std::size_t lo = clamp_to_segment(lo128, bucket);
-        std::size_t hi = clamp_to_segment(hi128 + 1, bucket); // exclusive
-        if (hi < lo) {
-            hi = lo;
-        }
+        const Plan p = plan(key);
+        const std::size_t lo = p.lo;
+        const std::size_t hi = p.hi;
 
         std::size_t cand = 0;
         if (params_.mode == LastMileMode::Linear) {
