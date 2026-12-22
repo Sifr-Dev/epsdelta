@@ -170,9 +170,12 @@ target_link_libraries(epsdelta_benchmark PRIVATE epsdelta_core)
 add_executable(epsdelta_correctness tests/correctness_test.cpp)
 target_link_libraries(epsdelta_correctness PRIVATE epsdelta_core)
 
+add_executable(epsdelta_tail_verify src/tail_verify.cpp)
+target_link_libraries(epsdelta_tail_verify PRIVATE epsdelta_core)
+
 # Our targets only: strict warnings, optimised Release (no -march=native, so
 # results stay portable/reproducible across the machines that matter here).
-foreach(_tgt epsdelta_core epsdelta_benchmark epsdelta_correctness)
+foreach(_tgt epsdelta_core epsdelta_benchmark epsdelta_correctness epsdelta_tail_verify)
     target_compile_options(${_tgt} PRIVATE
         $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra>
         $<$<CONFIG:Release>:$<$<CXX_COMPILER_ID:GNU,Clang>:-O3 -DNDEBUG>>)

@@ -26,13 +26,11 @@ Also flagged during verification:
 - `marcus2020sosd`: the PVLDB PDF's own reference format states
   “PVLDB, 14(1): 1–13, **2021**”, so `year = 2021` is used in the bib.
   Some secondary sources (including the SOSD GitHub README) list the
-  Sept-2020 issue year. The citation *key* keeps the `2020` name because
-  `docs/proposal.tex` and `docs/progress_report.tex` already cite it.
-- `kipf2020learned`: both docs cite this key without defining it in the
-  repo. It is mapped to Kipf et al. *RadixSpline* (aiDM @ SIGMOD '20),
-  the 2020 Kipf et al. learned-index publication; if the docs authors
-  intended the SOSD workshop paper instead, only this key's target
-  needs changing.
+  Sept-2020 issue year. The citation *key* keeps the `2020` name for
+  continuity with the existing bibliography.
+- `kipf2020learned`: mapped to Kipf et al. *RadixSpline* (aiDM @ SIGMOD
+  '20; arXiv:2004.14541), the 2020 Kipf et al. learned-index publication,
+  verified live in the Phase 2 re-verification below.
 - `RadixSpline` (aiDM '20) DOI and `ALEX` (SIGMOD '20) page range were
   not verified on a publisher page, so both are omitted from the bib.
 - A “Kraska et al. 2023 survey” could not be verified as such; the survey

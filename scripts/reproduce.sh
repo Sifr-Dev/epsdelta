@@ -95,13 +95,10 @@ compile_tex() { # $1=dir $2=file.tex
   fi
 }
 if command -v pdflatex >/dev/null 2>&1; then
-  compile_tex docs proposal.tex
-  compile_tex docs progress_report.tex
   compile_tex paper main.tex
-  compile_tex slides presentation.tex
   echo "--- undefined reference check ---"
-  grep -R "undefined" docs/*.log paper/*.log slides/*.log 2>/dev/null || echo "no undefined references in logs"
-  for p in docs/proposal.pdf docs/progress_report.pdf paper/main.pdf slides/presentation.pdf; do
+  grep -R "undefined" paper/*.log 2>/dev/null || echo "no undefined references in logs"
+  for p in paper/main.pdf; do
     [ -f "$p" ] && echo "$p: $(pdfinfo "$p" 2>/dev/null | grep Pages || echo '? pages')"
   done
 else

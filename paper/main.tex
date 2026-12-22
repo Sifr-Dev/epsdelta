@@ -257,6 +257,20 @@
 \newcommand{\ResTailWikiBTreeTail}{1,341.4}
 \newcommand{\ResTailWikiBinaryTail}{1,141.2}
 
+% Phase 2 tail-reversal verification macros: controlled three-shape check
+% (serialized lfence+rdtsc, serialized plain rdtsc, pipelined batch) on the
+% same build, query set and warmup, binary vs RMI on fb/osm_cellids.
+% unavailable: <- results/tail_reversal_verify.json (existing queries).
+\newcommand{\ResVerifyFbGapLfence}{210.6}
+\newcommand{\ResVerifyFbGapPlain}{230.7}
+\newcommand{\ResVerifyOsmGapLfence}{80.2}
+\newcommand{\ResVerifyOsmGapPlain}{70.2}
+\newcommand{\ResVerifyFbBinRatio}{1.27}
+\newcommand{\ResVerifyFbRmiRatio}{0.98}
+\newcommand{\ResVerifyOsmBinRatio}{1.36}
+\newcommand{\ResVerifyOsmRmiRatio}{0.99}
+\newcommand{\ResVerifyOverheadLfence}{58.3}
+
 \title{Learned Indexes vs.\ Classic Search on Real Key Distributions}
 \subtitle{Latency, memory, and build-time costs of RMI and the PGM-index on SOSD}
 \titlerunning{Learned Indexes vs.\ Classic Search on Real Key Distributions}
@@ -297,10 +311,12 @@ on \texttt{fb}, \ResFbBinaryLat/\allowbreak\ResFbBTreeLat/\allowbreak\ResFbRMILa
 and on \texttt{wiki\_ts}, \ResWikiBinaryLat/\allowbreak\ResWikiBTreeLat/\allowbreak\ResWikiRMILat/\allowbreak\ResWikiPGMLat.
 Their index-only costs, build times, and break-even query volumes
 (\ResBreakEvenBooks, \ResBreakEvenFb, \ResBreakEvenOsm, \ResBreakEvenWiki) show
-that the verdict is distribution-dependent, not universal. A Phase 2 isolated
-per-query tail study (100,000 oracle-verified samples per configuration)
-widens the learned margin and reverses the RMI-versus-binary ordering on
-\texttt{fb}/\texttt{osm\_cellids} relative to the batch protocol.
+that the verdict is distribution-dependent, not universal. An isolated
+per-query tail study (100,000 oracle-verified samples per configuration,
+serialized lookups) widens the learned margin and places RMI ahead of binary
+search on \texttt{fb}/\texttt{osm\_cellids}, where the pipelined batch loop
+ranks binary ahead; a controlled re-measurement confirms the reversal
+persists without the timer fence and tracks the loss of cross-query overlap.
 \end{abstract}
 
 \section{Introduction}
@@ -875,21 +891,42 @@ distributions; three findings follow.
 the batch loop the out-of-order engine overlaps consecutive lookups, and it
 overlaps them unevenly: binary search's dependent-load chain benefits most,
 so its batch mean understates isolated latency the most (cross-check ratios
-1.47--1.70 for binary vs.\ 0.81--1.16 for PGM;
+1.47--1.70 for binary vs.\ 0.81--1.16 for PGM and 1.10--1.16 for RMI;
 \texttt{tail\_latency.json}). On \texttt{books}, binary p50 rises from batch
 \ResBooksBinaryLat{}~ns to isolated \ResTailBooksBinaryMed{}~ns while PGM
 moves from \ResBooksPGMLat{} to \ResTailBooksPGMMed{}~ns: the p50 speedup
 grows from the batch \ResBooksPGMSpeedup{}$\times$ to
 \ResTailBooksMedianSpeedup{}$\times$, and even PGM's p99
-(\ResTailBooksPGMTail{}~ns) stays below binary's p50. The same effect reverses
-the RMI-versus-binary ordering on \texttt{fb} and \texttt{osm\_cellids},
-where the batch protocol has RMI slower: isolated p50/p99 favor RMI on both
+(\ResTailBooksPGMTail{}~ns) stays below binary's p50. The same effect places
+RMI ahead of binary on \texttt{fb} and \texttt{osm\_cellids}, where the batch
+protocol has RMI slower: isolated p50/p99 favor RMI on both
 (\texttt{fb}: \ResTailFbRMIMed{}/\ResTailFbRMITail{} vs.\ binary
 \ResTailFbBinaryMed{}/\ResTailFbBinaryTail{}~ns; \texttt{osm\_cellids}:
 \ResTailOsmRMIMed{}/\ResTailOsmRMITail{} vs.\ \ResTailOsmBinaryMed{}/
-\ResTailOsmBinaryTail{}~ns). The batch-based claims of
-Section~\ref{sec:analysis} are protocol statements; both views are reported,
-and the batch view is the conservative one for RMI.
+\ResTailOsmBinaryTail{}~ns).
+
+A controlled re-measurement (\texttt{tail\_reversal\_verify.json}: 100,000
+queries per index and kind, one build, the same query set and the same
+oracle-verified warmup for both indexes, three timing shapes in fixed order)
+checks whether the reversal is a timer or warming artifact. It is not: the
+ordering persists when the \texttt{lfence} fence is removed (plain
+\texttt{rdtsc}, which lets the CPU overlap the timer reads with the lookup),
+with a reversal gap of \ResVerifyFbGapLfence{} / \ResVerifyFbGapPlain{}~ns on
+\texttt{fb} and \ResVerifyOsmGapLfence{} / \ResVerifyOsmGapPlain{}~ns on
+\texttt{osm\_cellids} (fenced / plain). The measured null-loop timer overhead
+is a constant per sample (\ResVerifyOverheadLfence{}~ns fenced in that run)
+and smaller than the gap; a constant additive shift does not reorder
+samples. Within the run, the serialized-over-batch ratio is far larger for
+binary than for RMI (\texttt{fb} \ResVerifyFbBinRatio{} vs.\
+\ResVerifyFbRmiRatio; \texttt{osm\_cellids} \ResVerifyOsmBinRatio{} vs.\
+\ResVerifyOsmRmiRatio), the signature of cross-query overlap that the batch
+loop provides and the serialized measurement removes. The controlled check
+ran at a lower CPU clock than the production benchmark (its null-loop
+overhead is \ResVerifyOverheadLfence{}~ns vs.\ \ResTailOverheadNs{}~ns there,
+and its absolute ns are correspondingly higher), so it is cited for ordering
+and overhead only. The batch-based claims of Section~\ref{sec:analysis} are
+protocol statements; both views are reported, and the batch view is the
+conservative one for RMI.
 
 (ii)~PGM pays for its guarantee in the tails: its p99/p50 ratio is the
 largest of the four methods on every dataset (e.g.\ \texttt{books}

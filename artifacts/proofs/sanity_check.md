@@ -1,12 +1,12 @@
-# Literature sanity check — published SOSD / PGM-index / RMI numbers vs. our hardware
+# Literature sanity check: published SOSD / PGM-index / RMI numbers vs. our hardware
 
-Status: **complete** — published column from primary sources (§2) and our measured column filled from the clean benchmark run (results/summary.csv, seed-42 held-out, full deduped N; see §5).
+Status: **complete**, published column from primary sources (§2) and our measured column filled from the clean benchmark run (results/summary.csv, seed-42 held-out, full deduped N; see §5).
 This file is structured so the main agent can fill in our measured values
 *after* benchmarks run (`results/summary.csv`) without touching the
 published numbers. No number below was recalled from memory or extrapolated:
 every published value was read from the publisher/arXiv PDF listed in §1,
 and the exact table/figure/section is given for each row. Units are quoted
-**as printed** (`MB` vs `MiB` vs `KiB` differ between papers — never silently
+**as printed** (`MB` vs `MiB` vs `KiB` differ between papers, never silently
 converted). Where a paper reports a value only as a plotted curve, the row
 says so and gives no invented point value.
 
@@ -22,7 +22,7 @@ says so and gives no invented point value.
 | SOSD'21 | Marcus et al., "Benchmarking Learned Indexes", PVLDB 14(1):1–13, 2021, doi:10.14778/3421424.3421425 | https://www.vldb.org/pvldb/vol14/p1-marcus.pdf | Publisher PDF, 13 pp. (journal pagination 1–13) |
 | PGM'20 | Ferragina & Vinciguerra, "The PGM-index: a Fully-Dynamic Compressed Learned Index with Provable Worst-Case Bounds", PVLDB 13(8):1162–1175, 2020, doi:10.14778/3389133.3389135 | https://www.vldb.org/pvldb/vol13/p1162-ferragina.pdf | Publisher PDF, 14 pp. (journal pagination 1162–1175) |
 | RMI'18 | Kraska et al., "The Case for Learned Index Structures", SIGMOD '18, pp. 489–504, doi:10.1145/3183713.3196909 | https://arxiv.org/abs/1712.01208 ; PDF https://arxiv.org/pdf/1712.01208 ; HTML https://arxiv.org/html/1712.01208v3 | arXiv:1712.01208v3 (30 Apr 2018). Page citations below are **arXiv v3 pagination**, which need not match the ACM SIGMOD pagination. |
-| RMI-MLSys'18 (hardware note only) | Kraska et al., "Learned Index Structures", MLSys 2018 workshop companion (2 pp.) — a *different* publication from RMI'18 | https://mlsys.org/Conferences/doc/2018/43.pdf | Used **only** for the hardware note in §1.1; its Figure 2 numbers duplicate RMI'18 Figure 4's Log-Normal column and are not cited separately. |
+| RMI-MLSys'18 (hardware note only) | Kraska et al., "Learned Index Structures", MLSys 2018 workshop companion (2 pp.), a *different* publication from RMI'18 | https://mlsys.org/Conferences/doc/2018/43.pdf | Used **only** for the hardware note in §1.1; its Figure 2 numbers duplicate RMI'18 Figure 4's Log-Normal column and are not cited separately. |
 
 Download SHA-256 of the copies read for this file (provenance of the text
 extraction; the URLs above are the citable sources):
@@ -65,9 +65,9 @@ results are plotted as latency-vs-size curves (Figure 7, p.7; axes: lookup
 time ns vs size MB, black line = binary search at size 0). The only
 per-method numeric latency+memory table is Table 2 (§2.1 below), and it is
 for a **32-bit** `amzn` variant. Per-dataset curve points are therefore
-recorded here as "figure only — no point value extracted" (§6), not invented.
+recorded here as "figure only, no point value extracted" (§6), not invented.
 
-## 2. Published numbers — main comparison table
+## 2. Published numbers: main comparison table
 
 Hardware column abbreviations: `X6230` = Intel Xeon Gold 6230 @ 2.10 GHz,
 256 GB RAM (SOSD'21 §4.1); `XG2.3` = 2.3 GHz Intel Xeon Gold, 192 GiB (PGM'20
@@ -76,7 +76,7 @@ structure size as reported by the paper (binary search = 0.0 MB where the
 paper lists it); it does not include the sorted data array unless the paper
 says so.
 
-### 2.1 SOSD'21 Table 2 — fastest variant per index, `amzn` (our `books`), 32-bit keys
+### 2.1 SOSD'21 Table 2: fastest variant per index, `amzn` (our `books`), 32-bit keys
 
 Source: SOSD'21 Table 2, p.7, introduced in §4.2.2 text (p.7): the table
 lists "the best-performing (and thus often largest) variant of each index
@@ -84,7 +84,7 @@ structure … for a 32-bit version of the amzn dataset (results similar for
 others)"; footnote 3: the SIMD Cuckoo implementation only supports 32-bit
 keys. SOSD'21 §4.2.2 also states (p.7) that for learned structures 32-bit
 performance is "nearly identical" to 64-bit, but that prose claim is not a
-substitute for the table — cite Table 2 as 32-bit `amzn` only.
+substitute for the table, cite Table 2 as 32-bit `amzn` only.
 
 | source | dataset | method | published latency | published memory | published hardware |
 |---|---|---|---|---|---|
@@ -100,7 +100,7 @@ substitute for the table — cite Table 2 as 32-bit `amzn` only.
 
 Prose cross-check on the same page: CuckooMap "114ns … compared to the
 180ns provided by the RMI, but CuckooMap uses over 1GB of memory, whereas
-the RMI uses only 48MB" (§4.2.2 text, p.7) — consistent with Table 2 rounded.
+the RMI uses only 48MB" (§4.2.2 text, p.7), consistent with Table 2 rounded.
 
 ### 2.2 SOSD'21 prose numbers at fixed size / fixed error (`amzn`, 200M keys)
 
@@ -112,15 +112,15 @@ prose there; they are not a table.
 |---|---|---|---|---|---|
 | SOSD'21 §4.3, p.9 | amzn | RMI at index size 1 MB | 220 ns | 1 MB (condition) | X6230 |
 | SOSD'21 §4.3, p.9 | amzn | BTree at index size 1 MB | 650 ns | 1 MB (condition) | X6230 |
-| SOSD'21 §4.3, p.9 | amzn | RMI at log2 error 7 | 250 ns | — (not stated) | X6230 |
-| SOSD'21 §4.3, p.9 | amzn | PGM at log2 error 7 | 480 ns | — (not stated) | X6230 |
+| SOSD'21 §4.3, p.9 | amzn | RMI at log2 error 7 | 250 ns | n/a (not stated) | X6230 |
+| SOSD'21 §4.3, p.9 | amzn | PGM at log2 error 7 | 480 ns | n/a (not stated) | X6230 |
 
 Other SOSD'21 quantitative prose worth a sanity trace (not latency/memory
 rows): learned structures Pareto-optimal on `amzn`/`wiki` up to 100 MB and
 throughout on `face`, but fail to beat RBS on `osm` at nearly any size
 (§4.2, p.6); largest `amzn` ART ≈ 1 GB was *slower* than a 100 MB ART
 (§4.2, p.6); PGM significantly worse than RMI on 3 of 4 datasets, slightly
-worse on `osm` (§4.2 "Performance of PGM", p.6 — authors attribute the flip
+worse on `osm` (§4.2 "Performance of PGM", p.6, authors attribute the flip
 vs. PGM'20 to RMI implementation optimizations, fn.2, p.6); warm-cache
 tight loop gain 2×–2.5× for all five structures tested (§4.4.1, p.10);
 memory fence ≈ 50% slowdown for RMI and RS, BTree/FAST/PGM almost
@@ -128,7 +128,7 @@ unaffected (§4.4.2/Figure 15, p.10); single-threaded build times for the
 fastest variants on the largest `amzn` size in Figure 17 (800M keys):
 RMI 80 s, PGM 38 s, RS 20 s (§4.6, p.12).
 
-### 2.3 RMI'18 Figure 4 — 2-stage RMI vs B-tree (headline rows; full table in §3.1)
+### 2.3 RMI'18 Figure 4: 2-stage RMI vs B-tree (headline rows; full table in §3.1)
 
 Source: RMI'18 Figure 4 table, arXiv p.10; experiment described §3.7.1
 (arXiv pp.10–11): Weblogs = 200M unique request timestamps; Maps =
@@ -161,16 +161,16 @@ saving an order-of-magnitude in memory".
 | RMI'18 Fig.5, arXiv p.12 | Lognormal | FAST w/ AVX search | 189 ns | 1024 MB | n/s |
 | RMI'18 Fig.5, arXiv p.12 | Lognormal | Fixed-size B-tree w/ interpolation search | 280 ns | 1.5 MB | n/s |
 | RMI'18 Fig.5, arXiv p.12 | Lognormal | Multivariate learned index (2-stage RMI, outside LIF framework) | 105 ns | 1.5 MB | n/s |
-| RMI'18 §2.3, arXiv p.6 | Weblogs timestamps, 200M | Naïve 2-layer NN (32/layer, TensorFlow+Python front-end), model execution only, excl. search | ≈80,000 ns (≈1250 predictions/s) | — | n/s |
-| RMI'18 §2.3, arXiv p.6 | same | B-tree traversal (comparison point) | ≈300 ns | — | n/s |
-| RMI'18 §2.3, arXiv p.6 | same | Binary search over entire data (comparison point) | ≈900 ns | — (plain array) | n/s |
-| RMI'18 §3.1, arXiv p.6 | — | Simple-model execution via LIF codegen ("on the order of") | ≈30 ns | — | n/s |
+| RMI'18 §2.3, arXiv p.6 | Weblogs timestamps, 200M | Naïve 2-layer NN (32/layer, TensorFlow+Python front-end), model execution only, excl. search | ≈80,000 ns (≈1250 predictions/s) | n/a | n/s |
+| RMI'18 §2.3, arXiv p.6 | same | B-tree traversal (comparison point) | ≈300 ns | n/a | n/s |
+| RMI'18 §2.3, arXiv p.6 | same | Binary search over entire data (comparison point) | ≈900 ns | n/a (plain array) | n/s |
+| RMI'18 §3.1, arXiv p.6 | n/a | Simple-model execution via LIF codegen ("on the order of") | ≈30 ns | n/a | n/s |
 
 Figure 5 column mapping is confirmed by the surrounding text (arXiv p.11):
 FAST is the 1024 MB entry because of its power-of-2 alignment; the
 fixed-size B-tree was built to 1.5 MB "similar to our learned model".
 
-### 2.5 PGM'20 — headline latency/memory relationships (Web logs)
+### 2.5 PGM'20: headline latency/memory relationships (Web logs)
 
 Source: PGM'20 §7–§7.2, journal pp.1169–1171. §7.2 experiment (p.1170):
 Web logs dataset (about 715M requests, §7 p.1169) loaded as contiguous
@@ -178,19 +178,19 @@ Web logs dataset (about 715M requests, §7 p.1169) loaded as contiguous
 doubles; each index presented with 10M randomly generated queries.
 Individual (ε, latency) points in Figures 4–5 are **curve-only** (Fig.4
 axes: time 700–1000 ns vs index size 0–10 MiB; Fig.5 axes: time
-600–1800 ns) — no point values were extracted from the curves (§6). The
+600–1800 ns), no point values were extracted from the curves (§6). The
 text states exact matched-performance space figures instead:
 
 | source | dataset | method | published latency | published memory | published hardware |
 |---|---|---|---|---|---|
-| PGM'20 §7.2, pp.1170–1171 | Web logs (715M, 8B keys + 128B payload) | PGM◦REC, ε=128 — "matched" fastest CSS-tree | matched CSS-tree (no ns value in text; Fig.5 curve only) | 4 MiB (82.7× less space than the CSS-tree in the next row) | XG2.3 |
+| PGM'20 §7.2, pp.1170–1171 | Web logs (715M, 8B keys + 128B payload) | PGM◦REC, ε=128, "matched" fastest CSS-tree | matched CSS-tree (no ns value in text; Fig.5 curve only) | 4 MiB (82.7× less space than the CSS-tree in the next row) | XG2.3 |
 | PGM'20 §7.2, p.1170 | Web logs | CSS-tree, page size 128 B (fastest CSS-tree) | matched by PGM◦REC ε=128 above | 341 MiB | XG2.3 |
-| PGM'20 §7.2, p.1171 | Web logs | PGM◦REC, ε=4096 — "matched" fastest B+-tree | matched B+-tree (no ns value in text; Fig.5 curve only) | 87 KiB ("four orders of magnitude less space" than the B+-tree in the next row) | XG2.3 |
+| PGM'20 §7.2, p.1171 | Web logs | PGM◦REC, ε=4096, "matched" fastest B+-tree | matched B+-tree (no ns value in text; Fig.5 curve only) | 87 KiB ("four orders of magnitude less space" than the B+-tree in the next row) | XG2.3 |
 | PGM'20 §7.2, p.1171 | Web logs | B+-tree, page size 256 B (fastest B+-tree) | matched by PGM◦REC ε=4096 above | 874 MiB | XG2.3 |
-| PGM'20 §7.2, p.1171 | Web logs | PGM construction time (matching CSS-tree performance) | build 2.1 s (CSS-tree 1.2 s; "0.9 seconds more") | — | XG2.3 |
-| PGM'20 §7.2, p.1171 | Web logs | RMI (2-stage, second-stage size as in Fig.5) construction | build 30.4 s (PGM 2.1 s, "14.5× less"; Fig.5 paragraph rounds this to "15× more") | — | XG2.3 |
-| PGM'20 §7.2, p.1171 | Web logs | PGM MAE, ε=512 (≈32K segments) | MAE 226±139 | — | XG2.3 |
-| PGM'20 §7.2, p.1171 | Web logs | RMI MAE, same # of 2nd-stage models as PGM ε=512 | MAE 892±3729 (printed "(3.9×± 26.8× more)") | — | XG2.3 |
+| PGM'20 §7.2, p.1171 | Web logs | PGM construction time (matching CSS-tree performance) | build 2.1 s (CSS-tree 1.2 s; "0.9 seconds more") | n/a | XG2.3 |
+| PGM'20 §7.2, p.1171 | Web logs | RMI (2-stage, second-stage size as in Fig.5) construction | build 30.4 s (PGM 2.1 s, "14.5× less"; Fig.5 paragraph rounds this to "15× more") | n/a | XG2.3 |
+| PGM'20 §7.2, p.1171 | Web logs | PGM MAE, ε=512 (≈32K segments) | MAE 226±139 | n/a | XG2.3 |
+| PGM'20 §7.2, p.1171 | Web logs | RMI MAE, same # of 2nd-stage models as PGM ε=512 | MAE 892±3729 (printed "(3.9×± 26.8× more)") | n/a | XG2.3 |
 
 PGM'20 §7.2 qualitative claims to sanity-check direction against (p.1171):
 PGM◦REC dominates PGM◦CSS for ε ≤ 256 and beats PGM◦BIN; for ε > 256 all
@@ -212,14 +212,14 @@ space/time are *relative to the uncompressed PGM-index* at the same ε.
 | PGM'20 §7.3, p.1172 | same | B+-tree 256 B pages | reference | 2.77 GiB (2050.6×) | XG2.3 |
 | PGM'20 §7.3, p.1172 | same | B+-tree 512 B pages | reference | 1.54 GiB (1140.2×) | XG2.3 |
 | PGM'20 §7.3, p.1172 | same | B+-tree 1024 B pages | reference | 0.83 GiB (611.1×) | XG2.3 |
-| PGM'20 Table 4, p.1173 | (dataset not restated in Table 4 caption — see §6) | Compressed PGM, ε=64 | 13.7% slower than PGM | 52.2% space saving vs PGM | XG2.3 |
+| PGM'20 Table 4, p.1173 | (dataset not restated in Table 4 caption, see §6) | Compressed PGM, ε=64 | 13.7% slower than PGM | 52.2% space saving vs PGM | XG2.3 |
 | PGM'20 Table 4, p.1173 | same | Compressed PGM, ε=128 | 22.6% slower | 50.8% saving | XG2.3 |
 | PGM'20 Table 4, p.1173 | same | Compressed PGM, ε=256 | 24.5% slower | 48.5% saving | XG2.3 |
 | PGM'20 Table 4, p.1173 | same | Compressed PGM, ε=512 | 15.1% slower | 46.0% saving | XG2.3 |
 | PGM'20 Table 4, p.1173 | same | Compressed PGM, ε=1024 | 11.7% slower | 41.5% saving | XG2.3 |
 | PGM'20 Table 4, p.1173 | same | Compressed PGM, ε=2048 | 9.9% slower | 35.5% saving | XG2.3 |
 
-Multicriteria solver examples (§7.5, pp.1172–1173) — these are *solver
+Multicriteria solver examples (§7.5, pp.1172–1173), these are *solver
 targets*, not measured mean latencies; do not enter them as measured rows:
 Web logs min-time fitting L2 cache of 1 MiB → ε=393 (10 iterations, 19 s,
 power-law 46032135·ε^−1.16, MSE ≤ 4.8% on ε∈[8,1024]); Longitude min-time
@@ -253,7 +253,7 @@ per page. Learned rows: 2-stage RMI with that many 2nd-stage models.
 ### 3.2 PGM'20 Table 2 complete for the three real-world datasets (journal p.1170)
 
 Values are **% space saving of PGM-index vs FITing-tree** (relative change
-in number of segments, §7.1 text p.1170) — not absolute bytes, and not
+in number of segments, §7.1 text p.1170), not absolute bytes, and not
 latency. Synthetic rows (1e9 keys) omitted here; paper states synthetic
 improvements ranged 20%–75%, real-world 30%–63% (Table 2 caption).
 
@@ -267,7 +267,7 @@ PGM'20 Table 3 (p.1173, slope-compression reduction in distinct slopes, %):
 Weblogs ε=8/32/128/512/2048: 99.9/99.5/96.9/85.7/56.6; Longitude:
 99.2/89.0/52.6/12.8/1.3; IoT: 98.4/93.2/80.7/68.0/54.4. Figure 3 (p.1170,
 curve only): segment ratio m/n falls from ≥2 orders of magnitude below n
-at ε=8 to five orders at large ε — no point values extracted.
+at ε=8 to five orders at large ε, no point values extracted.
 
 ### 3.3 Deliberately excluded from the main table (searched, out of scope)
 
@@ -283,17 +283,17 @@ at ε=8 to five orders at large ε — no point values extracted.
 - PGM'20 Table 1 (p.1167): asymptotic RAM/EM complexity bounds, not
   measured latencies/bytes; excluded (theory, not benchmarks).
 
-## 4. Our hardware scaling expectation (qualitative — no results claimed)
+## 4. Our hardware scaling expectation (qualitative: no results claimed)
 
 Our machine (task-supplied spec, to be confirmed against
 `artifacts/proofs/machine_info.txt` / `lscpu` before the paper cites it):
-AMD Ryzen 7 7435HS — L1d 32 KiB/core, L2 512 KiB/core, L3 16 MiB shared,
+AMD Ryzen 7 7435HS, L1d 32 KiB/core, L2 512 KiB/core, L3 16 MiB shared,
 ~4.5 GHz boost. (`lscpu` on this host confirms the model name and
 L1d 256 KiB/8 instances, L2 4 MiB/8 instances, L3 16 MiB, 8 cores/16
 threads; the boost figure is as supplied and should be re-read from
 `machine_info.txt`.)
 
-Why constant factors will differ from the published machines — directions
+Why constant factors will differ from the published machines, directions
 only, no predicted numbers:
 
 - **Clock / IPC (compute-bound parts).** Our boost clock is roughly twice
@@ -305,7 +305,7 @@ only, no predicted numbers:
   SOSD'21's regression (§4.3, p.9) found cache misses, branch misses and
   instruction count jointly explain 95% of variance (R²=0.955), with cache
   misses the largest standardized coefficient (0.85, vs instructions 0.50,
-  branch misses −0.28 — coefficients are descriptive of their setup, not
+  branch misses −0.28, coefficients are descriptive of their setup, not
   hardware constants). So a ~2× clock ratio must **not** be read as an
   expected ~2× latency ratio.
 - **Cache sizes shift the crossovers.** Whether an index "fits in cache"
@@ -315,9 +315,9 @@ only, no predicted numbers:
   1 MiB / L1 of 32 KiB (p.1173); SOSD'21 (§4.4.1, p.10) finds cold-cache
   learned variants still beat warm B-tree only below ~1 MB index size.
   Our per-core L1d/L2 and shared L3 differ from both server parts (whose
-  cache sizes SOSD'21/PGM'20 do not state — do not fill them in from
-  memory), so crossover sizes — e.g. where PGM variants converge, where
-  binary search vs learned flips on `osm_cellids` — should be expected at
+  cache sizes SOSD'21/PGM'20 do not state, do not fill them in from
+  memory), so crossover sizes, e.g. where PGM variants converge, where
+  binary search vs learned flips on `osm_cellids`, should be expected at
   *different* sizes, not different only by a constant factor.
 - **Memory latency/bandwidth (miss cost).** The last-mile search and any
   layer traversal that misses cache pay the miss latency, which is set by
@@ -326,7 +326,7 @@ only, no predicted numbers:
   machines (256 GB / 192 GiB configurations) will differ here in a way
   that does not scale with clock; single-query latency is latency-bound
   rather than bandwidth-bound, so miss *latency* is the relevant term.
-  No memory-subsystem specification is claimed here — record it in
+  No memory-subsystem specification is claimed here, record it in
   `machine_info.txt` from the actual run machine.
 - **Branch prediction / front-end.** Binary search and B-tree traversal
   are branch-heavy; RMI/PGM inference is arithmetic-heavier. Different
@@ -334,7 +334,7 @@ only, no predicted numbers:
   *relative* penalty between branchy and branch-light methods, i.e. the
   method ranking's constant factors, not just all latencies uniformly
   (cf. SOSD'21 §4.4.2: a memory fence costs RMI/RS ≈50% but leaves
-  BTree/FAST/PGM almost unaffected — published rankings are protocol-
+  BTree/FAST/PGM almost unaffected, published rankings are protocol-
   sensitive, so our harness protocol (fence or not, warmup, query order)
   must be recorded and matched in spirit before comparing).
 - **What should transfer:** orders of magnitude (10^2 ns scale, not 10^4),
@@ -348,7 +348,7 @@ only, no predicted numbers:
 
 Fill from `results/summary.csv` (generated by `scripts/analyze.py`;
 median latency per query and `bytes_per_key` median per
-(dataset × index × config) group — copy the exact column names/values from
+(dataset × index × config) group, copy the exact column names/values from
 that file, cite the run via `artifacts/proofs/reproduce_run.log` /
 `machine_info.txt`, and mark each filled cell with its summary.csv
 group key). Cells below are filled from that run; published numbers were NOT pasted into this table.
@@ -372,7 +372,7 @@ group key). Cells below are filled from that run; published numbers were NOT pas
 | PGM-index (eps=64) | osm_cellids | 314.8 | 8.0269 (0.0269) | knee eps=16 |
 | PGM-index (eps=64) | wiki_ts | 321.5 | 8.0021 (0.0021) | knee eps=16 |
 
-Comparison anchors from §2 to fill against (copy-in aid only — these are
+Comparison anchors from §2 to fill against (copy-in aid only, these are
 *published* values, already in §2; the rows above must come from our runs):
 SOSD'21 Table 2 binary search 741.69 ns / BTree 482.11 ns / RMI 180.90 ns /
 PGM 326.48 ns (32-bit `amzn`=`books`, Xeon Gold 6230); RMI'18 Fig.4 B-tree
@@ -382,34 +382,34 @@ numeric ns table (curve-only Figs.4–5 + matched-performance space figures
 
 ## 6. Agreement/disagreement analysis (completed against §5)
 
-Bullet template — complete each bullet with our §5 values vs. the §2 anchor
+Bullet template, complete each bullet with our §5 values vs. the §2 anchor
 named in it; record order-of-magnitude agreement (within 10× = same order;
 outside 10× = investigate before claiming) and protocol differences:
 
-- [x] **Binary search order of magnitude:** ours 386.6–436.7 ns vs SOSD'21 741.69 ns and RMI'18 ≈900 ns: same order (within ~2×), faster — expected: 64-bit keys at N=200M vs 32-bit amzn at larger N, Ryzen boost vs Xeon 2.1 GHz. No harness alarm. ours (§5) vs SOSD'21 Table 2
+- [x] **Binary search order of magnitude:** ours 386.6–436.7 ns vs SOSD'21 741.69 ns and RMI'18 ≈900 ns: same order (within ~2×), faster, expected: 64-bit keys at N=200M vs 32-bit amzn at larger N, Ryzen boost vs Xeon 2.1 GHz. No harness alarm. ours (§5) vs SOSD'21 Table 2
   741.69 ns (amzn-32, X6230) and RMI'18 §2.3 ≈900 ns (Weblogs, n/s).
   Agree within 10×? If not: check harness (fence/warmup/query mix), N, key
   width (32 vs 64) before concluding anything about hardware.
 - [x] **B-tree vs binary search direction:** DISAGREES with SOSD'21 (BTree 482 < BS 742). Ours (fair (key,rank) btree_map, O(1) rank): TLX 701.8–845.0 ns is still 1.6–2.2× SLOWER than binary search on every dataset (speedups 0.46–0.62×, all p=0.0156), though clearly faster than the pre-audit wrapper, which paid an iterator-to-rank translation per query. Remaining gap is structural: 16-slot nodes, pointer chasing and an 18.56 B/key footprint vs an 8 B/key flat array; SOSD's BTree entries are rank-native optimized implementations with different node layouts. Direction disagreement persists but narrowed; it is an implementation/layout effect, not a B+-tree theorem. published: BTree faster than
   BS in SOSD'21 Table 2 (482.11 vs 741.69 ns, amzn-32). Ours: §5 B-tree vs
-  binary search per dataset — same direction on which datasets?
-- [x] **Learned vs B-tree:** PGM beats our TLX B-tree on all 4 datasets (direction agrees with SOSD/RMI'18). Vs binary search: PGM wins everywhere; RMI wins books/wiki_ts and loses fb/osm_cellids — qualitatively matching SOSD'21 'learned fails on osm' (ours also fails on fb for the textbook 2-stage linear RMI). published: learned wins
+  binary search per dataset, same direction on which datasets?
+- [x] **Learned vs B-tree:** PGM beats our TLX B-tree on all 4 datasets (direction agrees with SOSD/RMI'18). Vs binary search: PGM wins everywhere; RMI wins books/wiki_ts and loses fb/osm_cellids, qualitatively matching SOSD'21 'learned fails on osm' (ours also fails on fb for the textbook 2-stage linear RMI). published: learned wins
   on amzn/face/wiki, fails on osm (SOSD'21 §4.2, p.6); RMI'18 Fig.4 learned
   beats B-tree-128 on Map/Web/LogNormal. Ours on books/fb/osm_cellids/
   wiki_ts: which datasets agree, which flip (expected candidate:
   osm_cellids)? For any flip, state whether §4 cache/protocol effects
   explain it or it stands as a disagreement.
-- [x] **PGM vs RMI ranking:** ours mostly sides with PGM'20 — PGM (eps=64) beats RMI (B=16384) on books/fb/osm (232.1<351.9, 320.0<550.5, 314.8<565.6 ns) but RMI edges PGM on wiki_ts in the reproduce run (298.8<321.5 ns; wiki_ts PGM vs binary p=0.0469). Caveat: our RMI is a textbook 2-stage linear model, not SOSD's tuned multi-stage RMI, while PGM is the upstream optimized implementation; SOSD'21's contrary finding used tuned versions of both. We therefore claim only 'upstream PGM beats our textbook RMI on 3 of 4 datasets here', not a universal law. published disagreement to acknowledge:
+- [x] **PGM vs RMI ranking:** ours mostly sides with PGM'20, PGM (eps=64) beats RMI (B=16384) on books/fb/osm (232.1<351.9, 320.0<550.5, 314.8<565.6 ns) but RMI edges PGM on wiki_ts in the reproduce run (298.8<321.5 ns; wiki_ts PGM vs binary p=0.0469). Caveat: our RMI is a textbook 2-stage linear model, not SOSD's tuned multi-stage RMI, while PGM is the upstream optimized implementation; SOSD'21's contrary finding used tuned versions of both. We therefore claim only 'upstream PGM beats our textbook RMI on 3 of 4 datasets here', not a universal law. published disagreement to acknowledge:
   PGM'20 claims PGM dominates its RMI (§7.2, p.1171); SOSD'21 finds PGM
   worse than RMI on 3/4 datasets with tuned implementations (§4.2, p.6).
   Ours (§5): where do we land, and is our RMI/PGM implementation closer to
   which paper's? Do not claim "PGM beats RMI" (or vice versa) without this caveat.
-- [x] **Memory scale:** ours (index-only, 200M keys): PGM 0.19–8.51 MB (eps=64; wiki_ts smallest), RMI fixed 1.31 MB (B=16384), TLX (key,rank) map 2,112 MB overhead at 200M (10.5625 B/key; 18.5625 total — pair slots and node slack dominate). Published SOSD'21 Table 2 (32-bit amzn, N differs): PGM 14.0 MB, RMI 48.0 MB, BTree 166.0 MB. Same order of magnitude for PGM; our RMI is far smaller because B is fixed at 16384 (SOSD's tuned RMI uses far more models); TLX overhead is larger (16-byte pair slots in 280 B leaf nodes). ours bytes/key (§5) vs published index sizes
+- [x] **Memory scale:** ours (index-only, 200M keys): PGM 0.19–8.51 MB (eps=64; wiki_ts smallest), RMI fixed 1.31 MB (B=16384), TLX (key,rank) map 2,112 MB overhead at 200M (10.5625 B/key; 18.5625 total, pair slots and node slack dominate). Published SOSD'21 Table 2 (32-bit amzn, N differs): PGM 14.0 MB, RMI 48.0 MB, BTree 166.0 MB. Same order of magnitude for PGM; our RMI is far smaller because B is fixed at 16384 (SOSD's tuned RMI uses far more models); TLX overhead is larger (16-byte pair slots in 280 B leaf nodes). ours bytes/key (§5) vs published index sizes
   (SOSD'21 Table 2 MB; RMI'18 Fig.4 MB; PGM'20 4 MiB matched-CSS /
   87 KiB matched-B+ on Web logs). Convert only our own bytes/key to MB/MiB
   for display, labelled as our conversion; published values stay as printed.
   Same order of magnitude per method?
-- [x] **ε/bucket scaling:** PGM space falls as ε grows (books@10M tuning: eps=4 → 5,388,520 B index-only, eps=16 → 90,208 B, eps=64 → 3,512 B) while latency is U-shaped with knee eps=16–64 (window shrink vs segment-search cost) — qualitatively the published shape. RMI: latency improves to B=1024 (books) / 16384 (fb/osm/wiki) then regresses at B=262144 despite smaller max error (model-fetch cost dominates) — analogous to RMI'18's flatten/regress at 200k models. published: PGM space falls
+- [x] **ε/bucket scaling:** PGM space falls as ε grows (books@10M tuning: eps=4 → 5,388,520 B index-only, eps=16 → 90,208 B, eps=64 → 3,512 B) while latency is U-shaped with knee eps=16–64 (window shrink vs segment-search cost), qualitatively the published shape. RMI: latency improves to B=1024 (books) / 16384 (fb/osm/wiki) then regresses at B=262144 despite smaller max error (model-fetch cost dominates), analogous to RMI'18's flatten/regress at 200k models. published: PGM space falls
   with ε (Table 2 % savings, §3.2) with latency rising/flattening once the
   index fits cache (§7.2); RMI'18 Fig.4 latency improves Map/LogNormal up
   to ~100k then flattens/regresses at 200k, Web improves monotonically to
@@ -417,9 +417,9 @@ outside 10× = investigate before claiming) and protocol differences:
 - [x] **Build order:** ours at 200M: RMI 3.80 s (slowest) > TLX bulk-load 2.48 s > PGM 0.35–0.79 s > binary copy 0.19–0.20 s. Relative ordering RMI-slowest agrees with both SOSD'21 (RMI 80 s > PGM 38 s at 800M) and PGM'20 (RMI 30.4 s >> PGM 2.1 s). Absolute seconds differ with N/hardware; ordering-only comparison as instructed. published anchors: SOSD'21 fastest-variant
   builds at 800M amzn (RMI 80 s / PGM 38 s / RS 20 s, §4.6) vs PGM'20
   Web-logs builds (PGM 2.1 s / RMI 30.4 s, §7.2). Ours from run logs:
-  same relative ordering (RMI slowest) or not? Note N differs — compare
+  same relative ordering (RMI slowest) or not? Note N differs, compare
   ordering, not absolute seconds, unless N matches.
-- [x] **Final verdict:** corroborated at order-of-magnitude level — PGM beats binary search everywhere at MB-scale memory, textbook RMI is distribution-sensitive (wins books/wiki_ts, loses fb/osm_cellids), RMI build is slowest; contradicted on B-tree-vs-binary direction, traced to TLX node-layout/pointer-chasing costs of our (key,rank) map wrapper rather than to B+-trees in principle (fair map halved the gap vs the old sample-table wrapper). one sentence stating which
+- [x] **Final verdict:** corroborated at order-of-magnitude level, PGM beats binary search everywhere at MB-scale memory, textbook RMI is distribution-sensitive (wins books/wiki_ts, loses fb/osm_cellids), RMI build is slowest; contradicted on B-tree-vs-binary direction, traced to TLX node-layout/pointer-chasing costs of our (key,rank) map wrapper rather than to B+-trees in principle (fair map halved the gap vs the old sample-table wrapper). one sentence stating which
   published trends our numbers corroborate at order-of-magnitude level and
   which they contradict, each contradiction traced to a §4 hardware/
   protocol explanation or flagged as unexplained.

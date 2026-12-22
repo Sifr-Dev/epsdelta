@@ -1,16 +1,15 @@
 # Epsilon Delta: Learned Indexes vs. Classic Search
 
-*Introduction to Algorithms: Experimental Algorithmics Project*
-(Faculty of Artificial Intelligence, Kafrelsheikh University; Instructor: Dr. Fatma M. Talaat)
-Topic 2: Learned indexes vs. classic search
+A systems study comparing learned indexes (RMI, PGM-index) against classic
+exact-search baselines (binary search, B+-trees) on real SOSD key
+distributions: latency, memory, and build-time cost.
 
-**Research question (verbatim):** "Do learned indexes (RMI, PGM-index) beat binary search and B+-trees on real key distributions, and what does each cost in memory and build time?"
+**Research question:** "Do learned indexes (RMI, PGM-index) beat binary search
+and B+-trees on real key distributions, and what does each cost in memory and
+build time?"
 
-**Team Epsilon Delta**
-
-1. Mohamed Abdullah Abdullhamid: Classic baselines, C++ benchmark harness, correctness oracle, experimental rigor
-2. Essam Mohamed Abo El-Magd: Learned index implementations (2-stage linear RMI + PGM-index integration) & epsilon/bucket ablations
-3. Yousef Mohamed Ibrahim Shahata: SOSD data pipeline, statistical analysis (Wilcoxon), plotting, and paper/presentation figures
+**Authors:** Mohamed Abdullah Abdullhamid, Essam Mohamed Abo El-Magd, and
+Yousef Mohamed Ibrahim Shahata (see the paper's Author Contributions).
 
 > **Results status: complete (v1.1.0 reproduce run).** Every number below traces to
 > `results/benchmarks.csv` / `results/summary.csv` and `artifacts/proofs/`
@@ -34,7 +33,7 @@ We compare four exact-search methods on the SOSD real key distributions
 - **PGM-index**: piecewise-linear segments with a guaranteed maximum error ε;
   prediction plus bounded local search in the ε-window.
 
-Correctness is gated first (independent oracle; proposal H3), then we report,
+Correctness is gated first (independent oracle), then we report,
 per dataset on held-out queries: latency (ns/query, median + IQR over 7 reps),
 memory (index-only and total bytes, and bytes/key under both definitions), and
 build time (ms, median), plus PGM-ε and RMI-bucket ablations and paired
@@ -81,16 +80,10 @@ proof-artifact index and evidence pointers.
 epsdelta/
 ├── README.md                  # this file
 ├── PROOFS.md                  # master proof-artifact index (start here for evidence)
-├── docs/
-│   ├── proposal.tex           # 1-2 page proposal (article)
-│   ├── progress_report.tex    # 2-page progress report with verified initial results
-│   └── QA_DEFENSE.md          # anticipated instructor Q&A -> evidence pointers
-├── slides/
-│   └── presentation.tex       # Beamer deck (Mohamed / Essam / Yousef sections)
-├── paper/                     # final paper, references.bib, figures/*.pdf
-│   ├── references.bib         # bibliography (proposal/progress cite via ../paper/references)
-│   └── figures/               # generated PDFs included by slides/paper via \IfFileExists
-├── src/                       # C++ indexes + harness (owners: Mohamed, Essam)
+├── paper/                     # manuscript, references.bib, tables/*.tex, figures/*.pdf
+│   ├── references.bib         # bibliography
+│   └── figures/               # generated vector PDFs included by the paper
+├── src/                       # C++ indexes + harness
 ├── scripts/
 │   ├── reproduce.sh           # one-command rebuild + rerun (see below)
 │   └── ...                    # download/subsample/benchmark/analyze/fill_macros/reproduce
@@ -111,7 +104,7 @@ epsdelta/
 | CMake | build system | 4.5.1 | FetchContent for PGM/TLX |
 | SOSD datasets | real key distributions | Harvard Dataverse doi:10.7910/DVN/JGVF9A (books/fb/osm 200M uint64; wiki_ts deduped 90,437,011); MD5+SHA-256 in `artifacts/proofs/sosd_provenance.md` | verified |
 | Python + numpy/pandas/scipy/matplotlib | statistics, figures | analysis runs under uv-managed CPython 3.13.18 (`.venv`; `uv.lock` requires Python >=3.11), host `python3` 3.14.10 per `artifacts/proofs/machine_info.txt`; numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, matplotlib 3.11.2 (`uv.lock`) | pinned |
-| TeX Live 2026 (Arch) + LIPIcs v2021.1.3 | paper/slides/proposal build | `paper/lipics-v2021.cls` byte-identical from official zip (SHA-256 in `paper/LIPICS_FETCH_NOTES.md`); `plainurl.bst` used (in host TeX Live; not bundled with LIPIcs zip) | verified |
+| TeX Live 2026 (Arch) + LIPIcs v2021.1.3 | paper build | `paper/lipics-v2021.cls` byte-identical from official zip (SHA-256 in `paper/LIPICS_FETCH_NOTES.md`); `plainurl.bst` used (in host TeX Live; not bundled with LIPIcs zip) | verified |
 
 Bibliography keys expected in `paper/references.bib` (main agent reconciles):
 `kraska2018rmi`, `ferragina2020pgm`, `marcus2020sosd`, `kipf2020learned`,
@@ -204,7 +197,14 @@ methods). Receipts: `results/tail_latency_summary.csv` (exact percentiles) and
   PGM's p99 (592.9 ns) stays below binary's p50.
 - The RMI-vs-binary ordering reverses on fb/osm_cellids under isolated timing
   (RMI p50 571.3 vs binary 651.5 on fb; 589.6 vs 659.5 on osm), where the batch
-  protocol had RMI slower. Both views are reported; the batch view is the
+  protocol had RMI slower. A controlled three-shape check on the same build,
+  query set, and oracle-verified warmup (`src/tail_verify.cpp`; receipts
+  `artifacts/proofs/tail_reversal_verify.log` and
+  `results/tail_reversal_verify.json`) confirms the reversal is not an lfence
+  or warming artifact: it persists with plain rdtsc (no fence), the constant
+  timer overhead is smaller than the gap, and binary search's
+  serialized-over-batch ratio is far larger than RMI's (cross-query overlap
+  removed by serialization). Both views are reported; the batch view is the
   conservative one for RMI.
 - PGM pays for its guarantee in the tails: its p99/p50 ratio is the largest of the
   four methods on every dataset (2.34-2.56), the epsilon-window fallback producing
@@ -226,6 +226,7 @@ Raw receipts (committed unless noted):
 - `results/tail_metadata.jsonl`: per-group tail calibration, build ms, oracle-gate result (32 groups).
 - `results/tail_latency_raw.csv`: per-query tail samples (~3.2M rows, ~219 MB). Gitignored; regenerated deterministically by `scripts/run_tail.sh` (fixed seed + query generator).
 - `artifacts/proofs/tail_run.log`: tail-run stdout (calibration lines, per-group completions).
+- `results/tail_reversal_verify.json` + `artifacts/proofs/tail_reversal_verify.log`: controlled three-shape check (serialized lfence+rdtsc, serialized plain rdtsc, pipelined batch) of binary vs RMI on fb/osm_cellids (`./build/epsdelta_tail_verify --files ...`; source `src/tail_verify.cpp`).
 - `artifacts/proofs/correctness_test.log`, `machine_info.txt`, `reproduce_run.log`, `sanity_check.md`, `sosd_provenance.md`, `citations_audit.md`, `run1_interfered/`: correctness gate, environment, reproduction log, sanity check, data provenance, citations audit, preserved interfered run.
 
 Derived summaries and proofs:
@@ -245,17 +246,13 @@ Regenerate everything with `./scripts/reproduce.sh`.
 
 ## Documents
 
-- `docs/proposal.tex`: RQ, falsifiable hypotheses H1–H3, algorithms, datasets/splits, measures, work split, risks.
-- `docs/progress_report.tex`: verified checklist, correctness outcome (100% pass), initial held-out results table, sanity-check summary, remaining plan.
-- `docs/QA_DEFENSE.md`: toughest expected questions, each mapped to a proof file / figure / CSV.
-- `slides/presentation.tex`: 10-minute Beamer talk (Mohamed / Essam / Yousef sections, speaker notes, guarded figure includes).
-- `PROOFS.md`: master index: requirement → proof file under `artifacts/proofs/`.
+- `paper/main.tex`: the LIPIcs manuscript (build via `cd paper && latexmk -pdf main.tex`).
+- `PROOFS.md`: master index: requirement -> proof file under `artifacts/proofs/`.
 
 ## License
 
 This project's own code, text, and figures are released under the MIT
-License (see `LICENSE`). Academic use: coursework project for the
-Introduction to Algorithms course, Faculty of Artificial Intelligence,
-Kafrelsheikh University. Upstream components
-retain their own licenses: LIPIcs template LPPL + CC-BY (`paper/LICENSE.md`),
-PGM-index and TLX under their upstream licenses, SOSD data CC0 (Harvard Dataverse).
+License (see `LICENSE`).
+Upstream components retain their own licenses: LIPIcs template LPPL + CC-BY
+(`paper/LICENSE.md`), PGM-index and TLX under their upstream licenses, SOSD
+data CC0 (Harvard Dataverse).

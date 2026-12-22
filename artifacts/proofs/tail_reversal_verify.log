@@ -1,0 +1,15 @@
+# Phase 2 tail-reversal verification receipt (controlled 3-shape check, binary vs RMI)
+# generated: 2026-12-22T19:35:55+02:00  git: cbc382a branch: phase2-release
+# host: mobilis
+# command: ./build/epsdelta_tail_verify --files data/raw/fb_200M_uint64.bin data/raw/osm_cellids_200M_uint64.bin --queries 100000 --seed 42 --batch-reps 7 --out results/tail_reversal_verify.json
+---
+tail_verify: x86=1 ns_per_tick=0.323534 tsc_ghz=3.090864 null_lfence_ns=58.325 null_plain_ns=31.109 queries=100000 reps=7 seed=42
+fb_200M_uint64 binary existing: A(lfence) p50=902.7 p95=1404.1 p99=1815.4 | B(plain) p50=892.6 p95=1434.2 p99=1795.3 | C(batch) med=712.1 | ratios A/C=1.268 B/C=1.254
+fb_200M_uint64 binary missing: A(lfence) p50=762.2 p95=1223.6 p99=1885.6 | B(plain) p50=722.1 p95=1173.5 p99=1695.0 | C(batch) med=547.2 | ratios A/C=1.393 B/C=1.320
+fb_200M_uint64 rmi existing: A(lfence) p50=692.0 p95=1073.2 p99=1594.8 | B(plain) p50=662.0 p95=1043.1 p99=1474.4 | C(batch) med=704.4 | ratios A/C=0.982 B/C=0.940
+fb_200M_uint64 rmi missing: A(lfence) p50=732.2 p95=1193.5 p99=1504.4 | B(plain) p50=712.1 p95=1193.5 p99=1564.6 | C(batch) med=660.1 | ratios A/C=1.109 B/C=1.079
+osm_cellids_200M_uint64 binary existing: A(lfence) p50=772.3 p95=1203.5 p99=1855.5 | B(plain) p50=742.2 p95=1193.5 p99=1715.1 | C(batch) med=566.3 | ratios A/C=1.364 B/C=1.311
+osm_cellids_200M_uint64 binary missing: A(lfence) p50=902.7 p95=1514.5 p99=1915.6 | B(plain) p50=812.4 p95=1333.9 p99=1685.0 | C(batch) med=556.7 | ratios A/C=1.621 B/C=1.459
+osm_cellids_200M_uint64 rmi existing: A(lfence) p50=692.0 p95=1053.1 p99=1414.2 | B(plain) p50=672.0 p95=1043.1 p99=1584.7 | C(batch) med=699.9 | ratios A/C=0.989 B/C=0.960
+osm_cellids_200M_uint64 rmi missing: A(lfence) p50=712.1 p95=1093.2 p99=1394.1 | B(plain) p50=662.0 p95=1063.1 p99=1965.8 | C(batch) med=696.1 | ratios A/C=1.023 B/C=0.951
+tail_verify: wrote results/tail_reversal_verify.json

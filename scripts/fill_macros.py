@@ -209,6 +209,37 @@ def main():
         print("WARNING: results/tail_latency_summary.csv missing; "
               "tail macros keep their committed values", file=sys.stderr)
 
+    # Phase 2 tail-reversal verification macros (controlled three-shape check:
+    # serialized lfence+rdtsc, serialized plain rdtsc, pipelined batch) from
+    # results/tail_reversal_verify.json (src/tail_verify.cpp). Existing-query
+    # checks per dataset. Used only for ordering / overhead / ratio claims.
+    verify_path = ROOT / "results" / "tail_reversal_verify.json"
+    if verify_path.exists():
+        vr = json.loads(verify_path.read_text())
+        vchecks = vr.get("checks", {})
+
+        def vcheck(ds):
+            c = vchecks.get(f"{ds}_existing")
+            if not c:
+                raise SystemExit(f"missing verification check for {ds}")
+            return c
+
+        vfb = vcheck("fb_200M_uint64")
+        vosm = vcheck("osm_cellids_200M_uint64")
+        vals["ResVerifyFbGapLfence"] = f"{float(vfb['reversal_gap_lfence_p50_ns']):.1f}"
+        vals["ResVerifyFbGapPlain"] = f"{float(vfb['reversal_gap_plain_p50_ns']):.1f}"
+        vals["ResVerifyOsmGapLfence"] = f"{float(vosm['reversal_gap_lfence_p50_ns']):.1f}"
+        vals["ResVerifyOsmGapPlain"] = f"{float(vosm['reversal_gap_plain_p50_ns']):.1f}"
+        vals["ResVerifyFbBinRatio"] = f"{float(vfb['binary_lfence_p50_over_batch']):.2f}"
+        vals["ResVerifyFbRmiRatio"] = f"{float(vfb['rmi_lfence_p50_over_batch']):.2f}"
+        vals["ResVerifyOsmBinRatio"] = f"{float(vosm['binary_lfence_p50_over_batch']):.2f}"
+        vals["ResVerifyOsmRmiRatio"] = f"{float(vosm['rmi_lfence_p50_over_batch']):.2f}"
+        vals["ResVerifyOverheadLfence"] = \
+            f"{float(vfb['null_overhead_lfence_ns']):.1f}"
+    else:
+        print("WARNING: results/tail_reversal_verify.json missing; "
+              "verification macros keep their committed values", file=sys.stderr)
+
     ow = c["osm_worst_bucket"]
     wb = ow["worst_bucket"]
     vals["ResOsmRMIWorstBucketErr"] = f"{int(wb['max_abs_error']):,}"
