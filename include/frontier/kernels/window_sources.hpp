@@ -21,6 +21,14 @@
 //                    The window it derives is byte-identical to plan()'s,
 //                    which the self-test checks against bucket_index_for().
 //
+// The root also keeps a *packed* copy of the bucket first keys. The wrapper's
+// bucket table stores 80 bytes per bucket (two long doubles plus bounds), so a
+// 64-byte line holds 0.8 buckets and a dependent binary search over it misses
+// on nearly every probe. The packed array is 8 bytes per bucket: eight keys
+// per line, an L2-resident footprint at any realistic bucket count, and the
+// local search becomes a handful of L1/L2 probes. It costs 8 bytes per bucket
+// (10 percent of the 80-byte BucketInfo) and is charged in size_bytes().
+//
 // Space accounting for the root model is reported through size_bytes() so it
 // lands in the same index-only-bytes-per-key table as the published models.
 
@@ -161,9 +169,14 @@ public:
     // it by a comfortable factor for the local search to be short).
     void build(const std::vector<TwoStageRMI::BucketInfo>& buckets, std::size_t segments) {
         segments_.clear();
+        first_keys_.clear();
         const std::size_t nb = buckets.size();
         if (nb == 0) {
             return;
+        }
+        first_keys_.reserve(nb);
+        for (const auto& b : buckets) {
+            first_keys_.push_back(b.first_key);
         }
         const std::size_t r = std::max<std::size_t>(1, std::min(segments, nb));
         segments_.reserve(r);
@@ -183,10 +196,14 @@ public:
 
     std::size_t bucket_count() const { return nb_; }
     std::size_t segment_count() const { return segments_.size(); }
-    std::size_t size_bytes() const { return segments_.size() * sizeof(Segment); }
+    std::size_t size_bytes() const {
+        return segments_.size() * sizeof(Segment) + first_keys_.capacity() * sizeof(std::uint64_t);
+    }
 
     // Exact bucket index for a key, matching TwoStageRMI::bucket_index_for.
-    std::size_t bucket_for(std::uint64_t key, const std::vector<TwoStageRMI::BucketInfo>& buckets) const {
+    std::size_t bucket_for(std::uint64_t key,
+                           const std::vector<TwoStageRMI::BucketInfo>& buckets) const {
+        (void)buckets; // the packed first_keys_ copy is what the local search walks
         if (nb_ == 0 || segments_.empty()) {
             return 0;
         }
@@ -230,13 +247,14 @@ public:
         if (hi < lo) {
             hi = lo;
         }
-        // Last bucket in [lo, hi] whose first_key <= key.
+        // Last bucket in [lo, hi] whose first_key <= key, over the packed
+        // first-key array (8 keys per 64-byte line).
         std::size_t b = static_cast<std::size_t>(lo);
         std::size_t bh = static_cast<std::size_t>(hi) + 1;
         std::size_t win = b;
         while (b < bh) {
             const std::size_t mid = b + (bh - b) / 2;
-            if (buckets[mid].first_key <= key) {
+            if (first_keys_[mid] <= key) {
                 win = mid;
                 b = mid + 1;
             } else {
@@ -295,6 +313,7 @@ private:
     }
 
     std::vector<Segment> segments_;
+    std::vector<std::uint64_t> first_keys_; // packed bucket first keys (8 B each)
     std::size_t nb_ = 0;
     std::int32_t global_min_err_ = 0;
     std::int32_t global_max_err_ = 0;

@@ -127,7 +127,7 @@ struct Options {
     std::size_t n_limit = 0;
     std::string kernels_csv =
         "binary.plain,binary.serial,binary.pf,eytz.plain,eytz.serial,eytz.pf,"
-        "pgm.plain,pgm.bin.serial,pgm.bin.pf,pgm.simd,pgm.group,pgm.group.np,"
+        "pgm.plain,pgm.bin.serial,pgm.bin.pf,pgm.simd,pgm.group,pgm.group.np,pgm.pipe,"
         "rmi.plain,rmi.bin.serial,rmi.bin.pf,rmi.simd,rmi.group,"
         "rmiroot.bin.serial,rmiroot.bin.pf,rmiroot.simd,rmiroot.group";
     std::vector<std::size_t> ks{1, 2, 4, 8, 16, 32};
@@ -153,6 +153,7 @@ struct Options {
     bool verify_only = false;
     bool perf = false;
     bool perf_inner = false;
+    bool model_probe = false;
     bool list_kernels = false;
     std::string perf_json_out;
     std::size_t perf_iters = 5;
@@ -185,6 +186,7 @@ void usage() {
         "  --b3-sweep               epsilon / bucket sweep with the line model\n"
         "  --verify-only            oracle gate over the whole config set, no timing\n"
         "  --perf / --perf-inner    hardware-counter mode\n"
+        "  --model-probe            time stage 1 only (model-stage attribution)\n"
         "  --list-kernels           print kernel ids and exit\n");
 }
 
@@ -213,6 +215,8 @@ const KernelInfo kKernels[] = {
     {"pgm.simd.full", "pgm", "plain", "avx2 full-window rank", false},
     {"pgm.group", "pgm", "phased", "avx2 rank", true},
     {"pgm.group.np", "pgm", "phased", "avx2 rank", false},
+    {"pgm.pipe", "pgm", "pipelined", "avx2 rank", true},
+    {"pgm.pipe.np", "pgm", "pipelined", "avx2 rank", false},
     {"rmi.plain", "rmi", "plain", "wrapper lower_bound", false},
     {"rmi.bin.serial", "rmi", "kway", "window binary search", false},
     {"rmi.bin.pf", "rmi", "kway", "window binary search", true},
@@ -224,6 +228,7 @@ const KernelInfo kKernels[] = {
     {"rmiroot.simd", "rmiroot", "plain", "avx2 rank", false},
     {"rmiroot.group", "rmiroot", "phased", "avx2 rank", true},
     {"rmiroot.group.np", "rmiroot", "phased", "avx2 rank", false},
+    {"rmiroot.pipe", "rmiroot", "pipelined", "avx2 rank", true},
 };
 constexpr std::size_t kKernelCount = sizeof(kKernels) / sizeof(kKernels[0]);
 
@@ -314,6 +319,14 @@ CompetitorSnapshot snapshot_competitors() {
             args.erase(args.begin());
         }
         if (pid == self || pid == parent) {
+            continue;
+        }
+        // The probe is `ps -eo pcpu=,...` itself, which reports its own
+        // lifetime-average CPU as 100 percent on a loaded moment. It is not a
+        // competitor, and counting it would refuse every window that happens
+        // to catch ps while it runs.
+        if (args.find("ps -eo pcpu") != std::string::npos ||
+            args.find("--sort=-pcpu") != std::string::npos) {
             continue;
         }
         s.top.push_back(Competitor{pcpu, args});
@@ -423,7 +436,11 @@ Keys load_prefix(const std::string& path, std::size_t n_limit) {
         count = static_cast<std::uint64_t>(bytes / sizeof(std::uint64_t));
         in.seekg(0, std::ios::beg);
     }
-    const std::size_t want = static_cast<std::size_t>(std::min<std::uint64_t>(count, n_limit));
+    // n_limit 0 means "the whole file" (matching the inherited harness and the
+    // --n documentation); any other value bounds the prefix.
+    const std::size_t want =
+        n_limit == 0 ? static_cast<std::size_t>(count)
+                     : static_cast<std::size_t>(std::min<std::uint64_t>(count, n_limit));
     Keys out(want);
     if (want > 0) {
         in.read(reinterpret_cast<char*>(out.data()),
@@ -586,7 +603,7 @@ template <class Stepper>
 RunResult run_kway_engine(const Stepper& st, bool pipelined, std::size_t k, const Keys& q,
                           const std::vector<std::size_t>& want, double ns_per_tick) {
     RunResult r;
-    LaneTimer timer(q.size(), ns_per_tick);
+    LaneTimer timer(q.size(), ns_per_tick, k == 1);
     std::vector<std::size_t> out(q.size(), 0);
     const auto w0 = std::chrono::steady_clock::now();
     run_kway(st, pipelined, k, q.data(), q.size(), out.data(), &r.counters, &timer, &r.probes);
@@ -604,7 +621,7 @@ template <class Source, RankKernel R, bool kPrefetch>
 RunResult run_phased_engine(const Source& src, std::size_t k, const Keys& q,
                             const std::vector<std::size_t>& want, double ns_per_tick) {
     RunResult r;
-    LaneTimer timer(q.size(), ns_per_tick);
+    LaneTimer timer(q.size(), ns_per_tick, k == 1);
     std::vector<std::size_t> out(q.size(), 0);
     PhasedKernel<Source, R, kPrefetch> kern{src, src.keys(), src.n(), ns_per_tick};
     const auto w0 = std::chrono::steady_clock::now();
@@ -615,6 +632,25 @@ RunResult run_phased_engine(const Source& src, std::size_t k, const Keys& q,
     r.checked = q.size();
     finalize(r, timer.samples(), std::chrono::duration<double, std::nano>(w1 - w0).count(), q.size(),
              ns_per_tick);
+    return r;
+}
+
+// Pipelined engine (B4).
+template <class Source, RankKernel R, bool kPrefetch>
+RunResult run_pipelined_engine(const Source& src, std::size_t k, const Keys& q,
+                               const std::vector<std::size_t>& want, double ns_per_tick) {
+    RunResult r;
+    LaneTimer timer(q.size(), ns_per_tick, k == 1);
+    std::vector<std::size_t> out(q.size(), 0);
+    PipelinedKernel<Source, R, kPrefetch> kern{src, src.keys(), src.n(), ns_per_tick};
+    const auto w0 = std::chrono::steady_clock::now();
+    kern.run(q.data(), q.size(), k, out.data(), &r.counters, &timer);
+    const auto w1 = std::chrono::steady_clock::now();
+    sink(out.empty() ? 0 : out.back());
+    r.mismatches = check_answers(out, want, q, &r.first_failure);
+    r.checked = q.size();
+    finalize(r, timer.samples(), std::chrono::duration<double, std::nano>(w1 - w0).count(),
+             q.size(), ns_per_tick);
     return r;
 }
 
@@ -710,6 +746,20 @@ RunResult run_kernel(const std::string& id, const Context& ctx, const Keys& q,
             KernelCounters c;
             return simd_lookup_one<RmiRootSource, RankKernel::Simd>(src, keys, n, key, &c);
         });
+    }
+    if (id == "pgm.pipe" || id == "pgm.pipe.np") {
+        const PgmSource src(*ctx.pgm, keys);
+        if (id == "pgm.pipe") {
+            return run_pipelined_engine<PgmSource, RankKernel::Simd, true>(src, k, q, want,
+                                                                          ns_per_tick);
+        }
+        return run_pipelined_engine<PgmSource, RankKernel::Simd, false>(src, k, q, want,
+                                                                       ns_per_tick);
+    }
+    if (id == "rmiroot.pipe") {
+        const RmiRootSource src(*ctx.rmi, ctx.root, keys);
+        return run_pipelined_engine<RmiRootSource, RankKernel::Simd, true>(src, k, q, want,
+                                                                          ns_per_tick);
     }
     if (id == "rmiroot.group" || id == "rmiroot.group.np") {
         const RmiRootSource src(*ctx.rmi, ctx.root, keys);
@@ -933,6 +983,10 @@ struct Metadata {
     std::size_t oracle_mismatches = 0;
     std::string oracle_first_failure;
     std::vector<std::pair<std::string, double>> space; // label -> bytes/key
+    double eytz_build_ms = 0.0;
+    double pgm_build_ms = 0.0;
+    double rmi_build_ms = 0.0;
+    double root_build_ms = 0.0;
 };
 
 void write_space_json(std::ostream& out, const std::vector<std::pair<std::string, double>>& space) {
@@ -1010,6 +1064,9 @@ void write_receipt(const std::string& path, const Options& opt, const Gate& gate
     out << "    \"index_bytes_per_key\": ";
     write_space_json(out, md.space);
     out << ",\n";
+    out << "    \"index_build_ms\": {\"eytzinger\": " << jnum(md.eytz_build_ms)
+        << ", \"pgm\": " << jnum(md.pgm_build_ms) << ", \"rmi\": " << jnum(md.rmi_build_ms)
+        << ", \"root\": " << jnum(md.root_build_ms) << "},\n";
     out << "    \"valid\": " << (valid ? "true" : "false")
         << ", \"invalid_reason\": " << jstr(invalid_reason) << "\n  },\n";
 
@@ -1155,6 +1212,10 @@ int run_sweep(const Options& opt) {
             md.pgm_actual_eps = ctx.pgm->actual_epsilon();
         }
         fill_space(md, ctx);
+        md.eytz_build_ms = ctx.eytz_build_ms;
+        md.pgm_build_ms = ctx.pgm_build_ms;
+        md.rmi_build_ms = ctx.rmi_build_ms;
+        md.root_build_ms = ctx.root_build_ms;
         if (opt.loud) {
             std::fprintf(stderr, "%s n=%zu binaries built (pgm %.1f ms, rmi %.1f ms, root %.1f ms)\n",
                          dataset.c_str(), ctx.n(), ctx.pgm_build_ms, ctx.rmi_build_ms,
@@ -1219,11 +1280,16 @@ int run_sweep(const Options& opt) {
         const std::size_t stride =
             std::max<std::size_t>(1, ids.size() / std::max<std::size_t>(1, opt.reps));
         for (std::size_t rep = 0; rep < opt.reps; ++rep) {
-            for (std::size_t pos = 0; pos < ids.size(); ++pos) {
-                const std::string& id = ids[(pos + rep * stride) % ids.size()];
-                const KernelInfo* ki = kernel_info(id);
-                for (KindSet& ks : kinds) {
-                    for (std::size_t k : opt.ks) {
+            for (KindSet& ks : kinds) {
+                for (std::size_t k : opt.ks) {
+                    // k-major, kernel-minor: every kernel at a given k is
+                    // measured back to back, a few hundred milliseconds apart,
+                    // so a slow drift across the window (the plain kernels show
+                    // up to 9 percent over one rep) lands on all kernels of a k
+                    // equally and cancels in the paired ratio.
+                    for (std::size_t pos = 0; pos < ids.size(); ++pos) {
+                        const std::string& id = ids[(pos + rep * stride) % ids.size()];
+                        const KernelInfo* ki = kernel_info(id);
                         Record r;
                         r.dataset = dataset;
                         r.n = ctx.n();
@@ -1400,8 +1466,10 @@ int run_space(const Options& opt) {
         double build_ms = 0.0;
     };
     std::vector<Row> rows;
-    const std::vector<std::size_t> eps_list{4, 16, 64, 256, 1024};
-    const std::vector<std::size_t> bucket_list{1024, 4096, 16384, 65536, 262144};
+    // The published baselines are in the list (pgm eps=64, rmi B=16384); the
+    // neighbours bracket the space/cline trade so the bar can be read at 15%.
+    const std::vector<std::size_t> eps_list{16, 64, 256};
+    const std::vector<std::size_t> bucket_list{4096, 16384, 65536};
     std::string dataset;
     std::size_t n = 0;
     std::size_t actual_eps = 0;
@@ -1616,11 +1684,252 @@ int run_b3_sweep(const Options& opt) {
 }
 
 // ---------------------------------------------------------------------------
+// Model-stage attribution
+// ---------------------------------------------------------------------------
+//
+// The phased kernel's phase timers say the model stage costs a flat 137-157
+// ns per query at every k. That number decides the whole Track B verdict, so
+// it gets its own measurement: stage 1 alone, no window search, in the same
+// grouped shape the kernels use. Run it under perf stat and the counters
+// (cycles, instructions, loads dispatched, L2 misses, L3 fills, DRAM fills,
+// L1 DTLB misses) attribute that cost between dependent segment loads, lines
+// touched, translation and ALU interpolation.
+//
+// The `alu` family is the calibration: one interpolation over a bucket
+// descriptor pinned in L1, i.e. the same arithmetic with no dependent memory
+// access in it. That is the ALU floor any model stage has to be compared to.
+struct ModelProbe {
+    std::string family;
+    std::size_t k = 1;
+    double ns_per_query = 0.0;
+    double resolved_fraction = 0.0;
+    std::size_t calls = 0;
+    std::size_t window_keys_sum = 0;
+    std::size_t window_queries = 0;
+};
+
+template <class Source>
+ModelProbe probe_source(const char* family, const Source& src, const Keys& q, std::size_t k,
+                        double ns_per_tick, std::size_t iters) {
+    ModelProbe mp;
+    mp.family = family;
+    mp.k = k;
+    std::vector<Stage1Result> s1(k);
+    std::size_t resolved = 0;
+    std::size_t width_sum = 0;
+    std::size_t width_n = 0;
+    std::uint64_t ticks = 0;
+    for (std::size_t it = 0; it < iters; ++it) {
+        std::size_t i = 0;
+        while (i < q.size()) {
+            const std::size_t g = std::min(k, q.size() - i);
+            const std::uint64_t t0 = read_timer_relaxed();
+            for (std::size_t l = 0; l < g; ++l) {
+                s1[l] = src.stage1(q[i + l]);
+            }
+            const std::uint64_t t1 = read_timer_relaxed();
+            ticks += t1 - t0;
+            for (std::size_t l = 0; l < g; ++l) {
+                if (s1[l].resolved) {
+                    ++resolved;
+                } else {
+                    width_sum += s1[l].hi - s1[l].lo;
+                    ++width_n;
+                }
+                sink(s1[l].lo + s1[l].hi + s1[l].pos);
+            }
+            i += g;
+        }
+    }
+    const double nq = static_cast<double>(q.size() * iters);
+    mp.ns_per_query = nq > 0.0 ? static_cast<double>(ticks) * ns_per_tick / nq : 0.0;
+    mp.resolved_fraction = nq > 0.0 ? static_cast<double>(resolved) / nq : 0.0;
+    mp.calls = static_cast<std::size_t>(nq);
+    mp.window_keys_sum = width_sum;
+    mp.window_queries = width_n;
+    return mp;
+}
+
+// One RMI interpolation over a pinned bucket descriptor: the ALU floor.
+inline ModelProbe probe_alu_interpolation(const Context& ctx, const Keys& q, std::size_t k,
+                                          double ns_per_tick, std::size_t iters) {
+    ModelProbe mp;
+    mp.family = "alu";
+    mp.k = k;
+    if (!ctx.have_rmi || ctx.rmi->buckets().empty()) {
+        return mp;
+    }
+    const TwoStageRMI::BucketInfo& bucket = ctx.rmi->buckets()[ctx.rmi->buckets().size() / 2];
+    std::uint64_t ticks = 0;
+    std::int64_t acc = 0;
+    for (std::size_t it = 0; it < iters; ++it) {
+        std::size_t i = 0;
+        while (i < q.size()) {
+            const std::size_t g = std::min(k, q.size() - i);
+            const std::uint64_t t0 = read_timer_relaxed();
+            for (std::size_t l = 0; l < g; ++l) {
+                acc += ctx.rmi->predict_position(bucket, q[i + l]);
+            }
+            const std::uint64_t t1 = read_timer_relaxed();
+            ticks += t1 - t0;
+            i += g;
+        }
+    }
+    const double nq = static_cast<double>(q.size() * iters);
+    mp.ns_per_query = nq > 0.0 ? static_cast<double>(ticks) * ns_per_tick / nq : 0.0;
+    mp.calls = static_cast<std::size_t>(nq);
+    if (acc == 42) {
+        sink(1);
+    }
+    return mp;
+}
+
+int run_model_probe(const Options& opt) {
+    const TimerCalib calib = calibrate_timer();
+    if (opt.pin_core >= 0) {
+        pin_to_core(opt.pin_core);
+    }
+    Gate gate;
+    gate.governor_before = read_governor();
+    gate.epp_before = read_epp();
+    gate.freq_before = read_freqs();
+    gate.load_before = read_loadavg();
+    gate.competitors_before = snapshot_competitors();
+    Metadata md = base_metadata(opt, calib, "model-probe");
+    const std::size_t iters = std::max<std::size_t>(1, opt.perf_iters);
+    std::vector<ModelProbe> out;
+    for (const std::string& file : opt.files) {
+        Keys loaded = load_prefix(file, opt.n_limit);
+        sort_and_dedup(loaded);
+        const std::string dataset = std::filesystem::path(file).stem().string();
+        md.dataset = dataset;
+        md.n = loaded.size();
+        // Build directly: model-probe names families (pgm, rmi, rmiroot, alu),
+        // not kernel ids, so the sweep's family filter does not apply.
+        Context ctx;
+        ctx.data = std::move(loaded);
+        const std::vector<std::string> fams = split_csv(opt.kernels_csv);
+        const bool want_pgm = std::find(fams.begin(), fams.end(), "pgm") != fams.end();
+        const bool want_rmi = std::find(fams.begin(), fams.end(), "rmi") != fams.end() ||
+                              std::find(fams.begin(), fams.end(), "rmiroot") != fams.end() ||
+                              std::find(fams.begin(), fams.end(), "alu") != fams.end();
+        const bool want_root = std::find(fams.begin(), fams.end(), "rmiroot") != fams.end();
+        if (want_pgm) {
+            ctx.pgm = std::make_unique<PGMIndexWrapper>(opt.pgm_eps);
+            ctx.pgm->build(ctx.data);
+            ctx.have_pgm = true;
+        }
+        if (want_rmi) {
+            ctx.rmi = std::make_unique<TwoStageRMI>(
+                TwoStageRMI::Params{opt.rmi_buckets, LastMileMode::Binary});
+            ctx.rmi->build(ctx.data);
+            ctx.have_rmi = true;
+        }
+        if (want_root) {
+            ctx.root.build(ctx.rmi->buckets(), opt.rmi_root_segments);
+            ctx.have_root = true;
+        }
+        fill_space(md, ctx);
+        const QuerySets qs = generate_queries(ctx.data, opt.queries, opt.seed);
+        for (const std::string& fam : split_csv(opt.kernels_csv)) {
+            for (std::size_t k : opt.ks) {
+                ModelProbe mp;
+                if (fam == "pgm") {
+                    const PgmSource src(*ctx.pgm, ctx.keys());
+                    mp = probe_source("pgm", src, qs.existing, k, calib.ns_per_tick, iters);
+                } else if (fam == "rmi") {
+                    const RmiSource src(*ctx.rmi, ctx.keys());
+                    mp = probe_source("rmi", src, qs.existing, k, calib.ns_per_tick, iters);
+                } else if (fam == "rmiroot") {
+                    const RmiRootSource src(*ctx.rmi, ctx.root, ctx.keys());
+                    mp = probe_source("rmiroot", src, qs.existing, k, calib.ns_per_tick, iters);
+                } else if (fam == "alu") {
+                    mp = probe_alu_interpolation(ctx, qs.existing, k, calib.ns_per_tick, iters);
+                } else {
+                    throw std::runtime_error("model-probe family: pgm | rmi | rmiroot | alu");
+                }
+                mp.family = fam;
+                out.push_back(mp);
+                std::fprintf(stderr, "model-probe %s %-8s k=%-2zu %8.2f ns/query resolved %.3f\n",
+                             dataset.c_str(), fam.c_str(), k, mp.ns_per_query,
+                             mp.resolved_fraction);
+            }
+        }
+    }
+    if (!opt.perf_json_out.empty()) {
+        ensure_parent_dir(opt.perf_json_out);
+        std::ofstream js(opt.perf_json_out);
+        js << "{\"dataset\": " << jstr(md.dataset) << ", \"n\": " << md.n
+           << ", \"iters\": " << iters << ", \"probes\": [";
+        for (std::size_t i = 0; i < out.size(); ++i) {
+            js << (i ? ", " : "") << "{\"family\": " << jstr(out[i].family)
+               << ", \"k\": " << out[i].k
+               << ", \"ns_per_query\": " << jnum(out[i].ns_per_query)
+               << ", \"resolved_fraction\": " << jnum(out[i].resolved_fraction)
+               << ", \"window_keys_mean\": "
+               << jnum(out[i].window_queries == 0
+                           ? 0.0
+                           : static_cast<double>(out[i].window_keys_sum) /
+                                 static_cast<double>(out[i].window_queries))
+               << "}";
+        }
+        js << "]}\n";
+    }
+    ensure_parent_dir(opt.out);
+    std::ofstream out_json(opt.out);
+    out_json << "{\n  \"schema\": \"epsdelta.frontier.kernels.modelprobe/1\",\n";
+    out_json << "  \"metadata\": {\"git_sha\": " << jstr(git_field("HEAD"))
+             << ", \"git_branch\": " << jstr(git_field("--abbrev-ref HEAD"))
+             << ", \"timestamp\": " << jstr(iso_now()) << ", \"hostname\": " << jstr(read_hostname())
+             << ", \"nproc\": " << sysconf(_SC_NPROCESSORS_ONLN)
+             << ", \"dataset\": " << jstr(md.dataset) << ", \"n\": " << md.n
+             << ", \"queries\": " << opt.queries << ", \"iters\": " << iters
+             << ", \"seed\": " << opt.seed << ", \"loadavg_before\": " << jstr(gate.load_before.raw)
+             << ", \"governor_before\": " << jstr(gate.governor_before)
+             << ", \"epp_before\": " << jstr(gate.epp_before)
+             << ", \"tsc_ghz\": " << jnum(calib.tsc_ghz)
+             << ", \"pinned_cpu\": " << opt.pin_core
+             << ", \"index_bytes_per_key\": [";
+    for (std::size_t i = 0; i < md.space.size(); ++i) {
+        out_json << (i ? ", " : "") << "{\"label\": " << jstr(md.space[i].first)
+                 << ", \"index_bytes_per_key\": " << jnum(md.space[i].second) << "}";
+    }
+    out_json << "]},\n  \"probes\": [\n";
+    for (std::size_t i = 0; i < out.size(); ++i) {
+        out_json << "    {\"dataset\": " << jstr(md.dataset) << ", \"family\": "
+                 << jstr(out[i].family) << ", \"k\": " << out[i].k
+                 << ", \"ns_per_query\": " << jnum(out[i].ns_per_query)
+                 << ", \"resolved_fraction\": " << jnum(out[i].resolved_fraction)
+                 << ", \"window_keys_mean\": "
+                 << jnum(out[i].window_queries == 0
+                             ? 0.0
+                             : static_cast<double>(out[i].window_keys_sum) /
+                                   static_cast<double>(out[i].window_queries))
+                 << "}" << (i + 1 < out.size() ? ",\n" : "\n");
+    }
+    out_json << "  ]\n}\n";
+    std::fprintf(stderr, "model-probe: %zu probes -> %s\n", out.size(), opt.out.c_str());
+    return 0;
+}
+
+// ---------------------------------------------------------------------------
 // Hardware counters: perf stat around an inner run of this same binary
 // ---------------------------------------------------------------------------
-const char* kPerfGroupEvents =
-    "cycles:u,instructions,l2_cache_misses_from_dc_misses,ls_mab_alloc.all_allocations,"
-    "ex_ret_brn_misp";
+// Five events per group is the hard limit on this PMU (a sixth silently
+// zeroes the group), and none of the Intel LLC events exist here, so the
+// attribution needs two groups: `core` for IPC and MAB allocations, `mem` for
+// where the fills actually come from and for translation.
+struct PerfGroup {
+    const char* name;
+    const char* events;
+};
+// Three events per group, not five: with five the counter set saturates the
+// PMU and perf silently drops individual events, which shows up as
+// "unavailable" rows instead of numbers. Three always count.
+const PerfGroup kPerfGroups[] = {
+    {"core", "cycles:u,instructions,ls_mab_alloc.all_allocations"},
+    {"mem", "cycles:u,ls_dmnd_fills_from_sys.mem_io_local,ls_l1_d_tlb_miss.all"},
+};
 
 void parse_perf_output(const std::string& text,
                        std::vector<std::pair<std::string, std::string>>* out) {
@@ -1644,6 +1953,9 @@ void parse_perf_output(const std::string& text,
 }
 
 int run_perf_inner(const Options& opt) {
+    if (opt.model_probe) {
+        return run_model_probe(opt);
+    }
     const TimerCalib calib = calibrate_timer();
     if (opt.pin_core >= 0) {
         pin_to_core(opt.pin_core);
@@ -1708,7 +2020,7 @@ int run_perf(const Options& opt) {
         bool ok = false;
     };
     auto run_once = [&](const std::string& file, const std::string& id, std::size_t k,
-                        std::size_t iters) -> PerfRun {
+                        std::size_t iters, const char* events) -> PerfRun {
         PerfRun pr;
         const std::string tmp = std::filesystem::temp_directory_path().string() +
                                 "/epsdelta_kernels_inner_" + std::to_string(getpid()) + ".json";
@@ -1721,13 +2033,18 @@ int run_perf(const Options& opt) {
                             " --pgm-eps " + std::to_string(opt.pgm_eps) + " --rmi-buckets " +
                             std::to_string(opt.rmi_buckets) + " --rmi-root-segments " +
                             std::to_string(opt.rmi_root_segments) + " --perf-iters " +
-                            std::to_string(iters) + " --perf-json-out " + shell_quote(tmp);
+                            std::to_string(iters) + " --perf-json-out " + shell_quote(tmp) +
+                            (opt.model_probe ? " --model-probe" : "") + " --out " +
+                            shell_quote(tmp + ".receipt.json");
         if (opt.pin_core >= 0) {
             inner = "taskset -c " + std::to_string(opt.pin_core) + " " + inner;
         }
         const std::string cmd = "perf stat -x, -o " + shell_quote(pout) + " -e " +
-                                shell_quote(std::string("{") + kPerfGroupEvents + "}") + " -- " +
-                                inner + " 2>/dev/null";
+                                shell_quote(std::string("{") + events + "}") + " -- " + inner +
+                                " 2>>/tmp/epsdelta_kernels_perf_stderr.log";
+        if (opt.loud) {
+            std::fprintf(stderr, "perf-command: %s\n", cmd.c_str());
+        }
         std::string console;
         const int rc = run_command(cmd, &console);
         {
@@ -1784,12 +2101,13 @@ int run_perf(const Options& opt) {
         const std::string dataset = std::filesystem::path(file).stem().string();
         for (const std::string& id : split_csv(opt.kernels_csv)) {
             for (std::size_t k : opt.ks) {
-                (void)run_once(file, id, k, 0); // discard the cold baseline
+              for (const PerfGroup& grp : kPerfGroups) {
+                (void)run_once(file, id, k, 0, grp.events); // discard the cold baseline
                 std::vector<PerfRun> bases;
                 std::vector<PerfRun> meas;
                 for (std::size_t pr = 0; pr < opt.perf_reps; ++pr) {
-                    bases.push_back(run_once(file, id, k, 0));
-                    meas.push_back(run_once(file, id, k, opt.perf_iters));
+                    bases.push_back(run_once(file, id, k, 0, grp.events));
+                    meas.push_back(run_once(file, id, k, opt.perf_iters, grp.events));
                 }
                 for (const PerfRun& p : bases) {
                     failures += p.ok ? 0 : 1;
@@ -1800,7 +2118,7 @@ int run_perf(const Options& opt) {
                 out << (count ? ",\n" : "");
                 ++count;
                 out << "    {\"dataset\": " << jstr(dataset) << ", \"kernel\": " << jstr(id)
-                    << ", \"k\": " << k << ", \"ok\": " << (bases.front().ok && meas.front().ok ? "true" : "false")
+                    << ", \"k\": " << k << ", \"group\": " << jstr(grp.name) << ", \"ok\": " << (bases.front().ok && meas.front().ok ? "true" : "false")
                     << ", \"counters_per_iter\": {";
                 bool first = true;
                 for (const auto& c : meas.front().counters) {
@@ -1822,8 +2140,9 @@ int run_perf(const Options& opt) {
                     << (meas.front().inner_json.empty() ? std::string("null")
                                                         : meas.front().inner_json)
                     << "}";
-                std::fprintf(stderr, "perf %s %s k=%zu %s\n", dataset.c_str(), id.c_str(), k,
-                             (bases.front().ok && meas.front().ok) ? "ok" : "FAIL");
+                std::fprintf(stderr, "perf %s %s k=%zu %s %s\n", dataset.c_str(), id.c_str(), k,
+                             grp.name, (bases.front().ok && meas.front().ok) ? "ok" : "FAIL");
+              }
             }
         }
     }
@@ -1896,6 +2215,8 @@ int main(int argc, char** argv) {
                 opt.perf = true;
             } else if (a == "--perf-inner") {
                 opt.perf_inner = true;
+            } else if (a == "--model-probe") {
+                opt.model_probe = true;
             } else if (a == "--perf-iters") {
                 opt.perf_iters = parse_size(next("--perf-iters"), "--perf-iters");
             } else if (a == "--perf-reps") {
@@ -1933,6 +2254,9 @@ int main(int argc, char** argv) {
         }
         if (opt.verify_only) {
             return run_verify_only(opt);
+        }
+        if (opt.model_probe && !opt.perf) {
+            return run_model_probe(opt);
         }
         if (opt.perf_inner) {
             return run_perf_inner(opt);

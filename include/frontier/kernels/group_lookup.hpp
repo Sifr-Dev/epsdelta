@@ -51,16 +51,33 @@ struct KernelCounters {
     double lastmile_ns = 0.0;     // phase 3
 };
 
-// Lane timer: rdtsc brackets around one lane's progress through a kernel.
+// Relaxed timestamp: rdtsc without the lfence. Inside a batched kernel the
+// lfence is not just useless, it is destructive: it drains the load pipe, so
+// one mark per lane serializes every lane's memory chain and turns an
+// overlapped phase into a queue. Marks and phase boundaries therefore use the
+// relaxed read; only the whole-run wall clock and the k=1 per-query bracket
+// keep lfence+rdtsc (that bracket is what makes a single lookup's latency
+// well defined).
+inline std::uint64_t read_timer_relaxed() {
+#if defined(__x86_64__) || defined(__i386__)
+    return __rdtsc();
+#else
+    return read_timer();
+#endif
+}
+
+// Lane timer: one mark pair per lane. `precise` keeps the lfence for k == 1
+// (a single lane, nothing to overlap); k > 1 uses the relaxed read.
 class LaneTimer {
 public:
-    explicit LaneTimer(std::size_t cap, double ns_per_tick)
-        : t0_(cap, 0), ns_(ns_per_tick) {
+    LaneTimer(std::size_t cap, double ns_per_tick, bool precise = true)
+        : t0_(cap, 0), ns_(ns_per_tick), precise_(precise) {
         lat_.reserve(cap);
     }
-    void start(std::size_t lane) { t0_[lane] = read_timer(); }
+    void start(std::size_t lane) { t0_[lane] = precise_ ? read_timer() : read_timer_relaxed(); }
     void stop(std::size_t lane) {
-        lat_.push_back(static_cast<double>(read_timer() - t0_[lane]) * ns_);
+        const std::uint64_t t1 = precise_ ? read_timer() : read_timer_relaxed();
+        lat_.push_back(static_cast<double>(t1 - t0_[lane]) * ns_);
     }
     std::vector<double>& samples() { return lat_; }
     const std::vector<double>& samples() const { return lat_; }
@@ -68,6 +85,7 @@ public:
 private:
     std::vector<std::uint64_t> t0_;
     double ns_;
+    bool precise_;
     std::vector<double> lat_;
 };
 
@@ -190,14 +208,14 @@ struct PhasedKernel {
             const std::size_t g = std::min(k, nq - i);
             pf.reset();
             // Phase 1: stage 1 for every lane.
-            const std::uint64_t t_m0 = read_timer();
+            const std::uint64_t t_m0 = read_timer_relaxed();
             for (std::size_t l = 0; l < g; ++l) {
                 timer->start(l);
                 s1[l] = src.stage1(q[i + l]);
                 ++c->model_calls;
                 done[l] = s1[l].resolved;
             }
-            const std::uint64_t t_m1 = read_timer();
+            const std::uint64_t t_m1 = read_timer_relaxed();
             // Phase 2: prefetch every line of every unresolved lane's window.
             if constexpr (kPrefetch) {
                 for (std::size_t l = 0; l < g; ++l) {
@@ -207,7 +225,7 @@ struct PhasedKernel {
                     }
                 }
             }
-            const std::uint64_t t_p1 = read_timer();
+            const std::uint64_t t_p1 = read_timer_relaxed();
             // Phase 3: SIMD last mile for every lane.
             for (std::size_t l = 0; l < g; ++l) {
                 std::size_t v = 0;
@@ -226,13 +244,122 @@ struct PhasedKernel {
                 out[i + l] = v;
                 timer->stop(l);
             }
-            const std::uint64_t t_e1 = read_timer();
+            const std::uint64_t t_e1 = read_timer_relaxed();
             c->model_ns += static_cast<double>(t_m1 - t_m0) * ns_of_tick;
             c->prefetch_ns += static_cast<double>(t_p1 - t_m1) * ns_of_tick;
             c->lastmile_ns += static_cast<double>(t_e1 - t_p1) * ns_of_tick;
             c->prefetches += pf.issued();
             c->dedup_hits += pf.dedup_hits();
             i += g;
+        }
+    }
+};
+
+
+// ---------------------------------------------------------------------------
+// B4: model-stage pipelining
+// ---------------------------------------------------------------------------
+//
+// The attribution (docs/frontier_track_b.md section on the model stage) says
+// stage 1 is memory bound: its cost scales with the size of the segment table
+// and is flat in k, i.e. it is a dependent load chain that saturates whatever
+// concurrency the core offers before the window search even starts. In the
+// phased engine that chain sits entirely in front of every window load of its
+// group.
+//
+// The pipelined engine moves the model chain of group r+1 in front of the
+// last mile of group r. In program order a model-dependent load and a
+// window-dependent load are then available together, so the model's latency
+// can be covered by the previous group's last mile instead of queueing ahead
+// of it. Nothing about the answers changes: each group is still resolved from
+// its own stage-1 result.
+template <class Source, RankKernel R, bool kPrefetch>
+struct PipelinedKernel {
+    const Source& src;
+    const std::uint64_t* keys;
+    std::size_t n;
+    double ns_of_tick = 1.0;
+
+    void run(const std::uint64_t* q, std::size_t nq, std::size_t k, std::size_t* out,
+             KernelCounters* c, LaneTimer* timer) const {
+        std::vector<Stage1Result> buf[2];
+        buf[0].resize(k);
+        buf[1].resize(k);
+        std::vector<char> resolved(k, 0);
+        LinePrefetcher pf;
+        if (nq == 0 || k == 0) {
+            return;
+        }
+        const std::size_t groups = (nq + k - 1) / k;
+        auto width = [&](std::size_t g) {
+            return std::min(k, nq - g * k);
+        };
+        // Prologue: stage 1 for group 0.
+        std::uint64_t t_model = 0;
+        {
+            const std::size_t g = width(0);
+            const std::uint64_t t0 = read_timer_relaxed();
+            for (std::size_t l = 0; l < g; ++l) {
+                buf[0][l] = src.stage1(q[l]);
+                ++c->model_calls;
+            }
+            t_model = read_timer_relaxed() - t0;
+        }
+        for (std::size_t r = 0; r < groups; ++r) {
+            const std::size_t ga = width(r);
+            const std::size_t base = r * k;
+            // Issue stage 1 for the next group before touching this one.
+            std::uint64_t t_pf = 0;
+            std::uint64_t t_lm = 0;
+            if (r + 1 < groups) {
+                const std::size_t gb = width(r + 1);
+                const std::size_t nbase = (r + 1) * k;
+                const std::uint64_t t0 = read_timer_relaxed();
+                for (std::size_t l = 0; l < gb; ++l) {
+                    buf[(r + 1) & 1][l] = src.stage1(q[nbase + l]);
+                    ++c->model_calls;
+                }
+                t_model += read_timer_relaxed() - t0;
+            }
+            const std::uint64_t t_p0 = read_timer_relaxed();
+            if constexpr (kPrefetch) {
+                pf.reset();
+                for (std::size_t l = 0; l < ga; ++l) {
+                    if (!buf[r & 1][l].resolved) {
+                        pf.prefetch_window(keys, buf[r & 1][l].lo, buf[r & 1][l].hi);
+                        c->window_lines +=
+                            LinePrefetcher::window_lines(buf[r & 1][l].lo, buf[r & 1][l].hi);
+                    }
+                }
+            }
+            const std::uint64_t t_p1 = read_timer_relaxed();
+            for (std::size_t l = 0; l < ga; ++l) {
+                timer->start(l);
+                const Stage1Result& s1 = buf[r & 1][l];
+                std::size_t v = 0;
+                if (s1.resolved) {
+                    v = s1.pos;
+                } else {
+                    const std::size_t cand =
+                        s1.lo + window_rank<R>(keys, s1.lo, s1.hi, q[base + l]);
+                    c->rank_blocks += (s1.hi - s1.lo + 3) / 4;
+                    bool fb = false;
+                    v = verify_or_full(keys, n, cand, q[base + l], &fb);
+                    if (fb) {
+                        ++c->fallbacks;
+                    }
+                }
+                out[base + l] = v;
+                timer->stop(l);
+            }
+            t_pf = t_p1 - t_p0;
+            t_lm = read_timer_relaxed() - t_p1;
+            c->model_ns += static_cast<double>(t_model) * ns_of_tick;
+            c->prefetch_ns += static_cast<double>(t_pf) * ns_of_tick;
+            c->lastmile_ns += static_cast<double>(t_lm) * ns_of_tick;
+            c->prefetches += pf.issued();
+            c->dedup_hits += pf.dedup_hits();
+            t_model = 0;
         }
     }
 };
