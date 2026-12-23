@@ -995,6 +995,105 @@ def cmd_crossover(args):
 # --------------------------------------------------------------------------
 # figure
 # --------------------------------------------------------------------------
+
+def cmd_plot_paper(args):
+    """Compact 3.5 by 2.4 inch panel sized for a 0.49 linewidth inclusion.
+
+    Font sizes are fixed at 9 pt ticks, 10 pt axis labels and title, 9 pt legend,
+    and the PDF embeds TrueType so the tick digits stay readable after the
+    document shrinks the figure to 0.49 of a 140 mm text block.
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    plt.rcParams.update({
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+        "font.size": 9,
+        "axes.labelsize": 10,
+        "axes.titlesize": 10,
+        "xtick.labelsize": 9,
+        "ytick.labelsize": 9,
+        "legend.fontsize": 9,
+    })
+    os.makedirs(args.outdir, exist_ok=True)
+    counters_real = load_counters(args.counters, args.tlb)
+    small = load_small(args.small)
+    allrows = build_cells(args.datasets, counters_real, small, args.n, args.shape, args.kind)
+    (cpi, ltxn, qq), _ = fit_roof(allrows, fit_q=True)
+    print(f"paper panels: CPI={cpi:.3f} L_txn={ltxn:.2f} q={qq:.2f}")
+    colors = {"binary": "#1f77b4", "eytzinger": "#ff7f0e", "pgm": "#2ca02c", "rmi": "#d62728"}
+    emphasis = {"binary", "eytzinger"}
+    xticks = [1, 2, 4, 16, 64]
+    for ds in args.datasets:
+        rec = load_sweep(ds, args.n)
+        c = cells(rec, kind=args.kind)
+        fig, axes = plt.subplots(1, 2, figsize=(3.5, 2.4))
+        for ix in STEPPERS:
+            xs = [k for k in KS if (ix, args.shape, k) in c]
+            t = [c[(ix, args.shape, k)]["mean_ns_median"] for k in xs]
+            tp = [c[(ix, args.shape, k)]["throughput_q_per_ns_median"] * 1000.0 for k in xs]
+            hot = ix in emphasis
+            for ax, ys in ((axes[0], t), (axes[1], tp)):
+                ax.plot(xs, ys, "-o", color=colors[ix], markersize=3.2,
+                        linewidth=1.5 if hot else 1.0,
+                        alpha=1.0 if hot else 0.55, zorder=4 if hot else 3)
+            row = next((r for r in allrows if r["dataset"] == ds and r["index"] == ix), None)
+            if row is not None:
+                pr = roof(row, cpi, ltxn, q=qq)
+                axes[0].plot(xs, [pr[k] for k in xs], "--", color="0.25", linewidth=0.7,
+                             alpha=0.75, zorder=2)
+                axes[1].plot(xs, [k / pr[k] * 1000.0 for k in xs], "--", color="0.25",
+                             linewidth=0.7, alpha=0.75, zorder=2)
+        floor = null_floor(rec)
+        fx = sorted(floor)
+        axes[0].plot(fx, [floor[k] for k in fx], ":", color="0.55", linewidth=0.8, zorder=1)
+        for ax, ylab in ((axes[0], "$T(k)$ [ns]"), (axes[1], "TP($k$) [M q/s]")):
+            ax.axvline(args.kstar, color="0.35", linestyle=":", linewidth=0.8, zorder=1)
+            ax.set_xscale("log", base=2)
+            ax.set_yscale("log")
+            ax.set_xticks(xticks)
+            ax.set_xticklabels([str(v) for v in xticks])
+            ax.minorticks_off()
+            ax.set_xlabel("lane depth $k$")
+            ax.set_ylabel(ylab)
+            ax.set_title(ds.replace("_", " "), pad=3)
+            ax.grid(True, which="major", alpha=0.22, linewidth=0.5)
+            ax.tick_params(length=2.5, pad=1.5)
+        for ax in axes:
+            ax.set_xlim(0.85, 90)
+        lo, hi = axes[0].get_ylim()
+        axes[0].set_ylim(lo * 0.72, hi * 1.5)
+        axes[1].set_ylim(1.0, 10.0)
+        axes[1].set_yticks([1, 2, 3, 5, 10])
+        axes[1].set_yticklabels(["1", "2", "3", "5", "10"])
+        axes[0].annotate(f"$k^*$={args.kstar:g}",
+                         xy=(args.kstar, axes[0].get_ylim()[1] * 0.62),
+                         xytext=(2.5, 0.0), textcoords="offset points", fontsize=8,
+                         color="0.25", ha="left", va="center",
+                         bbox=dict(boxstyle="round,pad=0.15", facecolor="white",
+                                   edgecolor="none", alpha=0.85))
+        handles = [Line2D([], [], color=colors[ix], marker="o", markersize=3.2,
+                          linewidth=1.4, label=ix) for ix in STEPPERS]
+        handles.append(Line2D([], [], color="0.25", linestyle="--", linewidth=0.7,
+                              label="roofline"))
+        handles.append(Line2D([], [], color="0.55", linestyle=":", linewidth=0.8,
+                              label="null floor"))
+        fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False,
+                   handlelength=1.6, columnspacing=1.0, handletextpad=0.5,
+                   borderaxespad=0.0, bbox_to_anchor=(0.5, 0.005))
+        fig.tight_layout(rect=(0.0, 0.115, 1.0, 1.0), w_pad=0.6)
+        stem = f"trackA_{ds}_{args.shape}"
+        pdf = os.path.join(args.outdir, stem + ".pdf")
+        png = os.path.join(args.outdir, stem + ".png")
+        fig.savefig(pdf)
+        fig.savefig(png, dpi=150)
+        plt.close(fig)
+        print("wrote", pdf, os.path.getsize(pdf), "bytes")
+
+
 def cmd_plot(args):
     import matplotlib
     matplotlib.use("Agg")
@@ -1132,6 +1231,19 @@ def main():
     p.add_argument("--small", nargs="+", default=["small_n_2000.json", "small_n_5000.json",
                                                   "small_n_50000.json"])
     p.set_defaults(func=cmd_plot)
+
+    p = sub.add_parser("plot_paper")
+    p.add_argument("--datasets", nargs="+", default=DATASETS)
+    p.add_argument("--n", type=int, default=50000000)
+    p.add_argument("--shape", default="serialized")
+    p.add_argument("--kind", default="existing")
+    p.add_argument("--kstar", type=float, default=3.0)
+    p.add_argument("--outdir", default=os.path.join(REPO, "paper", "figures", "frontier"))
+    p.add_argument("--counters", default="counters_50m.json")
+    p.add_argument("--tlb", default="counters_tlb_50m.json")
+    p.add_argument("--small", nargs="+", default=["small_n_2000.json", "small_n_5000.json",
+                                                  "small_n_50000.json"])
+    p.set_defaults(func=cmd_plot_paper)
 
     args = ap.parse_args()
     args.func(args)
