@@ -352,6 +352,44 @@
 \newcommand{\FrEpsKoneCost}{36}
 \newcommand{\FrEpsPgmBinEpsTwoFiftySixKone}{1.49}
 \newcommand{\FrEpsPgmBinEpsSixtyFourKone}{1.85}
+%
+% Section B, the layout crossover at 50M and full N: throughput ratios
+% between the two comparison layouts, and the counters behind the attribution.
+% unavailable: <- results/frontier/trackA/crossover.json (from
+% trackA/sweep_*_n50m.json), falsify/analysis/C1_bin_over_eytz_fb_nfull_clean.json,
+% falsify/analysis/C1_bin_over_eytz_*_n50m.json, cause/summary.json
+% (counter_reconciliation, gap_decomposition, thp), cause/counters_50m*.json,
+% falsify/h_thp_{always,never}_sweep_fb_n50m.json
+\newcommand{\FrEytOverBinKoneLo}{1.31}
+\newcommand{\FrEytOverBinKoneHi}{1.37}
+\newcommand{\FrBinOverEytKsixtyFourLo}{1.38}
+\newcommand{\FrBinOverEytKsixtyFourHi}{1.42}
+\newcommand{\FrCrossoverKstar}{3}
+\newcommand{\FrCrossoverKstarFull}{2}
+\newcommand{\FrDtlbEytzKone}{21.1}
+\newcommand{\FrDtlbBinaryKone}{4.8}
+\newcommand{\FrDtlbRatio}{4.6}
+\newcommand{\FrGapMispFifty}{8.7}
+\newcommand{\FrGapTlbFifty}{27.3}
+\newcommand{\FrGapWalkFifty}{0.1}
+\newcommand{\FrGapUnexpFifty}{63.9}
+\newcommand{\FrGapMispFull}{4.9}
+\newcommand{\FrGapTlbFull}{15.1}
+\newcommand{\FrGapWalkFull}{2.0}
+\newcommand{\FrGapUnexpFull}{78.0}
+\newcommand{\FrLTwoMissDeltaLo}{10.8}
+\newcommand{\FrLTwoMissDeltaHi}{19.6}
+\newcommand{\FrDramDeltaLo}{8.8}
+\newcommand{\FrDramDeltaHi}{9.5}
+\newcommand{\FrThpTwoMbinAtEight}{1.43}
+\newcommand{\FrThpFourKbinAtEight}{1.56}
+\newcommand{\FrWalkFourKBinary}{26.9}
+\newcommand{\FrWalkFourKEytz}{17.1}
+\newcommand{\FrWalkTwoMBinary}{0.003}
+\newcommand{\FrThpKstarFourK}{3}
+\newcommand{\FrThpKstarTwoM}{4}
+\newcommand{\FrThpRatioFourK}{1.29}
+\newcommand{\FrThpRatioTwoM}{1.27}
 
 \title{Learned Indexes vs.\ Classic Search on Real Key Distributions}
 \subtitle{Latency, memory, and build-time costs of RMI and the PGM-index on SOSD}
@@ -753,9 +791,10 @@ says which of the two it is.
 Table~\ref{tab:main} (generated into \texttt{paper/tables/main\_results.tex} by
 \texttt{analyze.py}; bold $=$ best median in group, markers $=$ paired Wilcoxon
 vs.\ binary) and Figure~\ref{fig:latency} show held-out medians. As hypothesised,
-the pattern is distribution dependence, and, for the two comparison layouts
-(binary search and Eytzinger order), a concurrency dependence that changes the
-ranking; the learned indexes change rank on neither axis. Any learned advantage
+the pattern is distribution dependence, and, for the two comparison layouts, a
+concurrency dependence that changes the ranking (Section~\ref{sec:crossover}
+adds Eytzinger order as a fifth structure and locates the crossover); the
+learned indexes change rank on neither axis. Any learned advantage
 must be weighed against index-only bytes and build times
 (Tables~\ref{tab:ablation-pgm}--\ref{tab:ablation-rmi}, Figure~\ref{fig:pareto})
 and survive the existing/missing breakdown (Section~\ref{sec:analysis}).
@@ -793,6 +832,99 @@ osm\_cellids \ResOsmBinaryLat{} / \ResOsmBTreeLat{} / \ResOsmRMILat{} /
 \caption{Held-out median latency (ns/query, 7 repetitions) by dataset/method at
 full deduped $N$ (existing/missing kinds; main configurations).}
 \label{fig:latency}
+\end{figure}
+
+\subsection{The layout crossover}
+\label{sec:crossover}
+
+Introducing Eytzinger order as a fifth structure, a breadth-first layout of the
+sorted array that puts successive levels of the search tree in successive cache
+lines, exposes a rank change that the batch protocol hides. Plain binary search
+overtakes Eytzinger at a lane depth of \FrCrossoverKstar{} on all four datasets at
+$n=50$M (bootstrap 95 percent CI $[3,3]$ on three datasets and $[2,3]$ on
+\texttt{wiki\_ts}, $p=1.00$ over 500 resamples), and binary search is ahead in
+every one of the 20 independent windows the analysis uses. At the full key count
+the crossing moves to $k=\FrCrossoverKstarFull$, where one of the five windows is
+a tie by itself (median 1.074, range 0.951 to 1.095 on \texttt{fb}), while at
+$k=3$ every one of those windows has binary search ahead by at least 11 percent.
+Eytzinger carries \FrEytOverBinKoneLo{} to \FrEytOverBinKoneHi{} times binary
+search's throughput at $k=1$ and binary search carries
+\FrBinOverEytKsixtyFourLo{} to \FrBinOverEytKsixtyFourHi{} times Eytzinger's at
+$k=64$ (Table~\ref{tab:crossover}, Figure~\ref{fig:tkcrossover}). This is the
+largest rank change in the sweep, it never reverses back, and it is a property of
+the two layouts rather than of the data: all four distributions cross at the same
+grid step.
+
+The counters say what the crossing is not. At \texttt{fb} $n=50$M the two
+layouts issue the same 25.66 dependent probes per query, but Eytzinger takes
+about \FrDtlbRatio{} times as many L1 DTLB misses
+(\FrDtlbEytzKone{} against \FrDtlbBinaryKone{} per query at $k=1$), almost all of
+which are L2 TLB hits rather than page-table walks. Pricing the k=32 gap cycle by
+cycle splits it as follows: \FrGapMispFifty{} percent branch mispredictions,
+\FrGapTlbFifty{} percent L1 DTLB misses served by the L2 TLB, \FrGapWalkFifty{}
+percent true page walks, and \FrGapUnexpFifty{} percent unexplained; at the full
+key count the same split is \FrGapMispFull{}, \FrGapTlbFull{} and
+\FrGapWalkFull{} percent, with \FrGapUnexpFull{} percent unexplained. Eytzinger
+also touches \FrLTwoMissDeltaLo{} to \FrLTwoMissDeltaHi{} more L2 misses and
+\FrDramDeltaLo{} to \FrDramDeltaHi{} more DRAM fills per query at those two
+sizes, but pricing those linearly would over-attribute them, because they overlap
+with the miss latency the unexplained term already absorbs; we do not quote a
+share of the gap for DRAM fills. What the counters support is weaker than a
+cause: the crossover is a concurrency effect that TLB pressure accompanies but
+does not cause.
+
+Two limits are measured rather than argued. Page walks are neither necessary nor
+sufficient for the crossover: with 2MB pages binary search still wins on
+throughput at $k=8$ (\FrThpTwoMbinAtEight{} times Eytzinger's,
+\FrThpFourKbinAtEight{} with 4KB pages), and under 4KB pages the layout that
+takes more walks per query is binary search (\FrWalkFourKBinary{} against
+\FrWalkFourKEytz{} at $k=1$), and it is the one that wins. On the cycles-per-query
+ratio a page-size change moves $k^*$ by one grid step
+(\FrThpKstarFourK{} to \FrThpKstarTwoM{}) and the $k=32$ ratio by 0.02
+(\FrThpRatioFourK{} to \FrThpRatioTwoM{}), while binary search's per-query walk
+count falls from \FrWalkFourKBinary{} to \FrWalkTwoMBinary{}. And the crossover
+location is workload and size dependent, not distribution-free: with Zipf
+$s=0.99$ it moves to $k=2$, with a 1 percent hot set spread over three bands
+binary search leads from $k=1$, and at $n \le 10^6$ there is no crossover at all,
+because binary search is already ahead at one lane.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Rank change between the two comparison layouts: serialized shape,
+existing keys, throughput ratios from one 50M-key-prefix window per dataset
+(\texttt{crossover.json}, computed from the four \texttt{trackA} sweeps). The
+last column counts the independent windows in which binary search is ahead of
+Eytzinger at $k^*$ (the four \texttt{C1} analysis files). All receipts are under
+\texttt{artifacts/proofs/frontier/}.}
+\label{tab:crossover}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+dataset & Eytzinger / binary at $k=1$ & crossing $k^*$ &
+binary / Eytzinger at $k=64$ & windows with binary ahead at $k^*$ \\
+\midrule
+\texttt{books} & 1.35 & 3 & 1.41 & 5 of 5 \\
+\texttt{fb} & 1.34 & 3 & 1.42 & 5 of 5 \\
+\texttt{osm\_cellids} & 1.31 & 3 & 1.42 & 5 of 5 \\
+\texttt{wiki\_ts} & 1.37 & 3 & 1.38 & 5 of 5 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.49\linewidth]{figures/frontier/trackA_books_serialized.pdf}%
+\includegraphics[width=0.49\linewidth]{figures/frontier/trackA_fb_serialized.pdf}\\
+\includegraphics[width=0.49\linewidth]{figures/frontier/trackA_osm_cellids_serialized.pdf}%
+\includegraphics[width=0.49\linewidth]{figures/frontier/trackA_wiki_ts_serialized.pdf}
+\caption{One dataset per pair of plots; each pair shares the $x$ axis, lane depth
+$k$ in lanes (powers of two). Left plot of each pair: per-lane latency $T(k)$ in
+ns, log scale. Right plot: system throughput in M queries per second. Serialized
+shape, existing keys, $n=50$M. Dashed lines are the structural roofline model
+refitted on the other three datasets. The binary/Eytzinger crossing at
+$k^*=\FrCrossoverKstar{}$ is visible as the two curves exchanging order between
+the second and third tick.}
+\label{fig:tkcrossover}
 \end{figure}
 
 \subsection{Per-dataset headlines}
@@ -1102,7 +1234,11 @@ grows from the batch \ResBooksPGMSpeedup{}$\times$ to
 \ResTailBooksMedianSpeedup{}$\times$, and even PGM's p99
 (\ResTailBooksPGMTail{}~ns) stays below binary's p50. The same effect places
 RMI ahead of binary on \texttt{fb} and \texttt{osm\_cellids}, where the batch
-protocol has RMI slower: isolated p50/p99 favor RMI on both
+protocol has RMI slower (single configuration, and a different one from the
+lane-depth sweep of Section~\ref{sec:klanes}: this measurement uses the paper's
+own RMI parameters, $B{=}16384$ with a binary last mile, where that sweep runs
+$B{=}1024$, so the two cannot be compared; see limitation~xii): isolated p50/p99
+favor RMI on both
 (\texttt{fb}: \ResTailFbRMIMed{}/\ResTailFbRMITail{} vs.\ binary
 \ResTailFbBinaryMed{}/\ResTailFbBinaryTail{}~ns; \texttt{osm\_cellids}:
 \ResTailOsmRMIMed{}/\ResTailOsmRMITail{} vs.\ \ResTailOsmBinaryMed{}/
@@ -1147,7 +1283,9 @@ and overhead only. The batch-based claims of Section~\ref{sec:analysis} are
 protocol statements; both views are reported, and the batch view is the
 conservative one for RMI. The reordering itself is a property of the protocol,
 not of the index pair: it does not appear under an explicit lane depth at
-$k=1$ on either dataset (Section~\ref{sec:klanes}).
+$k=1$ on either dataset (Section~\ref{sec:klanes}), although that sweep runs a
+different RMI bucket count, so it is a statement of its own and not a
+reconciliation (limitation~xii).
 
 (ii)~PGM pays for its guarantee in the tails: its p99/p50 ratio is the
 largest of the four methods on every dataset (e.g.\ \texttt{books}
@@ -1424,8 +1562,10 @@ margin widens once batches no longer pipeline (PGM p50 speedup
 \ResTailBooksMedianSpeedup{}$\times$ on books vs.\ the batch
 \ResBooksPGMSpeedup{}$\times$), and the RMI-versus-binary ordering differs
 between the batch loop and isolated per-query timing (Section~\ref{sec:tail}),
-which is a statement about the protocol rather than about the two indexes; under
-an explicit lane depth neither pair reverses.
+which is a statement about the protocol rather than about the two indexes; in the
+lane-depth sweep's own configuration neither pair reverses there either, but that
+sweep ran a different RMI bucket count, so the two are not compared
+(limitation~xii).
 
 \textbf{Limitations.} (i)~Single machine, warmed steady state: absolute ns/query
 do not transfer; rankings are for the recorded machine (\MachineInfo), to be
@@ -1454,6 +1594,12 @@ layout crossover and the workload table only, not for every index pair.
 (xi)~One operational caveat for reproduction: per-window command logs are
 gitignored by the repository, so the receipts are the JSON files under
 \texttt{artifacts/proofs/frontier/}, not the logs.
+(xii)~The isolated-timing RMI-versus-binary ordering of Section~\ref{sec:tail}
+was measured with the paper's own RMI configuration ($B{=}16384$, binary last
+mile), while the independent lane-depth sweep of Section~\ref{sec:klanes} ran
+$B{=}1024$ at full $N$; the two configurations cannot be compared, so that
+ordering stands as a single-configuration result and a same-parameter
+re-measurement on a quiet host is required before camera-ready.
 
 \section*{Author Contributions}
 \textbf{Mohamed Abdullah Abdullhamid:} classic baselines (binary search, B+-tree
@@ -1478,9 +1624,14 @@ final claims.
 \label{app:artifacts}
 
 Every number in this paper is generated programmatically from the artifacts
-below; no value is transcribed by hand. \texttt{PROOFS.md} indexes each
-requirement to its proof file, and \texttt{./scripts/reproduce.sh} rebuilds,
-re-runs, and regenerates everything end to end on the recorded machine.
+below; no value is transcribed by hand, apart from the frontier results added on
+top of the batch protocol (Section~\ref{sec:klanes}, the layout crossover, the
+scale, workload and model-stage tables, and the epsilon table), where the
+original tables are still generated by scripts from the receipts while those
+frontier results were transcribed from their receipts and checked cell by cell
+against them. \texttt{PROOFS.md} indexes each requirement to its proof file, and
+\texttt{./scripts/reproduce.sh} rebuilds, re-runs, and regenerates everything end
+to end on the recorded machine.
 
 \begin{center}
 \resizebox{\textwidth}{!}{%
@@ -1518,6 +1669,9 @@ run & \texttt{scripts/run\_benchmarks.sh} \\
 \texttt{tail\_stats.py} \\
 \texttt{paper/figures/*.pdf} & all paper figures (vector) & \texttt{analyze.py},
 \texttt{tail\_stats.py} \\
+\texttt{artifacts/proofs/frontier/} & k-lane harness, counter and analysis
+receipts & \texttt{frontier\_run.sh}, \texttt{cause\_perf.py},
+\texttt{falsify\_analyze.py} \\
 \hline
 \end{tabular}}
 \end{center}
