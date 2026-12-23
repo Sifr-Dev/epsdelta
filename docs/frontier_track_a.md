@@ -380,7 +380,7 @@ What is established, with receipts:
    k >= 8, on every dataset.
 3. Batch versus serialized is not a concurrency knob. Concurrency buys 2.3x for
    binary, 1.7x for the learned indexes and only 1.2x for Eytzinger, against a
-   14 to 28x per-lane latency inflation over the same range. The 20M-class
+   26 to 45x per-lane latency inflation over the same range. The 20M-class
    ratios in the paper are dominated by the out-of-order window of the loop
    shape, not by in-flight parallelism the harness creates.
 4. At full N the learned-versus-comparison margin collapses to the machine's own
