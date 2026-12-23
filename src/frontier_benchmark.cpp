@@ -1720,7 +1720,7 @@ int run_perf(const Options& opt) {
     for (const std::string& file : opt.files) {
         const std::string dataset = std::filesystem::path(file).stem().string();
         for (const std::string& idx : split_csv(opt.perf_indexes_csv)) {
-            if (!index_available(idx)) {
+            if (idx != "eytzinger" && !index_available(idx)) {
                 continue;
             }
             for (std::size_t k : opt.perf_ks) {

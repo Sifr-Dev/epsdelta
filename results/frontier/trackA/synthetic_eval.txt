@@ -1,0 +1,13 @@
+  synthetic roof: top1 48/48 = 100.0%   pairwise 261/288 =  90.6%
+trivial 'k=1 winner stays winner' pairwise 246/288 =  85.4%
+non-degenerate binary/eytzinger task k>=2: model 44/44 = 100.0%  trivial 4/44 =   9.1%
+  binary vs rmi          model  21/ 48 =  43.8%   trivial  46/ 48 =  95.8%
+  binary vs eytzinger    model  48/ 48 = 100.0%   trivial   8/ 48 =  16.7%
+  binary vs pgm          model  48/ 48 = 100.0%   trivial  48/ 48 = 100.0%
+  eytzinger vs pgm       model  48/ 48 = 100.0%   trivial  48/ 48 = 100.0%
+  eytzinger vs rmi       model  48/ 48 = 100.0%   trivial  48/ 48 = 100.0%
+  pgm vs rmi             model  48/ 48 = 100.0%   trivial  48/ 48 = 100.0%
+  lognormal   mean|rel|   7.8%  top1 12/12  measured winner per k: ['pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm']
+  noisystep   mean|rel|   8.4%  top1 12/12  measured winner per k: ['pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm']
+  pareto      mean|rel|   7.8%  top1 12/12  measured winner per k: ['pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm']
+  piecewise   mean|rel|   7.8%  top1 12/12  measured winner per k: ['pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm', 'pgm']

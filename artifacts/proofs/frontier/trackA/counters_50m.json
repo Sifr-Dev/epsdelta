@@ -1,0 +1,1228 @@
+{
+ "schema": "epsdelta.frontier.trackA.counters/1",
+ "events": [
+  "cycles:u",
+  "instructions",
+  "l2_cache_misses_from_dc_misses",
+  "ls_dispatch.ld_dispatch",
+  "ls_dmnd_fills_from_sys.mem_io_local"
+ ],
+ "records": [
+  {
+   "dataset": "books",
+   "index": "binary",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 38784263.7,
+     "instructions": 18804506.2,
+     "l2_cache_misses_from_dc_misses": 986722.15,
+     "ls_dispatch.ld_dispatch": 22886841.5,
+     "ls_dmnd_fills_from_sys.mem_io_local": 659913.25
+    },
+    {
+     "cycles:u": 43436455.9,
+     "instructions": 18852677.05,
+     "l2_cache_misses_from_dc_misses": 991015.1,
+     "ls_dispatch.ld_dispatch": 22897518.95,
+     "ls_dmnd_fills_from_sys.mem_io_local": 599923.65
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 41110359.8,
+    "instructions": 18828591.625,
+    "l2_cache_misses_from_dc_misses": 988868.625,
+    "ls_dispatch.ld_dispatch": 22892180.225,
+    "ls_dmnd_fills_from_sys.mem_io_local": 629918.45
+   },
+   "per_query": {
+    "cycles:u": 2055.51799,
+    "instructions": 941.42958125,
+    "l2_cache_misses_from_dc_misses": 49.44343125,
+    "ls_dispatch.ld_dispatch": 1144.60901125,
+    "ls_dmnd_fills_from_sys.mem_io_local": 31.4959225
+   }
+  },
+  {
+   "dataset": "books",
+   "index": "binary",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 18618896.45,
+     "instructions": 14819162.5,
+     "l2_cache_misses_from_dc_misses": 250591.05,
+     "ls_dispatch.ld_dispatch": 13131678.4,
+     "ls_dmnd_fills_from_sys.mem_io_local": 49040.3
+    },
+    {
+     "cycles:u": 19539714.85,
+     "instructions": 14858255.85,
+     "l2_cache_misses_from_dc_misses": 268922.2,
+     "ls_dispatch.ld_dispatch": 13325543.25,
+     "ls_dmnd_fills_from_sys.mem_io_local": 82091.2
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 19079305.65,
+    "instructions": 14838709.175,
+    "l2_cache_misses_from_dc_misses": 259756.625,
+    "ls_dispatch.ld_dispatch": 13228610.825,
+    "ls_dmnd_fills_from_sys.mem_io_local": 65565.75
+   },
+   "per_query": {
+    "cycles:u": 953.9652825,
+    "instructions": 741.9354587500001,
+    "l2_cache_misses_from_dc_misses": 12.98783125,
+    "ls_dispatch.ld_dispatch": 661.4305412499999,
+    "ls_dmnd_fills_from_sys.mem_io_local": 3.2782875
+   }
+  },
+  {
+   "dataset": "books",
+   "index": "eytzinger",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 35835842.35,
+     "instructions": 17934597.95,
+     "l2_cache_misses_from_dc_misses": 748873.45,
+     "ls_dispatch.ld_dispatch": 19115963.25,
+     "ls_dmnd_fills_from_sys.mem_io_local": 520149.95
+    },
+    {
+     "cycles:u": 34306349.45,
+     "instructions": 18004037.85,
+     "l2_cache_misses_from_dc_misses": 739540.05,
+     "ls_dispatch.ld_dispatch": 19019912.1,
+     "ls_dmnd_fills_from_sys.mem_io_local": 495969.4
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 35071095.900000006,
+    "instructions": 17969317.9,
+    "l2_cache_misses_from_dc_misses": 744206.75,
+    "ls_dispatch.ld_dispatch": 19067937.675,
+    "ls_dmnd_fills_from_sys.mem_io_local": 508059.67500000005
+   },
+   "per_query": {
+    "cycles:u": 1753.5547950000002,
+    "instructions": 898.4658949999999,
+    "l2_cache_misses_from_dc_misses": 37.2103375,
+    "ls_dispatch.ld_dispatch": 953.39688375,
+    "ls_dmnd_fills_from_sys.mem_io_local": 25.40298375
+   }
+  },
+  {
+   "dataset": "books",
+   "index": "eytzinger",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 28687020.45,
+     "instructions": 14146074.95,
+     "l2_cache_misses_from_dc_misses": 473648.0,
+     "ls_dispatch.ld_dispatch": 17644782.65,
+     "ls_dmnd_fills_from_sys.mem_io_local": 206288.35
+    },
+    {
+     "cycles:u": 28301193.0,
+     "instructions": 14135407.3,
+     "l2_cache_misses_from_dc_misses": 474572.85,
+     "ls_dispatch.ld_dispatch": 17710684.9,
+     "ls_dmnd_fills_from_sys.mem_io_local": 195793.15
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 28494106.725,
+    "instructions": 14140741.125,
+    "l2_cache_misses_from_dc_misses": 474110.425,
+    "ls_dispatch.ld_dispatch": 17677733.775,
+    "ls_dmnd_fills_from_sys.mem_io_local": 201040.75
+   },
+   "per_query": {
+    "cycles:u": 1424.70533625,
+    "instructions": 707.03705625,
+    "l2_cache_misses_from_dc_misses": 23.70552125,
+    "ls_dispatch.ld_dispatch": 883.88668875,
+    "ls_dmnd_fills_from_sys.mem_io_local": 10.0520375
+   }
+  },
+  {
+   "dataset": "books",
+   "index": "pgm",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 17820458.5,
+     "instructions": 14437932.7,
+     "l2_cache_misses_from_dc_misses": 168493.45,
+     "ls_dispatch.ld_dispatch": 8665687.85,
+     "ls_dmnd_fills_from_sys.mem_io_local": 50164.6
+    },
+    {
+     "cycles:u": 19561143.1,
+     "instructions": 14499218.4,
+     "l2_cache_misses_from_dc_misses": 161636.65,
+     "ls_dispatch.ld_dispatch": 8552829.85,
+     "ls_dmnd_fills_from_sys.mem_io_local": 49355.5
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 18690800.8,
+    "instructions": 14468575.55,
+    "l2_cache_misses_from_dc_misses": 165065.05,
+    "ls_dispatch.ld_dispatch": 8609258.85,
+    "ls_dmnd_fills_from_sys.mem_io_local": 49760.05
+   },
+   "per_query": {
+    "cycles:u": 934.5400400000001,
+    "instructions": 723.4287775,
+    "l2_cache_misses_from_dc_misses": 8.253252499999999,
+    "ls_dispatch.ld_dispatch": 430.4629425,
+    "ls_dmnd_fills_from_sys.mem_io_local": 2.4880025000000003
+   }
+  },
+  {
+   "dataset": "books",
+   "index": "pgm",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 11510007.9,
+     "instructions": 12765226.15,
+     "l2_cache_misses_from_dc_misses": 52593.6,
+     "ls_dispatch.ld_dispatch": 6636583.0,
+     "ls_dmnd_fills_from_sys.mem_io_local": 15113.45
+    },
+    {
+     "cycles:u": 16769989.25,
+     "instructions": 12818391.0,
+     "l2_cache_misses_from_dc_misses": 81944.2,
+     "ls_dispatch.ld_dispatch": 6949484.65,
+     "ls_dmnd_fills_from_sys.mem_io_local": 23054.0
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 14139998.575,
+    "instructions": 12791808.575,
+    "l2_cache_misses_from_dc_misses": 67268.9,
+    "ls_dispatch.ld_dispatch": 6793033.825,
+    "ls_dmnd_fills_from_sys.mem_io_local": 19083.725
+   },
+   "per_query": {
+    "cycles:u": 706.99992875,
+    "instructions": 639.59042875,
+    "l2_cache_misses_from_dc_misses": 3.3634449999999996,
+    "ls_dispatch.ld_dispatch": 339.65169125,
+    "ls_dmnd_fills_from_sys.mem_io_local": 0.9541862499999999
+   }
+  },
+  {
+   "dataset": "books",
+   "index": "rmi",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 31314269.3,
+     "instructions": 23498272.25,
+     "l2_cache_misses_from_dc_misses": 158907.5,
+     "ls_dispatch.ld_dispatch": 15472359.0,
+     "ls_dmnd_fills_from_sys.mem_io_local": 65422.75
+    },
+    {
+     "cycles:u": 27559197.9,
+     "instructions": 23759284.6,
+     "l2_cache_misses_from_dc_misses": 174801.8,
+     "ls_dispatch.ld_dispatch": 15662708.7,
+     "ls_dmnd_fills_from_sys.mem_io_local": 67765.45
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 29436733.6,
+    "instructions": 23628778.425,
+    "l2_cache_misses_from_dc_misses": 166854.65,
+    "ls_dispatch.ld_dispatch": 15567533.85,
+    "ls_dmnd_fills_from_sys.mem_io_local": 66594.1
+   },
+   "per_query": {
+    "cycles:u": 1471.8366800000001,
+    "instructions": 1181.43892125,
+    "l2_cache_misses_from_dc_misses": 8.3427325,
+    "ls_dispatch.ld_dispatch": 778.3766925,
+    "ls_dmnd_fills_from_sys.mem_io_local": 3.329705
+   }
+  },
+  {
+   "dataset": "books",
+   "index": "rmi",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 20114545.05,
+     "instructions": 21100088.1,
+     "l2_cache_misses_from_dc_misses": 92961.55,
+     "ls_dispatch.ld_dispatch": 13646394.1,
+     "ls_dmnd_fills_from_sys.mem_io_local": 68200.7
+    },
+    {
+     "cycles:u": 14568081.35,
+     "instructions": 20851649.65,
+     "l2_cache_misses_from_dc_misses": 65413.25,
+     "ls_dispatch.ld_dispatch": 13486152.15,
+     "ls_dmnd_fills_from_sys.mem_io_local": 34699.8
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 17341313.2,
+    "instructions": 20975868.875,
+    "l2_cache_misses_from_dc_misses": 79187.4,
+    "ls_dispatch.ld_dispatch": 13566273.125,
+    "ls_dmnd_fills_from_sys.mem_io_local": 51450.25
+   },
+   "per_query": {
+    "cycles:u": 867.06566,
+    "instructions": 1048.79344375,
+    "l2_cache_misses_from_dc_misses": 3.95937,
+    "ls_dispatch.ld_dispatch": 678.31365625,
+    "ls_dmnd_fills_from_sys.mem_io_local": 2.5725125
+   }
+  },
+  {
+   "dataset": "fb",
+   "index": "binary",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 41111739.85,
+     "instructions": 18898843.85,
+     "l2_cache_misses_from_dc_misses": 989828.0,
+     "ls_dispatch.ld_dispatch": 22860697.7,
+     "ls_dmnd_fills_from_sys.mem_io_local": 620688.25
+    },
+    {
+     "cycles:u": 46851228.6,
+     "instructions": 18812800.5,
+     "l2_cache_misses_from_dc_misses": 993670.7,
+     "ls_dispatch.ld_dispatch": 22879772.1,
+     "ls_dmnd_fills_from_sys.mem_io_local": 635645.7
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 43981484.225,
+    "instructions": 18855822.175,
+    "l2_cache_misses_from_dc_misses": 991749.35,
+    "ls_dispatch.ld_dispatch": 22870234.9,
+    "ls_dmnd_fills_from_sys.mem_io_local": 628166.975
+   },
+   "per_query": {
+    "cycles:u": 2199.07421125,
+    "instructions": 942.79110875,
+    "l2_cache_misses_from_dc_misses": 49.587467499999995,
+    "ls_dispatch.ld_dispatch": 1143.511745,
+    "ls_dmnd_fills_from_sys.mem_io_local": 31.40834875
+   }
+  },
+  {
+   "dataset": "fb",
+   "index": "binary",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 26094083.25,
+     "instructions": 14878882.45,
+     "l2_cache_misses_from_dc_misses": 278907.8,
+     "ls_dispatch.ld_dispatch": 13381620.8,
+     "ls_dmnd_fills_from_sys.mem_io_local": 173659.8
+    },
+    {
+     "cycles:u": 11400129.85,
+     "instructions": 14943474.75,
+     "l2_cache_misses_from_dc_misses": 252651.1,
+     "ls_dispatch.ld_dispatch": 13197811.15,
+     "ls_dmnd_fills_from_sys.mem_io_local": 67801.4
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 18747106.55,
+    "instructions": 14911178.6,
+    "l2_cache_misses_from_dc_misses": 265779.45,
+    "ls_dispatch.ld_dispatch": 13289715.975000001,
+    "ls_dmnd_fills_from_sys.mem_io_local": 120730.59999999999
+   },
+   "per_query": {
+    "cycles:u": 937.3553275,
+    "instructions": 745.55893,
+    "l2_cache_misses_from_dc_misses": 13.2889725,
+    "ls_dispatch.ld_dispatch": 664.4857987500001,
+    "ls_dmnd_fills_from_sys.mem_io_local": 6.03653
+   }
+  },
+  {
+   "dataset": "fb",
+   "index": "eytzinger",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 60357639.55,
+     "instructions": 17893068.45,
+     "l2_cache_misses_from_dc_misses": 695442.0,
+     "ls_dispatch.ld_dispatch": 16287458.35,
+     "ls_dmnd_fills_from_sys.mem_io_local": 441906.9
+    },
+    {
+     "cycles:u": 3751504.15,
+     "instructions": 18288383.25,
+     "l2_cache_misses_from_dc_misses": 721559.85,
+     "ls_dispatch.ld_dispatch": 19481547.55,
+     "ls_dmnd_fills_from_sys.mem_io_local": 495562.8
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 32054571.849999998,
+    "instructions": 18090725.85,
+    "l2_cache_misses_from_dc_misses": 708500.925,
+    "ls_dispatch.ld_dispatch": 17884502.95,
+    "ls_dmnd_fills_from_sys.mem_io_local": 468734.85
+   },
+   "per_query": {
+    "cycles:u": 1602.7285924999999,
+    "instructions": 904.5362925000001,
+    "l2_cache_misses_from_dc_misses": 35.42504625,
+    "ls_dispatch.ld_dispatch": 894.2251474999999,
+    "ls_dmnd_fills_from_sys.mem_io_local": 23.436742499999998
+   }
+  },
+  {
+   "dataset": "fb",
+   "index": "eytzinger",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 30384192.1,
+     "instructions": 14150767.95,
+     "l2_cache_misses_from_dc_misses": 474104.1,
+     "ls_dispatch.ld_dispatch": 17348337.15,
+     "ls_dmnd_fills_from_sys.mem_io_local": 266249.2
+    },
+    {
+     "cycles:u": 40501178.15,
+     "instructions": 14175256.2,
+     "l2_cache_misses_from_dc_misses": 497016.7,
+     "ls_dispatch.ld_dispatch": 17358662.6,
+     "ls_dmnd_fills_from_sys.mem_io_local": 350299.0
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 35442685.125,
+    "instructions": 14163012.075,
+    "l2_cache_misses_from_dc_misses": 485560.4,
+    "ls_dispatch.ld_dispatch": 17353499.875,
+    "ls_dmnd_fills_from_sys.mem_io_local": 308274.1
+   },
+   "per_query": {
+    "cycles:u": 1772.13425625,
+    "instructions": 708.15060375,
+    "l2_cache_misses_from_dc_misses": 24.27802,
+    "ls_dispatch.ld_dispatch": 867.67499375,
+    "ls_dmnd_fills_from_sys.mem_io_local": 15.413704999999998
+   }
+  },
+  {
+   "dataset": "fb",
+   "index": "pgm",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 22840746.2,
+     "instructions": 15617641.1,
+     "l2_cache_misses_from_dc_misses": 235580.55,
+     "ls_dispatch.ld_dispatch": 11145126.65,
+     "ls_dmnd_fills_from_sys.mem_io_local": 129797.2
+    },
+    {
+     "cycles:u": 28794959.2,
+     "instructions": 15467847.05,
+     "l2_cache_misses_from_dc_misses": 191000.25,
+     "ls_dispatch.ld_dispatch": 10875465.35,
+     "ls_dmnd_fills_from_sys.mem_io_local": 115268.45
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 25817852.7,
+    "instructions": 15542744.075,
+    "l2_cache_misses_from_dc_misses": 213290.4,
+    "ls_dispatch.ld_dispatch": 11010296.0,
+    "ls_dmnd_fills_from_sys.mem_io_local": 122532.825
+   },
+   "per_query": {
+    "cycles:u": 1290.892635,
+    "instructions": 777.1372037499999,
+    "l2_cache_misses_from_dc_misses": 10.66452,
+    "ls_dispatch.ld_dispatch": 550.5148,
+    "ls_dmnd_fills_from_sys.mem_io_local": 6.12664125
+   }
+  },
+  {
+   "dataset": "fb",
+   "index": "pgm",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 9040716.95,
+     "instructions": 13880597.85,
+     "l2_cache_misses_from_dc_misses": 123468.2,
+     "ls_dispatch.ld_dispatch": 7880285.95,
+     "ls_dmnd_fills_from_sys.mem_io_local": -1805.65
+    },
+    {
+     "cycles:u": 16395972.65,
+     "instructions": 13737017.3,
+     "l2_cache_misses_from_dc_misses": 136850.95,
+     "ls_dispatch.ld_dispatch": 7906885.3,
+     "ls_dmnd_fills_from_sys.mem_io_local": 13591.2
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 12718344.8,
+    "instructions": 13808807.575,
+    "l2_cache_misses_from_dc_misses": 130159.57500000001,
+    "ls_dispatch.ld_dispatch": 7893585.625,
+    "ls_dmnd_fills_from_sys.mem_io_local": 5892.775000000001
+   },
+   "per_query": {
+    "cycles:u": 635.91724,
+    "instructions": 690.4403787499999,
+    "l2_cache_misses_from_dc_misses": 6.50797875,
+    "ls_dispatch.ld_dispatch": 394.67928125,
+    "ls_dmnd_fills_from_sys.mem_io_local": 0.29463875
+   }
+  },
+  {
+   "dataset": "fb",
+   "index": "rmi",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 40497347.55,
+     "instructions": 29207051.95,
+     "l2_cache_misses_from_dc_misses": 446470.5,
+     "ls_dispatch.ld_dispatch": 24136623.05,
+     "ls_dmnd_fills_from_sys.mem_io_local": 362071.5
+    },
+    {
+     "cycles:u": 47072152.8,
+     "instructions": 29185725.35,
+     "l2_cache_misses_from_dc_misses": 442829.65,
+     "ls_dispatch.ld_dispatch": 24175542.45,
+     "ls_dmnd_fills_from_sys.mem_io_local": 324364.05
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 43784750.175,
+    "instructions": 29196388.65,
+    "l2_cache_misses_from_dc_misses": 444650.075,
+    "ls_dispatch.ld_dispatch": 24156082.75,
+    "ls_dmnd_fills_from_sys.mem_io_local": 343217.775
+   },
+   "per_query": {
+    "cycles:u": 2189.23750875,
+    "instructions": 1459.8194325,
+    "l2_cache_misses_from_dc_misses": 22.23250375,
+    "ls_dispatch.ld_dispatch": 1207.8041375,
+    "ls_dmnd_fills_from_sys.mem_io_local": 17.16088875
+   }
+  },
+  {
+   "dataset": "fb",
+   "index": "rmi",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 25562800.0,
+     "instructions": 25710765.5,
+     "l2_cache_misses_from_dc_misses": 194165.1,
+     "ls_dispatch.ld_dispatch": 18207232.65,
+     "ls_dmnd_fills_from_sys.mem_io_local": 71164.35
+    },
+    {
+     "cycles:u": 26070262.25,
+     "instructions": 25645018.85,
+     "l2_cache_misses_from_dc_misses": 196676.3,
+     "ls_dispatch.ld_dispatch": 18177437.25,
+     "ls_dmnd_fills_from_sys.mem_io_local": 83053.95
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 25816531.125,
+    "instructions": 25677892.175,
+    "l2_cache_misses_from_dc_misses": 195420.7,
+    "ls_dispatch.ld_dispatch": 18192334.95,
+    "ls_dmnd_fills_from_sys.mem_io_local": 77109.15
+   },
+   "per_query": {
+    "cycles:u": 1290.82655625,
+    "instructions": 1283.89460875,
+    "l2_cache_misses_from_dc_misses": 9.771035000000001,
+    "ls_dispatch.ld_dispatch": 909.6167475,
+    "ls_dmnd_fills_from_sys.mem_io_local": 3.8554574999999995
+   }
+  },
+  {
+   "dataset": "osm_cellids",
+   "index": "binary",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 46317841.65,
+     "instructions": 18821369.75,
+     "l2_cache_misses_from_dc_misses": 989494.35,
+     "ls_dispatch.ld_dispatch": 22822178.7,
+     "ls_dmnd_fills_from_sys.mem_io_local": 616655.4
+    },
+    {
+     "cycles:u": 44345931.2,
+     "instructions": 18819761.8,
+     "l2_cache_misses_from_dc_misses": 999084.2,
+     "ls_dispatch.ld_dispatch": 22743453.15,
+     "ls_dmnd_fills_from_sys.mem_io_local": 620945.95
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 45331886.425,
+    "instructions": 18820565.775,
+    "l2_cache_misses_from_dc_misses": 994289.2749999999,
+    "ls_dispatch.ld_dispatch": 22782815.924999997,
+    "ls_dmnd_fills_from_sys.mem_io_local": 618800.675
+   },
+   "per_query": {
+    "cycles:u": 2266.5943212499997,
+    "instructions": 941.0282887499999,
+    "l2_cache_misses_from_dc_misses": 49.71446374999999,
+    "ls_dispatch.ld_dispatch": 1139.1407962499998,
+    "ls_dmnd_fills_from_sys.mem_io_local": 30.94003375
+   }
+  },
+  {
+   "dataset": "osm_cellids",
+   "index": "binary",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 21690050.25,
+     "instructions": 14888441.55,
+     "l2_cache_misses_from_dc_misses": 249706.7,
+     "ls_dispatch.ld_dispatch": 13227422.1,
+     "ls_dmnd_fills_from_sys.mem_io_local": 29663.45
+    },
+    {
+     "cycles:u": 19118942.95,
+     "instructions": 14876154.15,
+     "l2_cache_misses_from_dc_misses": 254211.1,
+     "ls_dispatch.ld_dispatch": 13217205.1,
+     "ls_dmnd_fills_from_sys.mem_io_local": 57855.95
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 20404496.6,
+    "instructions": 14882297.850000001,
+    "l2_cache_misses_from_dc_misses": 251958.90000000002,
+    "ls_dispatch.ld_dispatch": 13222313.6,
+    "ls_dmnd_fills_from_sys.mem_io_local": 43759.7
+   },
+   "per_query": {
+    "cycles:u": 1020.2248300000001,
+    "instructions": 744.1148925000001,
+    "l2_cache_misses_from_dc_misses": 12.597945000000001,
+    "ls_dispatch.ld_dispatch": 661.11568,
+    "ls_dmnd_fills_from_sys.mem_io_local": 2.187985
+   }
+  },
+  {
+   "dataset": "osm_cellids",
+   "index": "eytzinger",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 35631297.8,
+     "instructions": 17981024.6,
+     "l2_cache_misses_from_dc_misses": 733244.2,
+     "ls_dispatch.ld_dispatch": 19006305.35,
+     "ls_dmnd_fills_from_sys.mem_io_local": 467403.9
+    },
+    {
+     "cycles:u": 34113131.4,
+     "instructions": 17966629.95,
+     "l2_cache_misses_from_dc_misses": 732426.0,
+     "ls_dispatch.ld_dispatch": 18969378.55,
+     "ls_dmnd_fills_from_sys.mem_io_local": 462805.75
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 34872214.599999994,
+    "instructions": 17973827.275,
+    "l2_cache_misses_from_dc_misses": 732835.1,
+    "ls_dispatch.ld_dispatch": 18987841.950000003,
+    "ls_dmnd_fills_from_sys.mem_io_local": 465104.825
+   },
+   "per_query": {
+    "cycles:u": 1743.6107299999996,
+    "instructions": 898.6913637499999,
+    "l2_cache_misses_from_dc_misses": 36.641754999999996,
+    "ls_dispatch.ld_dispatch": 949.3920975000002,
+    "ls_dmnd_fills_from_sys.mem_io_local": 23.25524125
+   }
+  },
+  {
+   "dataset": "osm_cellids",
+   "index": "eytzinger",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 29100990.15,
+     "instructions": 14158765.3,
+     "l2_cache_misses_from_dc_misses": 468976.15,
+     "ls_dispatch.ld_dispatch": 17596458.0,
+     "ls_dmnd_fills_from_sys.mem_io_local": 246152.75
+    },
+    {
+     "cycles:u": 28812872.05,
+     "instructions": 14144699.4,
+     "l2_cache_misses_from_dc_misses": 477036.8,
+     "ls_dispatch.ld_dispatch": 17480471.1,
+     "ls_dmnd_fills_from_sys.mem_io_local": 231218.25
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 28956931.1,
+    "instructions": 14151732.350000001,
+    "l2_cache_misses_from_dc_misses": 473006.475,
+    "ls_dispatch.ld_dispatch": 17538464.55,
+    "ls_dmnd_fills_from_sys.mem_io_local": 238685.5
+   },
+   "per_query": {
+    "cycles:u": 1447.846555,
+    "instructions": 707.5866175000001,
+    "l2_cache_misses_from_dc_misses": 23.65032375,
+    "ls_dispatch.ld_dispatch": 876.9232275,
+    "ls_dmnd_fills_from_sys.mem_io_local": 11.934275
+   }
+  },
+  {
+   "dataset": "osm_cellids",
+   "index": "pgm",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 28302183.15,
+     "instructions": 16594049.25,
+     "l2_cache_misses_from_dc_misses": 247009.55,
+     "ls_dispatch.ld_dispatch": 11891075.9,
+     "ls_dmnd_fills_from_sys.mem_io_local": 102795.9
+    },
+    {
+     "cycles:u": 24124220.3,
+     "instructions": 16521030.35,
+     "l2_cache_misses_from_dc_misses": 239931.6,
+     "ls_dispatch.ld_dispatch": 10904983.9,
+     "ls_dmnd_fills_from_sys.mem_io_local": 96991.9
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 26213201.725,
+    "instructions": 16557539.8,
+    "l2_cache_misses_from_dc_misses": 243470.575,
+    "ls_dispatch.ld_dispatch": 11398029.9,
+    "ls_dmnd_fills_from_sys.mem_io_local": 99893.9
+   },
+   "per_query": {
+    "cycles:u": 1310.6600862500002,
+    "instructions": 827.8769900000001,
+    "l2_cache_misses_from_dc_misses": 12.173528750000001,
+    "ls_dispatch.ld_dispatch": 569.9014950000001,
+    "ls_dmnd_fills_from_sys.mem_io_local": 4.994695
+   }
+  },
+  {
+   "dataset": "osm_cellids",
+   "index": "pgm",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 16200880.5,
+     "instructions": 14834648.7,
+     "l2_cache_misses_from_dc_misses": 137965.6,
+     "ls_dispatch.ld_dispatch": 8590400.65,
+     "ls_dmnd_fills_from_sys.mem_io_local": 2870.2
+    },
+    {
+     "cycles:u": 17766448.95,
+     "instructions": 14813230.6,
+     "l2_cache_misses_from_dc_misses": 142534.45,
+     "ls_dispatch.ld_dispatch": 8841341.65,
+     "ls_dmnd_fills_from_sys.mem_io_local": 18407.45
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 16983664.725,
+    "instructions": 14823939.649999999,
+    "l2_cache_misses_from_dc_misses": 140250.02500000002,
+    "ls_dispatch.ld_dispatch": 8715871.15,
+    "ls_dmnd_fills_from_sys.mem_io_local": 10638.825
+   },
+   "per_query": {
+    "cycles:u": 849.18323625,
+    "instructions": 741.1969824999999,
+    "l2_cache_misses_from_dc_misses": 7.0125012500000015,
+    "ls_dispatch.ld_dispatch": 435.7935575,
+    "ls_dmnd_fills_from_sys.mem_io_local": 0.53194125
+   }
+  },
+  {
+   "dataset": "osm_cellids",
+   "index": "rmi",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 52424015.75,
+     "instructions": 30656493.35,
+     "l2_cache_misses_from_dc_misses": 544155.35,
+     "ls_dispatch.ld_dispatch": 26206751.65,
+     "ls_dmnd_fills_from_sys.mem_io_local": 432418.45
+    },
+    {
+     "cycles:u": 53942032.0,
+     "instructions": 30619799.15,
+     "l2_cache_misses_from_dc_misses": 548463.5,
+     "ls_dispatch.ld_dispatch": 26245850.1,
+     "ls_dmnd_fills_from_sys.mem_io_local": 441261.8
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 53183023.875,
+    "instructions": 30638146.25,
+    "l2_cache_misses_from_dc_misses": 546309.425,
+    "ls_dispatch.ld_dispatch": 26226300.875,
+    "ls_dmnd_fills_from_sys.mem_io_local": 436840.125
+   },
+   "per_query": {
+    "cycles:u": 2659.15119375,
+    "instructions": 1531.9073125,
+    "l2_cache_misses_from_dc_misses": 27.31547125,
+    "ls_dispatch.ld_dispatch": 1311.31504375,
+    "ls_dmnd_fills_from_sys.mem_io_local": 21.84200625
+   }
+  },
+  {
+   "dataset": "osm_cellids",
+   "index": "rmi",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 28370227.95,
+     "instructions": 26990415.25,
+     "l2_cache_misses_from_dc_misses": 218275.05,
+     "ls_dispatch.ld_dispatch": 19678422.45,
+     "ls_dmnd_fills_from_sys.mem_io_local": 97367.15
+    },
+    {
+     "cycles:u": 29587242.45,
+     "instructions": 27037661.8,
+     "l2_cache_misses_from_dc_misses": 215925.9,
+     "ls_dispatch.ld_dispatch": 19900675.7,
+     "ls_dmnd_fills_from_sys.mem_io_local": 113157.4
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 28978735.2,
+    "instructions": 27014038.525,
+    "l2_cache_misses_from_dc_misses": 217100.47499999998,
+    "ls_dispatch.ld_dispatch": 19789549.075,
+    "ls_dmnd_fills_from_sys.mem_io_local": 105262.275
+   },
+   "per_query": {
+    "cycles:u": 1448.93676,
+    "instructions": 1350.7019262499998,
+    "l2_cache_misses_from_dc_misses": 10.855023749999999,
+    "ls_dispatch.ld_dispatch": 989.47745375,
+    "ls_dmnd_fills_from_sys.mem_io_local": 5.26311375
+   }
+  },
+  {
+   "dataset": "wiki_ts",
+   "index": "binary",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 41941540.8,
+     "instructions": 18398743.45,
+     "l2_cache_misses_from_dc_misses": 935130.3,
+     "ls_dispatch.ld_dispatch": 22177111.8,
+     "ls_dmnd_fills_from_sys.mem_io_local": 540593.5
+    },
+    {
+     "cycles:u": 42440066.25,
+     "instructions": 18435919.95,
+     "l2_cache_misses_from_dc_misses": 945028.2,
+     "ls_dispatch.ld_dispatch": 22210108.3,
+     "ls_dmnd_fills_from_sys.mem_io_local": 559712.8
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 42190803.525,
+    "instructions": 18417331.7,
+    "l2_cache_misses_from_dc_misses": 940079.25,
+    "ls_dispatch.ld_dispatch": 22193610.05,
+    "ls_dmnd_fills_from_sys.mem_io_local": 550153.15
+   },
+   "per_query": {
+    "cycles:u": 2109.54017625,
+    "instructions": 920.866585,
+    "l2_cache_misses_from_dc_misses": 47.0039625,
+    "ls_dispatch.ld_dispatch": 1109.6805025,
+    "ls_dmnd_fills_from_sys.mem_io_local": 27.5076575
+   }
+  },
+  {
+   "dataset": "wiki_ts",
+   "index": "binary",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 30744725.1,
+     "instructions": 14588584.3,
+     "l2_cache_misses_from_dc_misses": 260167.1,
+     "ls_dispatch.ld_dispatch": 12580211.95,
+     "ls_dmnd_fills_from_sys.mem_io_local": 188652.3
+    },
+    {
+     "cycles:u": 21926984.0,
+     "instructions": 14594473.1,
+     "l2_cache_misses_from_dc_misses": 240778.15,
+     "ls_dispatch.ld_dispatch": 13170476.05,
+     "ls_dmnd_fills_from_sys.mem_io_local": 94957.55
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 26335854.55,
+    "instructions": 14591528.7,
+    "l2_cache_misses_from_dc_misses": 250472.625,
+    "ls_dispatch.ld_dispatch": 12875344.0,
+    "ls_dmnd_fills_from_sys.mem_io_local": 141804.925
+   },
+   "per_query": {
+    "cycles:u": 1316.7927275,
+    "instructions": 729.576435,
+    "l2_cache_misses_from_dc_misses": 12.52363125,
+    "ls_dispatch.ld_dispatch": 643.7672,
+    "ls_dmnd_fills_from_sys.mem_io_local": 7.09024625
+   }
+  },
+  {
+   "dataset": "wiki_ts",
+   "index": "eytzinger",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 34562647.25,
+     "instructions": 17679758.9,
+     "l2_cache_misses_from_dc_misses": 676189.9,
+     "ls_dispatch.ld_dispatch": 18031091.0,
+     "ls_dmnd_fills_from_sys.mem_io_local": 440859.95
+    },
+    {
+     "cycles:u": 34562155.9,
+     "instructions": 17576567.15,
+     "l2_cache_misses_from_dc_misses": 690766.1,
+     "ls_dispatch.ld_dispatch": 18456649.15,
+     "ls_dmnd_fills_from_sys.mem_io_local": 449226.1
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 34562401.575,
+    "instructions": 17628163.025,
+    "l2_cache_misses_from_dc_misses": 683478.0,
+    "ls_dispatch.ld_dispatch": 18243870.075,
+    "ls_dmnd_fills_from_sys.mem_io_local": 445043.025
+   },
+   "per_query": {
+    "cycles:u": 1728.1200787500002,
+    "instructions": 881.40815125,
+    "l2_cache_misses_from_dc_misses": 34.1739,
+    "ls_dispatch.ld_dispatch": 912.19350375,
+    "ls_dmnd_fills_from_sys.mem_io_local": 22.25215125
+   }
+  },
+  {
+   "dataset": "wiki_ts",
+   "index": "eytzinger",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 32169897.0,
+     "instructions": 13770983.25,
+     "l2_cache_misses_from_dc_misses": 449309.15,
+     "ls_dispatch.ld_dispatch": 16730368.85,
+     "ls_dmnd_fills_from_sys.mem_io_local": 229333.85
+    },
+    {
+     "cycles:u": 33015722.35,
+     "instructions": 13851885.35,
+     "l2_cache_misses_from_dc_misses": 448974.4,
+     "ls_dispatch.ld_dispatch": 16662587.05,
+     "ls_dmnd_fills_from_sys.mem_io_local": 258952.2
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 32592809.675,
+    "instructions": 13811434.3,
+    "l2_cache_misses_from_dc_misses": 449141.775,
+    "ls_dispatch.ld_dispatch": 16696477.95,
+    "ls_dmnd_fills_from_sys.mem_io_local": 244143.02500000002
+   },
+   "per_query": {
+    "cycles:u": 1629.64048375,
+    "instructions": 690.571715,
+    "l2_cache_misses_from_dc_misses": 22.45708875,
+    "ls_dispatch.ld_dispatch": 834.8238974999999,
+    "ls_dmnd_fills_from_sys.mem_io_local": 12.20715125
+   }
+  },
+  {
+   "dataset": "wiki_ts",
+   "index": "pgm",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 5835630.2,
+     "instructions": 15470480.25,
+     "l2_cache_misses_from_dc_misses": 179473.15,
+     "ls_dispatch.ld_dispatch": 10007813.5,
+     "ls_dmnd_fills_from_sys.mem_io_local": 68399.75
+    },
+    {
+     "cycles:u": 19825415.05,
+     "instructions": 15404727.95,
+     "l2_cache_misses_from_dc_misses": 199701.35,
+     "ls_dispatch.ld_dispatch": 10497502.9,
+     "ls_dmnd_fills_from_sys.mem_io_local": 113115.75
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 12830522.625,
+    "instructions": 15437604.1,
+    "l2_cache_misses_from_dc_misses": 189587.25,
+    "ls_dispatch.ld_dispatch": 10252658.2,
+    "ls_dmnd_fills_from_sys.mem_io_local": 90757.75
+   },
+   "per_query": {
+    "cycles:u": 641.52613125,
+    "instructions": 771.8802049999999,
+    "l2_cache_misses_from_dc_misses": 9.4793625,
+    "ls_dispatch.ld_dispatch": 512.6329099999999,
+    "ls_dmnd_fills_from_sys.mem_io_local": 4.5378875
+   }
+  },
+  {
+   "dataset": "wiki_ts",
+   "index": "pgm",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 14768513.75,
+     "instructions": 13621625.0,
+     "l2_cache_misses_from_dc_misses": 85257.8,
+     "ls_dispatch.ld_dispatch": 7987799.3,
+     "ls_dmnd_fills_from_sys.mem_io_local": 42213.55
+    },
+    {
+     "cycles:u": 16737121.5,
+     "instructions": 13676596.05,
+     "l2_cache_misses_from_dc_misses": 101336.9,
+     "ls_dispatch.ld_dispatch": 7496607.75,
+     "ls_dmnd_fills_from_sys.mem_io_local": 65954.05
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 15752817.625,
+    "instructions": 13649110.525,
+    "l2_cache_misses_from_dc_misses": 93297.35,
+    "ls_dispatch.ld_dispatch": 7742203.525,
+    "ls_dmnd_fills_from_sys.mem_io_local": 54083.8
+   },
+   "per_query": {
+    "cycles:u": 787.64088125,
+    "instructions": 682.45552625,
+    "l2_cache_misses_from_dc_misses": 4.664867500000001,
+    "ls_dispatch.ld_dispatch": 387.11017625,
+    "ls_dmnd_fills_from_sys.mem_io_local": 2.70419
+   }
+  },
+  {
+   "dataset": "wiki_ts",
+   "index": "rmi",
+   "k": 1,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 56832104.05,
+     "instructions": 27490470.8,
+     "l2_cache_misses_from_dc_misses": 364112.65,
+     "ls_dispatch.ld_dispatch": 21670913.2,
+     "ls_dmnd_fills_from_sys.mem_io_local": 310607.5
+    },
+    {
+     "cycles:u": 37580755.95,
+     "instructions": 27473170.55,
+     "l2_cache_misses_from_dc_misses": 359594.05,
+     "ls_dispatch.ld_dispatch": 22111359.25,
+     "ls_dmnd_fills_from_sys.mem_io_local": 291002.1
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 47206430.0,
+    "instructions": 27481820.675,
+    "l2_cache_misses_from_dc_misses": 361853.35,
+    "ls_dispatch.ld_dispatch": 21891136.225,
+    "ls_dmnd_fills_from_sys.mem_io_local": 300804.8
+   },
+   "per_query": {
+    "cycles:u": 2360.3215,
+    "instructions": 1374.09103375,
+    "l2_cache_misses_from_dc_misses": 18.092667499999997,
+    "ls_dispatch.ld_dispatch": 1094.55681125,
+    "ls_dmnd_fills_from_sys.mem_io_local": 15.040239999999999
+   }
+  },
+  {
+   "dataset": "wiki_ts",
+   "index": "rmi",
+   "k": 32,
+   "iters": 20,
+   "n": 50000000,
+   "queries": 20000,
+   "pairs": [
+    {
+     "cycles:u": 44520890.25,
+     "instructions": 24263508.2,
+     "l2_cache_misses_from_dc_misses": 173739.85,
+     "ls_dispatch.ld_dispatch": 16388781.75,
+     "ls_dmnd_fills_from_sys.mem_io_local": 142322.75
+    },
+    {
+     "cycles:u": 23786633.6,
+     "instructions": 24256822.5,
+     "l2_cache_misses_from_dc_misses": 169446.5,
+     "ls_dispatch.ld_dispatch": 17375184.85,
+     "ls_dmnd_fills_from_sys.mem_io_local": 112999.55
+    }
+   ],
+   "per_iter": {
+    "cycles:u": 34153761.925,
+    "instructions": 24260165.35,
+    "l2_cache_misses_from_dc_misses": 171593.175,
+    "ls_dispatch.ld_dispatch": 16881983.3,
+    "ls_dmnd_fills_from_sys.mem_io_local": 127661.15
+   },
+   "per_query": {
+    "cycles:u": 1707.68809625,
+    "instructions": 1213.0082675,
+    "l2_cache_misses_from_dc_misses": 8.57965875,
+    "ls_dispatch.ld_dispatch": 844.0991650000001,
+    "ls_dmnd_fills_from_sys.mem_io_local": 6.3830575
+   }
+  }
+ ]
+}
