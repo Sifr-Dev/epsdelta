@@ -1393,7 +1393,19 @@ int run_sweep(const Options& opt) {
         // inside one window.
         double null_for_rep = 0.0;
         for (std::size_t rep = 0; rep < opt.reps; ++rep) {
+            // Alternate the index order every repetition so a paired
+            // binary-versus-RMI delta comes from adjacent samples and a
+            // first-mover advantage cannot bias it: rep 0 measures
+            // binary then rmi, rep 1 measures rmi then binary, and so on.
+            std::vector<const BuiltIndex*> rep_order;
             for (const BuiltIndex& b : built) {
+                rep_order.push_back(&b);
+            }
+            if (rep % 2 == 1) {
+                std::reverse(rep_order.begin(), rep_order.end());
+            }
+            for (const BuiltIndex* bp : rep_order) {
+                const BuiltIndex& b = *bp;
                 for (const QueryKind& qk : kinds) {
                     for (std::size_t k : opt.ks) {
                         for (Shape sh : opt.shapes) {

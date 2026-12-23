@@ -1,0 +1,10 @@
+{"schema": "epsdelta.frontier.cause.window/1", "window": "close_rmi_b16384_fb_nfull",
+ "git_sha": "7ee555754672d0dc0c86aa9a1c5e8753dce0463a", "git_branch": "frontier/close",
+ "start": "2026-12-23T03:50:22Z", "end": "2026-12-23T03:53:21Z", "rc": 143, "pinned_cpu": 2,
+ "governor_before": "performance", "governor_during": "performance",
+ "epp_before": "performance", "epp_during": "performance",
+ "thp_before": "[always] madvise never", "thp_during": "[always] madvise never",
+ "loadavg_before": "3.17 3.78 4.14", "loadavg_after": "4.23 3.88 4.10",
+ "freq_khz_before": 4256020, "freq_khz_after": 4441154,
+ "smt_sibling_cpu": 3, "smt_sibling_before": "3805710 3694350", "smt_sibling_after": "3823175 3711051",
+ "log": "close_rmi_b16384_fb_nfull.log"}

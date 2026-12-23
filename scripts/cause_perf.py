@@ -57,6 +57,19 @@ GROUPS_NARROW = {
             "ls_l1_d_tlb_miss.tlb_reload_2m_l2_miss"],
 }
 
+# Close-out groups: the eight events the W8 brief names, split into two groups
+# of four because a fifth event in an AMD group silently zeroes the group.
+# "dram" carries the three fill counters plus the L2 read-block counter,
+# "core4" carries cycles, retired instructions, mispredicts and L1 DTLB misses.
+GROUPS_CLOSE = {
+    "dram": ["ls_dmnd_fills_from_sys.mem_io_local",
+             "ls_dmnd_fills_from_sys.ext_cache_local",
+             "l2_cache_misses_from_dc_misses",
+             "l2_cache_req_stat.ls_rd_blk_c"],
+    "core4": ["cycles:u", "instructions", "ex_ret_brn_misp",
+              "ls_l1_d_tlb_miss.all"],
+}
+
 PAGE_WALK_EVENTS = ("ls_l1_d_tlb_miss.tlb_reload_4k_l2_miss",
                     "ls_l1_d_tlb_miss.tlb_reload_2m_l2_miss",
                     "ls_l1_d_tlb_miss.tlb_reload_coalesced_page_miss")
@@ -96,7 +109,7 @@ def parse_stat(text):
 
 
 def run_pair(file, index, k, iters, queries, seed, n_arg, group, tmpdir):
-    events = {**GROUPS, **GROUPS_NARROW}[group]
+    events = {**GROUPS, **GROUPS_NARROW, **GROUPS_CLOSE}[group]
     pout = os.path.join(tmpdir, "stat.csv")
     jin = os.path.join(tmpdir, "inner.json")
     jout = os.path.join(tmpdir, "receipt.json")
@@ -162,7 +175,7 @@ def main():
                     checked_tot += meas["inner"].get("checked") or 0
                     mism_tot += meas["inner"].get("mismatches") or 0
                     rec = dict(group=group, index=ix, k=k, rep=rep)
-                    for ev in {**GROUPS, **GROUPS_NARROW}[group]:
+                    for ev in {**GROUPS, **GROUPS_NARROW, **GROUPS_CLOSE}[group]:
                         b = base["stat"].get(ev, (None, None))[0]
                         m = meas["stat"].get(ev, (None, None))[0]
                         ben = meas["stat"].get(ev, (None, None))[1]
@@ -199,7 +212,7 @@ def main():
     summary["metadata"] = dict(
         dataset=os.path.basename(args.file), n_arg=args.n, n_label=args.label,
         arm=args.arm, queries=args.queries, iters=args.iters, reps=args.reps,
-        seed=args.seed, groups={**GROUPS, **GROUPS_NARROW}, oracle_checked_total=checked_tot,
+        seed=args.seed, groups={**GROUPS, **GROUPS_NARROW, **GROUPS_CLOSE}, oracle_checked_total=checked_tot,
         oracle_mismatches_total=mism_tot,
         smt_sibling_cpu=3, smt_sibling_busy_pct=(
             round(100.0 * sib_busy / sib_total, 2) if sib_total else None),
@@ -261,7 +274,7 @@ def build_summary(args, pairs, probes, records):
                 cell = dict(group=group, index=ix, k=k, queries=q, iters=args.iters,
                             reps=len(recs), events={})
                 pr = probes.get((ix, k)) or {}
-                for ev in {**GROUPS, **GROUPS_NARROW}[group]:
+                for ev in {**GROUPS, **GROUPS_NARROW, **GROUPS_CLOSE}[group]:
                     vals = [r[ev] for r in recs if r.get(ev) is not None]
                     if not vals:
                         cell["events"][ev] = dict(per_iter=None, per_query_A=None,
@@ -279,7 +292,7 @@ def build_summary(args, pairs, probes, records):
                 # true page walks = sum of whichever reload-from-walker misses
                 # this group carries (all three in the trio, 4k+2m in narrow)
                 wev = [e for e in PAGE_WALK_EVENTS
-                       if e in {**GROUPS, **GROUPS_NARROW}[group]]
+                       if e in {**GROUPS, **GROUPS_NARROW, **GROUPS_CLOSE}[group]]
                 pw = [r for r in recs if wev and all(r.get(e) is not None for e in wev)]
                 if pw:
                     walk_pi = statistics.median([sum(r[e] for e in wev) for r in pw])
