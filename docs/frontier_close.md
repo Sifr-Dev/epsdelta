@@ -167,9 +167,13 @@ added linearly. This thread did not re-measure its own receipts for that arithme
   RMI at B=16384 or about DRAM fills may be quoted from this document.
 - The per-sample gate series from the last core_pair_only attempt was overwritten when the
   retry reused the same window log name; the summary numbers above were read from it before
-  that. `artifacts/proofs/frontier/close/contention_probe.json` holds a fresh, complete
-  sample series taken for the record with the same gate, which is evidence of contention,
-  not a measurement window.
+  that. `artifacts/proofs/frontier/close/contention_probe.json` holds a complete series of
+  205 samples taken for the record with the same gate over eleven minutes, which is
+  evidence of contention, not a measurement window: loadavg 2.44 to 3.74 (median 3.24),
+  cpu2 4.1 to 28.6% busy (median 14.4), cpu3 0.0 to 23.5% (median 3.0), busiest foreign
+  process 49.5 to 250.8% CPU (median 100.0), and zero samples that qualify. The busiest
+  foreign processes at that moment were `tcollapse.engine.train` workers and an nvcc
+  front end, both from `/home/sifr/ternary-collapse`.
 - Governor and EPP were `performance` when this thread started and are `performance` now;
   every window's trap restored the value it found. Governor, EPP, frequency range, TSC and
   loadavg are recorded in the window receipt
