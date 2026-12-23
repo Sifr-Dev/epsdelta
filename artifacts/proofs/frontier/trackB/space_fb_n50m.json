@@ -1,0 +1,17 @@
+{
+  "schema": "epsdelta.frontier.kernels.space/1",
+  "metadata": {"dataset": "fb_200M_uint64", "n": 50000000, "git_sha": "ec1c018cbf7823eaa18ed3d112f4798d6cd50c0e", "git_branch": "frontier/track-b", "timestamp": "2026-12-23T00:26:18Z", "hostname": "mobilis", "rmi_root_segments": 256, "pgm_requested_eps": 64},
+  "rows": [
+    {"label": "eytzinger-rank-table", "index_only_bytes": 200000084, "total_bytes": 600000084, "index_bytes_per_key": 4, "build_ms": 213.897},
+    {"label": "pgm(eps=16)", "index_only_bytes": 8759656, "total_bytes": 408759656, "index_bytes_per_key": 0.175193, "build_ms": 1890.8},
+    {"label": "pgm(eps=64)", "index_only_bytes": 2126296, "total_bytes": 402126296, "index_bytes_per_key": 0.0425259, "build_ms": 1698.48},
+    {"label": "pgm(eps=256)", "index_only_bytes": 482416, "total_bytes": 400482416, "index_bytes_per_key": 0.00964832, "build_ms": 1544.89},
+    {"label": "rmi(b=4096)", "index_only_bytes": 327680, "total_bytes": 400327680, "index_bytes_per_key": 0.0065536, "build_ms": 1379.39},
+    {"label": "rmi(b=4096)+root(256)", "index_only_bytes": 370688, "total_bytes": 400370688, "index_bytes_per_key": 0.00741376, "build_ms": 1379.39},
+    {"label": "rmi(b=16384)", "index_only_bytes": 1310720, "total_bytes": 401310720, "index_bytes_per_key": 0.0262144, "build_ms": 1386.48},
+    {"label": "rmi(b=16384)+root(256)", "index_only_bytes": 1452032, "total_bytes": 401452032, "index_bytes_per_key": 0.0290406, "build_ms": 1386.48},
+    {"label": "rmi(b=65536)", "index_only_bytes": 5242880, "total_bytes": 405242880, "index_bytes_per_key": 0.104858, "build_ms": 1388.65},
+    {"label": "rmi(b=65536)+root(256)", "index_only_bytes": 5777408, "total_bytes": 405777408, "index_bytes_per_key": 0.115548, "build_ms": 1388.65},
+    {"label": "binary", "index_only_bytes": 0, "total_bytes": 400000000, "index_bytes_per_key": 0, "build_ms": 0}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "epsdelta.frontier.kernels.modelprobe/1",
+  "metadata": {"git_sha": "ec1c018cbf7823eaa18ed3d112f4798d6cd50c0e", "git_branch": "frontier/track-b", "timestamp": "2026-12-23T00:08:21Z", "hostname": "mobilis", "nproc": 16, "dataset": "fb_200M_uint64", "n": 50000000, "queries": 20000, "iters": 5, "seed": 42, "loadavg_before": "0.95 1.30 1.28 1/1318 347572", "governor_before": "performance", "epp_before": "performance", "tsc_ghz": 3.09414, "pinned_cpu": 2, "index_bytes_per_key": [{"label": "pgm(eps=64)", "index_bytes_per_key": 0.0425259}, {"label": "rmi(b=16384)", "index_bytes_per_key": 0.0262144}, {"label": "rmi(b=16384)+root(256)", "index_bytes_per_key": 0.0290406}, {"label": "binary", "index_bytes_per_key": 0}]},
+  "probes": [
+    {"dataset": "fb_200M_uint64", "family": "pgm", "k": 1, "ns_per_query": 86.6764, "resolved_fraction": 0, "window_keys_mean": 130},
+    {"dataset": "fb_200M_uint64", "family": "pgm", "k": 8, "ns_per_query": 78.712, "resolved_fraction": 0, "window_keys_mean": 130},
+    {"dataset": "fb_200M_uint64", "family": "pgm", "k": 32, "ns_per_query": 76.9954, "resolved_fraction": 0, "window_keys_mean": 130},
+    {"dataset": "fb_200M_uint64", "family": "rmi", "k": 1, "ns_per_query": 165.976, "resolved_fraction": 0, "window_keys_mean": 907.313},
+    {"dataset": "fb_200M_uint64", "family": "rmi", "k": 8, "ns_per_query": 161.529, "resolved_fraction": 0, "window_keys_mean": 907.313},
+    {"dataset": "fb_200M_uint64", "family": "rmi", "k": 32, "ns_per_query": 159.852, "resolved_fraction": 0, "window_keys_mean": 907.313},
+    {"dataset": "fb_200M_uint64", "family": "rmiroot", "k": 1, "ns_per_query": 117.995, "resolved_fraction": 0, "window_keys_mean": 907.313},
+    {"dataset": "fb_200M_uint64", "family": "rmiroot", "k": 8, "ns_per_query": 111.732, "resolved_fraction": 0, "window_keys_mean": 907.313},
+    {"dataset": "fb_200M_uint64", "family": "rmiroot", "k": 32, "ns_per_query": 108.242, "resolved_fraction": 0, "window_keys_mean": 907.313},
+    {"dataset": "fb_200M_uint64", "family": "alu", "k": 1, "ns_per_query": 27.6837, "resolved_fraction": 0, "window_keys_mean": 0},
+    {"dataset": "fb_200M_uint64", "family": "alu", "k": 8, "ns_per_query": 22.1236, "resolved_fraction": 0, "window_keys_mean": 0},
+    {"dataset": "fb_200M_uint64", "family": "alu", "k": 32, "ns_per_query": 21.2045, "resolved_fraction": 0, "window_keys_mean": 0}
+  ]
+}
