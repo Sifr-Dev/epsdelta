@@ -1,0 +1,9 @@
+{"schema": "epsdelta.falsify.window/1", "window": "c1",
+ "git_sha": "30c2fc10b98bac5aebd5c38a2163c850e1cbbe2e", "git_branch": "frontier/falsify",
+ "start": "2026-12-23T00:42:49Z", "end": "2026-12-23T00:43:40Z", "rc": 0,
+ "pinned_cpu": 2,
+ "governor_before": "powersave", "governor_during": "performance",
+ "epp_before": "power", "epp_during": "performance",
+ "loadavg_before": "2.01 1.92 1.61", "loadavg_after": "2.37 2.03 1.66",
+ "freq_khz_before": 2046107, "freq_khz_after": 1364051,
+ "nproc": 16, "log": "/home/sifr/.capy/work/eps-W5-falsify/artifacts/proofs/frontier/falsify/windows/c1.log"}
