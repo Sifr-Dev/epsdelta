@@ -271,6 +271,88 @@
 \newcommand{\ResVerifyOsmRmiRatio}{0.99}
 \newcommand{\ResVerifyOverheadLfence}{58.3}
 
+% Frontier-branch macros (paper upgrade plan sections A, C, D, E, F). Not
+% filled by scripts/fill_macros.py: these come from the k-lane harness in
+% artifacts/proofs/frontier/, which measures a different protocol from the
+% batch loop of results/summary.csv, so the two kinds of number are never
+% mixed in one table. Each group names its receipt.
+%
+% Section A, k-lane concurrency: throughput gain of the same index from k=1
+% to k=64, serialized shape, existing keys, 50M-key prefix on four datasets;
+% dependent probes per query; per-lane latency and system throughput of
+% binary search at k=32 on books.
+% unavailable: <- artifacts/proofs/frontier/trackA/sweep_{books,fb,osm_cellids,wiki_ts}_n50m.json
+\newcommand{\FrKlaneBinGainLo}{2.27}
+\newcommand{\FrKlaneBinGainHi}{2.30}
+\newcommand{\FrKlaneBinGainR}{2.3}
+\newcommand{\FrKlaneLearnedGainLo}{1.59}
+\newcommand{\FrKlaneLearnedGainHi}{1.84}
+\newcommand{\FrKlaneEytGainLo}{1.20}
+\newcommand{\FrKlaneEytGainHi}{1.23}
+\newcommand{\FrKlaneEytGainR}{1.2}
+\newcommand{\FrProbesBinary}{25.66}
+\newcommand{\FrProbesWiki}{24.96}
+\newcommand{\FrKlaneBinLatUs}{9.0}
+\newcommand{\FrKlaneBinTp}{3.18}
+%
+% Section C, scale table, fb: PGM (eps=64) over binary, and the
+% binary/Eytzinger crossing.
+% unavailable: <- trackA/sweep_fb_n50m.json, trackA/sweep_fb_nfull.json,
+% falsify/analysis/C2_pgm_over_bin_fb_nfull_clean.json,
+% falsify/analysis/C1_bin_over_eytz_fb_nfull_clean.json
+\newcommand{\FrScalePgmBinFiftyKone}{1.77}
+\newcommand{\FrScalePgmBinFullKone}{1.63}
+\newcommand{\FrScalePgmBinFullKthirtytwo}{1.05}
+\newcommand{\FrScaleKstarFifty}{3}
+\newcommand{\FrScaleKstarFull}{2}
+%
+% Section D, workload dependence, fb at n=50M.
+% unavailable: <- falsify/f{1,2}_fb_n50m_{uniform,zipf07,zipf099,hot1,hot1spread}.json,
+% falsify/g1_gap_n50m.json (uniform kind)
+\newcommand{\FrWorkPgmBinUniform}{1.80}
+\newcommand{\FrWorkPgmBinHotSpread}{1.14}
+\newcommand{\FrWorkGapLossLo}{16}
+\newcommand{\FrWorkGapLossHi}{19}
+\newcommand{\FrWorkGapKthirtytwo}{0.81}
+%
+% Section E, model-stage attribution, fb at n=50M, ns per query.
+% unavailable: <- trackB/modelprobe_fb_n50m.json,
+% trackB/modelprobe_fb_n{5000000,25000000,100000000}.json,
+% trackB/perf_model_fb_n50m.json, trackB/b4_fb_eps256.json,
+% trackB/headline_fb_eps64.json
+\newcommand{\FrModelPgmNs}{86.7}
+\newcommand{\FrModelPgmNsLanes}{77.0}
+\newcommand{\FrModelKFlatGain}{11}
+\newcommand{\FrModelNsFiveM}{59.8}
+\newcommand{\FrModelNsTwentyFiveM}{79.3}
+\newcommand{\FrModelNsHundredM}{96.5}
+\newcommand{\FrModelStallFactor}{3.1}
+\newcommand{\FrModelAluNs}{27.7}
+\newcommand{\FrModelInstructionRatio}{1.28}
+\newcommand{\FrSimdBatchGain}{2.08}
+\newcommand{\FrPrefetchNsEpsTwoFiftySix}{137}
+\newcommand{\FrPrefetchLinesEpsTwoFiftySix}{65}
+\newcommand{\FrPipeLossLo}{5}
+\newcommand{\FrPipeLossHi}{6}
+%
+% Section F, epsilon as the last-mile lever, fb: learned path (pgm.bin.pf)
+% against group-prefetched binary (binary.pf), paired per-repetition ratios.
+% unavailable: <- trackB/headline_fb_eps{64,256}.json, trackB/space_fb_n50m.json,
+% trackB/sweep_fb_fullN{,_eps64}.json, falsify/c{1..5}_fb_fulln_eps{64,256}_r{1,2}.json
+\newcommand{\FrEpsPairedGainPoints}{16}
+\newcommand{\FrEpsPgmBinEpsTwoFiftySixKthirtytwo}{1.21}
+\newcommand{\FrEpsPgmBinEpsSixtyFourKthirtytwo}{1.05}
+\newcommand{\FrEpsFullGainLo}{7}
+\newcommand{\FrEpsFullGainHi}{12}
+\newcommand{\FrEpsFullEpsTwoFiftySixOneWindow}{0.97}
+\newcommand{\FrEpsFullEpsSixtyFourOneWindow}{0.90}
+\newcommand{\FrEpsFullEpsTwoFiftySixFiveWindows}{1.02}
+\newcommand{\FrEpsFullEpsSixtyFourFiveWindows}{0.90}
+\newcommand{\FrEpsSpaceRatio}{0.23}
+\newcommand{\FrEpsKoneCost}{36}
+\newcommand{\FrEpsPgmBinEpsTwoFiftySixKone}{1.49}
+\newcommand{\FrEpsPgmBinEpsSixtyFourKone}{1.85}
+
 \title{Learned Indexes vs.\ Classic Search on Real Key Distributions}
 \subtitle{Latency, memory, and build-time costs of RMI and the PGM-index on SOSD}
 \titlerunning{Learned Indexes vs.\ Classic Search on Real Key Distributions}
@@ -315,8 +397,9 @@ that the verdict is distribution-dependent, not universal. An isolated
 per-query tail study (100,000 oracle-verified samples per configuration,
 serialized lookups) widens the learned margin and places RMI ahead of binary
 search on \texttt{fb}/\texttt{osm\_cellids}, where the pipelined batch loop
-ranks binary ahead; a controlled re-measurement confirms the reversal
-persists without the timer fence and tracks the loss of cross-query overlap.
+ranks binary ahead; a controlled re-measurement shows the ordering is not a
+timer artifact, and an explicit-lane-depth experiment shows the effect is a
+property of the batch protocol rather than of the indexes.
 \end{abstract}
 
 \section{Introduction}
@@ -619,7 +702,47 @@ the same held-out query sets sampled per query (100,000 samples per dataset,
 configuration, and kind), every sample verified against the oracle before
 timing, and timed with \texttt{lfence+rdtsc} (TSC calibrated per invocation;
 measured null-loop overhead recorded per group in
-\texttt{artifacts/proofs/tail\_latency.json}).
+\texttt{artifacts/proofs/tail\_latency.json}). The batch loop fixes no
+concurrency depth: how many lookups are in flight is decided by the
+out-of-order engine. Section~\ref{sec:klanes} adds a protocol that fixes it, and
+reports which of this section's rankings survive.
+
+\subsection{The $k$-lane concurrency protocol}
+\label{sec:klanes}
+
+A batch loop over $B$ independent queries does not fix how many lookups are in
+flight. The out-of-order engine decides that, and it decides differently for
+different dependent chains, so a batch measurement conflates the algorithm with
+the microarchitecture's ability to overlap it. To separate the two we add an
+explicit lane depth: $k$ independent search state machines advance round-robin,
+each issuing exactly one dependent memory probe per round, so at every moment
+exactly $k$ probes are outstanding and the hardware never sees more than one
+query per lane. Four shapes are measured: batch (the protocol above),
+serialized (the state machine), pipelined (the same with a software prefetch of
+each lane's next probe), and two-stage (the model stage for every lane, then the
+windows). Every comparison below is a throughput ratio between two indexes
+measured inside one lock window on the same query set, never a ratio between two
+windows.
+
+The batch loop is not a concurrency knob. Measured against itself at $k=1$, its
+advantage is what the out-of-order window buys a long dependent chain, and that
+advantage follows the layout rather than the chain: from $k=1$ to $k=64$
+explicit concurrency multiplies binary-search throughput by
+\FrKlaneBinGainLo{} to \FrKlaneBinGainHi{} on all four datasets at the 50M-key
+prefix, the learned indexes by \FrKlaneLearnedGainLo{} to
+\FrKlaneLearnedGainHi{}, and Eytzinger by only \FrKlaneEytGainLo{} to
+\FrKlaneEytGainHi{}, even though Eytzinger's dependent chain is exactly as long
+as binary search's in every dataset (\FrProbesBinary{} dependent probes per query
+for both at $n=50$M, \FrProbesWiki{} on \texttt{wiki\_ts}). A protocol whose
+ranking is set by how well a layout can be overlapped is therefore a statement
+about the loop, not about the index.
+
+The cost of the protocol has to be read the same way. Per-lane latency is not a
+per-query cost once $k>1$, because each lane's figure includes the wait for the
+other $k-1$ lanes: binary search at $k=32$ on \texttt{books} reports
+\FrKlaneBinLatUs{} microseconds of per-lane latency against \FrKlaneBinTp{}
+million queries per second of system throughput. Every number in this section
+says which of the two it is.
 
 \section{Results}
 \label{sec:results}
@@ -630,8 +753,10 @@ measured null-loop overhead recorded per group in
 Table~\ref{tab:main} (generated into \texttt{paper/tables/main\_results.tex} by
 \texttt{analyze.py}; bold $=$ best median in group, markers $=$ paired Wilcoxon
 vs.\ binary) and Figure~\ref{fig:latency} show held-out medians. As hypothesised,
-the pattern is distribution dependence: any learned advantage must be weighed
-against index-only bytes and build times
+the pattern is distribution dependence, and, for the two comparison layouts
+(binary search and Eytzinger order), a concurrency dependence that changes the
+ranking; the learned indexes change rank on neither axis. Any learned advantage
+must be weighed against index-only bytes and build times
 (Tables~\ref{tab:ablation-pgm}--\ref{tab:ablation-rmi}, Figure~\ref{fig:pareto})
 and survive the existing/missing breakdown (Section~\ref{sec:analysis}).
 
@@ -781,6 +906,24 @@ is cache-resident, then extra segments only cost footprint/build. Analogously
 per RMI bucket: binary last mile $O(\log W)$ probes, linear $O(W)$ cheap only
 while $W$ is small, hence the crossed grid.
 
+Table~\ref{tab:eps-lines} prices the same trade-off under explicit concurrency.
+The published and the line-count-tuned operating points rank differently
+depending on the regime, and the difference is large. $\varepsilon = 256$ is
+worth $+$\FrEpsPairedGainPoints{} points of paired throughput at $k=32$ at
+$n=50$M (\FrEpsPgmBinEpsTwoFiftySixKthirtytwo{} against
+\FrEpsPgmBinEpsSixtyFourKthirtytwo{}) and $+$\FrEpsFullGainLo{} to
+$+$\FrEpsFullGainHi{} points at the full key count
+(\FrEpsFullEpsTwoFiftySixOneWindow{} against
+\FrEpsFullEpsSixtyFourOneWindow{} in one window,
+\FrEpsFullEpsTwoFiftySixFiveWindows{} against
+\FrEpsFullEpsSixtyFourFiveWindows{} over five), and it uses
+\FrEpsSpaceRatio{} times the index space. It costs \FrEpsKoneCost{} points at
+$k=1$ (\FrEpsPgmBinEpsTwoFiftySixKone{} against
+\FrEpsPgmBinEpsSixtyFourKone{}). A single-query deployment should therefore keep
+the published $\varepsilon$; a batched or multi-tenant deployment should not. The
+analytic line model we built to explain the optimum predicted the wrong
+direction, so this point is chosen from the measured sweep and reported as such.
+
 \begin{table}[!htbp]
 \centering\footnotesize
 \caption{PGM $\varepsilon$ ablation (seed~777, 10M;
@@ -806,6 +949,29 @@ build ms, index bytes, bytes/key, max.\ error. From \texttt{results/summary.csv}
 (\texttt{paper/tables/ablation\_rmi.tex}). Fill from \texttt{results/summary.csv}
 (seed~777, $n=10^7$) and read the knee $B=\ResTuneRMIKneeBooks{}$ /
 \ResTuneRMIKneeFb{} / \ResTuneRMIKneeOsm{} / \ResTuneRMIKneeWiki{}.}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{$\varepsilon$ as the last-mile lever on \texttt{fb}, $n=50$M: the
+learned path (\texttt{pgm.bin.pf}) against group-prefetched binary search
+(\texttt{binary.pf}), paired per-repetition ratios (above 1 means the learned
+path is faster), with index space for the two operating points. The two full-$N$
+columns are $N=200$M at $k=32$, from one window and from the median over five
+windows. Receipts under \texttt{artifacts/proofs/frontier/}: the
+headline, space and full-$N$ files of \texttt{trackB/}, and
+\texttt{falsify/c\{1..5\}\_fb\_fulln\_eps\{64,256\}\_r\{1,2\}.json}.}
+\label{tab:eps-lines}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+$\varepsilon$ & bytes/key & vs published & $k{=}1$ & $k{=}8$ & $k{=}32$ &
+full $N$, one window & full $N$, five windows \\
+\midrule
+64 (published) & 0.04253 & 1.00x & 1.85 & 1.23 & 1.05 & 0.90 & 0.90 \\
+256 (chosen by the line sweep) & 0.00965 & 0.23x & 1.49 & 1.21 & 1.21 & 0.97 & 1.02 \\
+\bottomrule
+\end{tabular}}
 \end{table}
 
 \begin{figure}[!htbp]
@@ -872,6 +1038,42 @@ $10^5$--$10^8$ and full), per dataset and method.}
 \label{fig:scaling}
 \end{figure}
 
+The same ladder under explicit concurrency separates the two learned effects
+(Table~\ref{tab:scale-frontier}). The learned advantage is a size effect. On
+\texttt{fb} PGM's lead over binary search is \FrScalePgmBinFiftyKone{} at
+$n=50$M and holds at every lane depth, and it falls to
+\FrScalePgmBinFullKone{} at $k=1$ and \FrScalePgmBinFullKthirtytwo{} at $k=32$
+at the full 200M keys, which is inside this host's repeatability floor for
+learned indexes: one of five independent windows puts binary search ahead at
+$k=64$. The effect that grows with size is the comparison-layout one, not the
+learned one: the binary-over-Eytzinger crossing moves from $k^* =
+\FrScaleKstarFifty$ at $n=50$M to $k^* = \FrScaleKstarFull$ at full $N$.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Scale effect on \texttt{fb}, serialized shape, existing keys: PGM
+($\varepsilon{=}64$) over binary search at three lane depths, and the lane
+depth $k^*$ at which binary search overtakes Eytzinger order. The $n=50$M and
+full-$N$ columns are one receipt each; the last column is the median over five
+independent full-$N$ windows. Receipts under
+\texttt{artifacts/proofs/frontier/}: the \texttt{trackA} sweeps at 50M and
+full~$N$, and, in \texttt{falsify/analysis/},
+\texttt{C1\allowbreak\_bin\allowbreak\_over\allowbreak\_eytz\allowbreak\_fb\allowbreak\_nfull\allowbreak\_clean.json}
+and
+\texttt{C2\allowbreak\_pgm\allowbreak\_over\allowbreak\_bin\allowbreak\_fb\allowbreak\_nfull\allowbreak\_clean.json}.}
+\label{tab:scale-frontier}
+\begin{tabular}{lccc}
+\toprule
+quantity & 50M & 200M & 200M, 5-window median \\
+\midrule
+PGM / binary at $k=1$ & 1.768 & 1.631 & 1.675 \\
+PGM / binary at $k=32$ & 1.324 & 1.045 & 1.089 \\
+PGM / binary at $k=64$ & 1.289 & 1.031 & 1.031 \\
+binary / Eytzinger crossing $k^*$ & 3 & 2 & 2 (4 of 5 windows) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Tail latency (Phase 2)}
 \label{sec:tail}
 
@@ -887,7 +1089,8 @@ methods, so absolute percentiles are upper bounds and orderings are
 unaffected). Table~\ref{tab:tail} and Figure~\ref{fig:tailcdf} report the
 distributions; three findings follow.
 
-(i)~Isolated timing widens the learned margin and can reverse rankings. In
+(i)~Isolated timing widens the learned margin and can reorder the comparison
+pair. In
 the batch loop the out-of-order engine overlaps consecutive lookups, and it
 overlaps them unevenly: binary search's dependent-load chain benefits most,
 so its batch mean understates isolated latency the most (cross-check ratios
@@ -929,7 +1132,10 @@ binary than for RMI: on \texttt{fb} the binary ratio is
 \ResVerifyFbBinRatio{} while the RMI ratio is \ResVerifyFbRmiRatio{}, and on
 \texttt{osm\_cellids} the binary ratio is \ResVerifyOsmBinRatio{} while the
 RMI ratio is \ResVerifyOsmRmiRatio{}. This is the signature of cross-query
-overlap that the batch loop provides and the serialized measurement removes.
+overlap that the batch loop provides and a fixed-order serialized measurement
+removes; measured directly with an explicit lane depth, the same overlap is
+worth \FrKlaneBinGainR{} times to binary search and \FrKlaneEytGainR{} times to
+Eytzinger at identical chain depth (Section~\ref{sec:klanes}).
 The three timing shapes ran in a fixed order (A: fenced serialized, B: plain
 serialized, C: batch), so this check cannot separate a shape effect from drift
 across the run; an interleaved, alternating-order run planned on this branch
@@ -939,7 +1145,9 @@ overhead is \ResVerifyOverheadLfence{}~ns vs.\ \ResTailOverheadNs{}~ns there,
 and its absolute ns are correspondingly higher), so it is cited for ordering
 and overhead only. The batch-based claims of Section~\ref{sec:analysis} are
 protocol statements; both views are reported, and the batch view is the
-conservative one for RMI.
+conservative one for RMI. The reordering itself is a property of the protocol,
+not of the index pair: it does not appear under an explicit lane depth at
+$k=1$ on either dataset (Section~\ref{sec:klanes}).
 
 (ii)~PGM pays for its guarantee in the tails: its p99/p50 ratio is the
 largest of the four methods on every dataset (e.g.\ \texttt{books}
@@ -1024,6 +1232,52 @@ its worst segment key, PGM's by $\varepsilon$; one erratic segment
 (\texttt{scaling\_fits.json})/\texttt{max\_abs\_error} quantify these; where they
 contradict the naive ordering, we report the fit.
 
+We can also price term (ii) alone, without the window search
+(Table~\ref{tab:modelstage}). The learned model stage is the term that decides
+the high-concurrency comparison, and it is memory bound. At $n=50$M it costs
+\FrModelPgmNs{} ns per query, it is flat in $k$ (\FrModelPgmNsLanes{} ns at 32
+lanes, a \FrModelKFlatGain{} percent gain from 32-fold concurrency), it scales
+with the size of the segment table rather than with $n$ (\FrModelNsFiveM{} ns at
+5M keys, \FrModelNsTwentyFiveM{} at 25M, \FrModelPgmNs{} at 50M,
+\FrModelNsHundredM{} at 100M), and it costs \FrModelStallFactor{} times the time
+of the same interpolation over a descriptor pinned in L1 (\FrModelAluNs{} ns)
+while using only \FrModelInstructionRatio{} times the instructions. The extra
+time is stall, not work.
+
+This is why execution-layer co-design of the last mile cannot reverse the
+high-concurrency result. A branchless AVX2 rank over the window is the fastest
+single-query learned configuration we measured (\FrSimdBatchGain{} times the
+batch \texttt{lower\_bound} path at $k=1$), but its loads are already all
+independent, so it does not scale with $k$ and the prefetched binary search
+overtakes it from $k=8$. Prefetching whole windows is a net loss
+(\FrPrefetchNsEpsTwoFiftySix{} ns per query of prefetch phase at
+$\varepsilon=256$, where the window is
+\FrPrefetchLinesEpsTwoFiftySix{} lines per lane). Pipelining the model stage
+against the previous group's last mile is \FrPipeLossLo{} to \FrPipeLossHi{}
+percent slower, with an identical model phase, because the loop back edge
+already overlaps them. The term that remains is the dependent model chain
+itself, and that is a model-side change, not a last-mile one.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Model-stage attribution on \texttt{fb} $n=50$M, ns per query: stage 1
+only, no window search, same grouped shape as the kernels. The last row is the
+same interpolation over a descriptor pinned in L1 and is the floor the other
+rows are measured against. From
+\texttt{artifacts/proofs/frontier/trackB/modelprobe\_fb\_n50m.json}.}
+\label{tab:modelstage}
+\begin{tabular}{lcll}
+\toprule
+family & $k=1$ & $k=32$ & what it is \\
+\midrule
+PGM & 86.7 & 77.0 & the model stage the kernels pay \\
+RMI, one-level bucket search & 166.0 & 159.9 & 16,384 bucket first keys \\
+RMI plus root model and packed keys & 118.0 & 108.2 & root over 256 segments \\
+interpolation only, bucket pinned in L1 & 27.7 & 21.2 & no dependent load \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Case 1: smooth-distribution wins (\texttt{books}, and \texttt{fb} for PGM)}
 \label{sec:case-smooth}
 On these locally near-linear CDFs the measured windows were narrow, and the two
@@ -1042,6 +1296,46 @@ A win must also survive missing queries (Section~\ref{sec:analysis}, first
 subsection) and be priced by Section~\ref{sec:results} memory/build; a median gap
 without break-even (\ResBreakEvenBooks{} / \ResBreakEvenFb{} queries) is a
 laboratory result, not a deployment recommendation.
+
+\subsection{Workload dependence}
+\label{sec:workload}
+
+The learned advantage is a workload property, not an index property
+(Table~\ref{tab:workload}). The same configuration that leads by
+\FrWorkPgmBinUniform{} on rank-uniform queries leads by
+\FrWorkPgmBinHotSpread{} once the workload concentrates on a hot 1 percent of
+the key space, and loses by \FrWorkGapLossLo{} to \FrWorkGapLossHi{} percent from
+$k=8$ upward (\FrWorkGapKthirtytwo{} at $k=32$) when the keys are clustered into
+four dense regions and queries fall in the empty space between them: there both
+structures follow the same deep path through the gaps and the comparison
+flattens to a tie. Any headline ratio in this paper is therefore a
+uniform-workload ratio, and the direction of the learned comparison can be
+flipped by the workload alone.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Workload dependence of the learned advantage: PGM ($\varepsilon{=}64$)
+throughput over binary search, \texttt{fb} $n=50$M, serialized shape, existing
+keys, median of two windows per arm. The last row places 1 percent of the keys
+in four clusters separated by empty space and queries uniformly in value space,
+so most queries land in a gap. Receipts under
+\texttt{artifacts/proofs/frontier/}:
+\texttt{falsify/f\{1,2\}\_fb\_n50m\_*.json} and \texttt{falsify/g1\_gap\_n50m.json}.}
+\label{tab:workload}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+query workload & $k=1$ & $k=8$ & $k=32$ & $k=64$ \\
+\midrule
+uniform & 1.80 & 1.35 & 1.24 & 1.24 \\
+Zipf $s=0.7$ & 1.60 & 1.25 & 1.19 & 1.19 \\
+Zipf $s=0.99$ & 1.29 & 1.08 & 1.13 & 1.05 \\
+1 percent hot set, 50 percent of queries & 1.52 & 1.27 & 1.20 & 1.17 \\
+1 percent hot set, spread over three bands & 1.14 & 1.10 & 1.14 & 1.10 \\
+four clusters, value-space queries & 0.88 & 0.84 & 0.81 & 0.84 \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \subsection{Case 2: erratic distribution, worst bucket (\texttt{osm\_cellids})}
 \label{sec:case-osm}
@@ -1128,9 +1422,10 @@ per-distribution, priced statement, never universal. Phase 2's isolated
 per-query view (Section~\ref{sec:tail}) sharpens the answer: the learned
 margin widens once batches no longer pipeline (PGM p50 speedup
 \ResTailBooksMedianSpeedup{}$\times$ on books vs.\ the batch
-\ResBooksPGMSpeedup{}$\times$), and the RMI-versus-binary ordering on
-\texttt{fb}/\texttt{osm\_cellids} reverses, confirming the batch protocol as
-the conservative view for RMI.
+\ResBooksPGMSpeedup{}$\times$), and the RMI-versus-binary ordering differs
+between the batch loop and isolated per-query timing (Section~\ref{sec:tail}),
+which is a statement about the protocol rather than about the two indexes; under
+an explicit lane depth neither pair reverses.
 
 \textbf{Limitations.} (i)~Single machine, warmed steady state: absolute ns/query
 do not transfer; rankings are for the recorded machine (\MachineInfo), to be
@@ -1150,6 +1445,15 @@ overhead (\ResTailOverheadNs{}~ns null loop, same timer for all methods):
 absolute percentiles are upper bounds and orderings are unaffected; the batch
 and isolated views answer different questions (throughput vs.\ latency) and
 both are reported (Section~\ref{sec:tail}).
+(ix)~The explicit-lane-depth results are single-machine and single-core-pinned,
+and the learned-index window-to-window repeatability floor on this host is 10 to
+40 percent, so a learned-index difference under about 8 percent is reported as a
+tie rather than as a win or a loss.
+(x)~Page-size, workload-skew and cache-cold perturbations were run for the
+layout crossover and the workload table only, not for every index pair.
+(xi)~One operational caveat for reproduction: per-window command logs are
+gitignored by the repository, so the receipts are the JSON files under
+\texttt{artifacts/proofs/frontier/}, not the logs.
 
 \section*{Author Contributions}
 \textbf{Mohamed Abdullah Abdullhamid:} classic baselines (binary search, B+-tree

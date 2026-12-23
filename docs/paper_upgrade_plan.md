@@ -70,7 +70,7 @@ per-lane inflation 26 to 45x over the same range (docs/frontier_track_a.md, sect
 
 **Also state the cost honestly, in the same subsection.** Per-lane latency is not a
 per-query cost at $k>1$: it includes the wait for the other $k-1$ lanes. Binary search at
-$k=32$ shows 9.0 microseconds of per-lane latency against 3.24 queries per nanosecond of
+$k=32$ shows 9.0 microseconds of per-lane latency against 3.24 queries per microsecond of
 throughput, so the paper must say which of the two each number is.
 
 **Do not** use this subsection to claim the paper's own batch numbers are wrong. They are
