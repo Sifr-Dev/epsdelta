@@ -427,9 +427,11 @@ symlinks, and each writes a receipt whose metadata records the git SHA it ran at
 | check | result |
 | --- | --- |
 | U+2014 and U+2013 in files authored here | 0 in `FRONTIER_REPORT.md`, `docs/paper_upgrade_plan.md`, `docs/cascade_memo.md` |
-| U+2014 and U+2013 in the tree (`git grep -nP '[\x{2013}\x{2014}]'`) | 0 matches anywhere in the tracked tree at the final commit |
-| `git status --short` at the final commit | empty |
-| repository size | see `W7-report.md` for the exact `du` numbers against the `951c1c4` baseline |
-| `artifacts/proofs/frontier` size | 28 MB (trackA 13 MB, falsify 8.8 MB, trackB 4.5 MB, cause 380 KB) |
-| branch and HEAD | `frontier/mlp-codesign`, reported with the SHA in `W7-report.md` |
-| `phase2-release` | `git log origin/phase2-release -1` is still `951c1c4`, unmodified |
+| U+2014 in the tracked tree (`git grep -nP '\x{2014}'`) | 0 matches anywhere |
+| U+2013 in the tracked tree (`git grep -cP '\x{2013}'`) | 41 matches, all pre-existing and left unchanged: `artifacts/proofs/sanity_check.md` 27, `artifacts/proofs/citations_audit.md` 13, `artifacts/proofs/sosd_provenance.md` 1. None in `docs/frontier_*.md`, `paper/`, or any file this thread authored |
+| `git status --short` | empty, at the commit that carries these files |
+| tracked content, `951c1c4` against this commit | 2,987,486 bytes (2.85 MB) to 32,541,465 bytes (31.03 MB), delta +28.18 MB: receipts 26.46 MB, figures 0.57 MB, new documents 0.07 MB. Under the 3 GB crew cap by two orders of magnitude |
+| working tree size | 32 MB excluding `build/` and `.git` |
+| `artifacts/proofs/frontier` size | 28 MB on disk (trackA 13 MB, falsify 8.8 MB, trackB 4.5 MB, cause 380 KB) |
+| branch and HEAD | `frontier/mlp-codesign`, fast-forward `4610462..42eaff8`. The checks above were run at `42eaff8`; the only later change is the wording of this block, and no build directory or scratch file is left in the tree |
+| `phase2-release` | `git log origin/phase2-release -1` is still `951c1c4`, unmodified since the branch was cut |
