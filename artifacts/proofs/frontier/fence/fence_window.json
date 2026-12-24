@@ -1,0 +1,38 @@
+{
+ "schema": "epsdelta.frontier.fence.window/1",
+ "accepted": true,
+ "window": "fence",
+ "git_sha": "9ccbabb7053dc1f6eb579a1a94b328d044c06c1b",
+ "git_branch": "frontier/fence",
+ "timestamp": "2026-12-24T11:46:31Z",
+ "end": "2026-12-24T11:51:38Z",
+ "rc": 0,
+ "hostname": "mobilis",
+ "nproc": 16,
+ "pinned_cpu": 2,
+ "governor_before": "performance",
+ "governor_after": "performance",
+ "epp_before": "performance",
+ "epp_after": "performance",
+ "thp_before": "[always] madvise never",
+ "thp_after": "[always] madvise never",
+ "loadavg_before": "0.22 0.36 0.35",
+ "loadavg_after": "1.67 1.13 0.70",
+ "loadavg_1m_before": 0.22,
+ "max_competitor_pcpu_before": 4.8,
+ "max_competitor_args_before": "irq/76-rtw89_pci",
+ "scaling_cur_freq_khz_before": {
+  "min": 1097346,
+  "max": 4518949
+ },
+ "scaling_cur_freq_khz_after": {
+  "min": 1097346,
+  "max": 4541565
+ },
+ "reps": 5,
+ "queries_per_kind": 100000,
+ "seed": 42,
+ "datasets": "fb osm_cellids",
+ "n": 200000000,
+ "log": "fence_window.log"
+}

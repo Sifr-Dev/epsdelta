@@ -1,0 +1,3 @@
+dataset,n,index,label,k,kind,shape,rep,count,mean_ns,p50_ns,p95_ns,p99_ns,min_ns,max_ns,wall_ns,throughput_q_per_ns,fallbacks,probes,null_overhead_ns
+osm_cellids_200M_uint64,200000000,binary,binary,1,existing,serialized,0,100000,732.8782317,701.3252098,1092.063541,1352.655951,100.1893157,27071.1531,75723988,0.001320585493,0,2765820,20.14807138
+osm_cellids_200M_uint64,200000000,rmi,rmi(b=16384,binary),1,existing,serialized,0,100000,707.7416341,681.2873466,1041.968883,1272.404309,200.3786314,12643.89164,73134945,0.00136733541,0,2736960,20.14807138

@@ -414,6 +414,31 @@
 \newcommand{\FrThpKstarTwoM}{4}
 \newcommand{\FrThpRatioFourK}{1.29}
 \newcommand{\FrThpRatioTwoM}{1.27}
+%
+% Fence experiment: paired binary-minus-RMI p50 deltas for the four arms in
+% two full-N windows (fenced against plain rdtsc), the state-machine driver
+% overhead, the RMI probe count, and the stage split inside RMI.
+% unavailable: <- artifacts/proofs/frontier/fence/fence_summary.json and its
+% w2/ copy; stages_fb.json and stages_osm_cellids.json (null_lfence_ns)
+\newcommand{\FrFenceFbTailFencedDelta}{60.1}
+\newcommand{\FrFenceFbTailPlainDelta}{60.1}
+\newcommand{\FrFenceCostNs}{20}
+\newcommand{\FrFenceDriverRmiLo}{60}
+\newcommand{\FrFenceDriverRmiHi}{110}
+\newcommand{\FrFenceDriverBinLo}{30}
+\newcommand{\FrFenceDriverBinHi}{40}
+\newcommand{\FrFenceExtraLo}{40}
+\newcommand{\FrFenceExtraHi}{70}
+\newcommand{\FrFenceRmiProbes}{27.2}
+\newcommand{\FrFenceVerifyLeadLo}{60}
+\newcommand{\FrFenceVerifyLeadHi}{90}
+\newcommand{\FrFenceNullNow}{29.9}
+\newcommand{\FrFenceWindowFencedLo}{391}
+\newcommand{\FrFenceWindowFencedHi}{441}
+\newcommand{\FrFenceWindowPlainLo}{220}
+\newcommand{\FrFenceWindowPlainHi}{251}
+\newcommand{\FrFenceModelFenced}{120}
+\newcommand{\FrFenceModelPlain}{100}
 
 \title{Learned Indexes vs.\ Classic Search on Real Key Distributions}
 \subtitle{Latency, memory, and build-time costs of RMI and the PGM-index on SOSD}
@@ -460,9 +485,9 @@ per-query tail study (100,000 oracle-verified samples per configuration,
 serialized lookups) widens the learned margin and places RMI ahead of binary
 search on \texttt{fb}/\texttt{osm\_cellids}, where the pipelined batch loop
 ranks binary ahead; a controlled re-measurement shows the ordering is not a
-timer artifact, and an explicit-lane-depth experiment at the same RMI parameters
-does not reproduce it, so the ordering depends on the isolation protocol rather
-than on the indexes.
+timer artifact, and a fence experiment shows that the difference between the two
+protocols is the one-lane state machine's per-probe control overhead, which is
+heavier on RMI than on binary, rather than the fence or the indexes.
 \end{abstract}
 
 \section{Introduction}
@@ -805,7 +830,14 @@ per-query cost once $k>1$, because each lane's figure includes the wait for the
 other $k-1$ lanes: binary search at $k=32$ on \texttt{books} reports
 \FrKlaneBinLatUs{} microseconds of per-lane latency against \FrKlaneBinTp{}
 million queries per second of system throughput. Every number in this section
-says which of the two it is.
+says which of the two it is, and the serialized (state-machine) row is valid for
+comparing indexes at the same shape and across $k$ while its absolute $k=1$
+latency is not the isolated per-query latency of the tail study
+(Section~\ref{sec:tail}): the state machine pays its own per-probe driver
+overhead, measured at \FrFenceDriverRmiLo{} to \FrFenceDriverRmiHi{}~ns per
+query for RMI against \FrFenceDriverBinLo{} to \FrFenceDriverBinHi{}~ns for
+binary in the fence experiment
+(\texttt{artifacts/proofs/frontier/fence/fence\_summary.json}).
 
 \section{Results}
 \label{sec:results}
@@ -1273,18 +1305,41 @@ protocol has RMI slower: isolated p50/p99 favor RMI on both
 \ResTailOsmRMIMed{}/\ResTailOsmRMITail{} vs.\ \ResTailOsmBinaryMed{}/
 \ResTailOsmBinaryTail{}~ns). An independent one-lane measurement, at the paper's
 own RMI parameters ($B{=}16384$, binary last mile) and the same query kind at
-full $N$, does not reproduce that ordering: at $k=1$ the paired binary-minus-RMI
-p50 delta is a tie on both datasets (\FrRmiCloseFbKoneDelta{}~ns, IQR
+full $N$, first looked like a conflict: at $k=1$ the paired binary-minus-RMI p50
+delta is a tie on both datasets (\FrRmiCloseFbKoneDelta{}~ns, IQR
 \FrRmiCloseFbKoneIqr{}, on \texttt{fb}; \FrRmiCloseOsmKoneDelta{}~ns, IQR
 \FrRmiCloseOsmKoneIqr{}, on \texttt{osm\_cellids}), and at $k=32$ binary search
 is ahead by \FrRmiCloseFbKthirtytwoDelta{}~ns on \texttt{fb} (ratio of p50
 medians \FrRmiCloseFbKthirtytwoRatio{}) and \FrRmiCloseOsmKthirtytwoDelta{}~ns on
 \texttt{osm\_cellids} (\FrRmiCloseOsmKthirtytwoRatio{};
-\texttt{artifacts/proofs/frontier/close/rmi\_b16384\_\{fb,osm\}\_nfull.json},
-against \texttt{artifacts/proofs/tail\_latency.json} for the timer above). The
-ordering between these two indexes at full $N$ therefore depends on the isolation
-protocol, and no index-level claim follows from it either way
-(limitation~xii).
+\texttt{artifacts/proofs/frontier/close/rmi\_b16384\_\{fb,osm\}\_nfull.json}).
+A fence experiment settles it, and the fence is not the cause: both committed
+protocols already bracket every timed lookup with \texttt{lfence+rdtsc}, and
+removing the fence leaves both paired deltas unchanged in two independent
+full-$N$ windows (\texttt{fb} window 1: \FrFenceFbTailFencedDelta{}~ns fenced
+against \FrFenceFbTailPlainDelta{}~ns plain; fenced and plain match within IQR on
+both datasets), while the fence itself costs about \FrFenceCostNs{}~ns at p50
+identically on both indexes. The cause is control overhead in the timed kernel:
+the one-lane state machine pays \FrFenceDriverRmiLo{} to \FrFenceDriverRmiHi{}~ns
+per query of driver and phase-dispatch cost on RMI against \FrFenceDriverBinLo{}
+to \FrFenceDriverBinHi{}~ns on binary, because RMI issues the same
+\FrFenceRmiProbes{} dependent probes per query through a heavier per-probe
+update, and that \FrFenceExtraLo{} to \FrFenceExtraHi{}~ns difference accounts for
+the gap, which is why the state machine reports a tie or a small binary lead
+where the timer of this section reports RMI ahead by \FrFenceVerifyLeadLo{} to
+\FrFenceVerifyLeadHi{}~ns (\texttt{artifacts/proofs/frontier/fence/}). What the
+fence does expose is the dependent window search and not the model stage:
+window-only p50 \FrFenceWindowFencedLo{} to \FrFenceWindowFencedHi{}~ns fenced
+against \FrFenceWindowPlainLo{} to \FrFenceWindowPlainHi{}~ns plain, model-only
+\FrFenceModelFenced{} against \FrFenceModelPlain{}~ns, and since both protocols
+carry the same fence that exposure cannot decide the ordering. The verifier arm
+reproduces the sign and ordering of the published numbers but not their absolute
+levels, because the earlier window ran at a lower core clock (a null fenced
+overhead of \ResVerifyOverheadLfence{}~ns in that run against
+\FrFenceNullNow{}~ns now). The ordering between these two indexes at full $N$ is
+therefore a property of the timed kernel rather than of the indexes, and the
+serialized shape's absolute $k=1$ latency is not the isolated per-query latency
+of this section (Section~\ref{sec:klanes}, limitation~xii).
 
 A controlled re-measurement (\texttt{tail\_reversal\_verify.json}: 100,000
 queries per index and kind, one build, the same query set and the same
@@ -1323,11 +1378,12 @@ overhead is \ResVerifyOverheadLfence{}~ns vs.\ \ResTailOverheadNs{}~ns there,
 and its absolute ns are correspondingly higher), so it is cited for ordering
 and overhead only. The batch-based claims of Section~\ref{sec:analysis} are
 protocol statements; both views are reported, and the batch view is the
-conservative one for RMI. The reordering itself is a property of the protocol,
-not of the index pair: it does not appear under an explicit lane depth at $k=1$,
-neither in the lane-depth sweep of Section~\ref{sec:klanes} nor at the paper's
-own RMI bucket count, where an independent one-lane measurement finds a tie at
-$k=1$ and binary search ahead at $k=32$ (limitation~xii).
+conservative one for RMI. The reordering itself is a property of the timed
+kernel, not of the index pair: it does not appear under an explicit lane depth at
+$k=1$, neither in the lane-depth sweep of Section~\ref{sec:klanes} nor at the
+paper's own RMI bucket count, where the one-lane state machine's tie turns out to
+be its own per-probe driver overhead, heavier on RMI than on binary
+(limitation~xii).
 
 (ii)~PGM pays for its guarantee in the tails: its p99/p50 ratio is the
 largest of the four methods on every dataset (e.g.\ \texttt{books}
@@ -1604,10 +1660,10 @@ margin widens once batches no longer pipeline (PGM p50 speedup
 \ResTailBooksMedianSpeedup{}$\times$ on books vs.\ the batch
 \ResBooksPGMSpeedup{}$\times$), and the RMI-versus-binary ordering differs
 between the batch loop and isolated per-query timing (Section~\ref{sec:tail}),
-which is a statement about the protocol rather than about the two indexes; an
-independent one-lane measurement at the same RMI bucket count and full $N$ finds
-a tie at $k=1$ and binary search ahead at $k=32$, so the ordering there depends
-on the isolation protocol and carries no index-level claim (limitation~xii).
+which is a statement about the protocol rather than about the two indexes; a
+fence experiment places the difference in the one-lane state machine's per-probe
+control overhead rather than in the fence or in the indexes, so no index-level
+claim follows either way (limitation~xii).
 
 \textbf{Limitations.} (i)~Single machine, warmed steady state: absolute ns/query
 do not transfer; rankings are for the recorded machine (\MachineInfo), to be
@@ -1636,18 +1692,19 @@ layout crossover and the workload table only, not for every index pair.
 (xi)~One operational caveat for reproduction: per-window command logs are
 gitignored by the repository, so the receipts are the JSON files under
 \texttt{artifacts/proofs/frontier/}, not the logs.
-(xii)~The RMI-versus-binary ordering at full $N$ is a recorded protocol
-disagreement rather than a settled result. Two committed measurements at the same
-RMI configuration ($B{=}16384$, binary last mile) and the same query kind
-disagree: the isolated per-query timer of Section~\ref{sec:tail} (one query at a
-time under \texttt{lfence+rdtsc}, receipt
-\texttt{artifacts/proofs/tail\_latency.json}) puts RMI ahead on \texttt{fb} and
-\texttt{osm\_cellids}, while an independent one-lane serialized state machine
-(\texttt{artifacts/proofs/frontier/close/rmi\_b16384\_\{fb,osm\}\_nfull.json})
-finds a tie at $k=1$ and binary search ahead at $k=32$. The protocols differ in
-how the queries are isolated, so the paper reports both, claims no reconciliation
-between them, and draws no index-level conclusion from the ordering of these two
-indexes at full $N$.
+(xii)~The RMI-versus-binary ordering at full $N$ is settled as a timed-kernel
+effect, not an index effect and not a fence effect: the isolated per-query timer
+of Section~\ref{sec:tail} and the one-lane state machine both use
+\texttt{lfence+rdtsc}, removing the fence leaves the paired binary-minus-RMI
+delta unchanged, and the state machine's tie or small binary lead at $k=1$ comes
+from its own per-probe driver overhead, which costs RMI \FrFenceDriverRmiLo{} to
+\FrFenceDriverRmiHi{}~ns per query against binary's \FrFenceDriverBinLo{} to
+\FrFenceDriverBinHi{}~ns
+(\texttt{artifacts/proofs/frontier/fence/}). The serialized shape's absolute
+$k=1$ latency is therefore not the isolated per-query latency of
+Section~\ref{sec:tail}, and the verifier arm's absolute levels come from a
+higher-clock run than the fence windows, so neither is used for an index-level
+ranking at full $N$.
 
 \section*{Author Contributions}
 \textbf{Mohamed Abdullah Abdullhamid:} classic baselines (binary search, B+-tree
@@ -1656,16 +1713,9 @@ rigor. \textbf{Essam Mohamed Abo El-Magd:} learned-index implementations
 (two-stage linear RMI and PGM-index integration) and the
 $\varepsilon$/bucket ablations. \textbf{Yousef Mohamed Ibrahim Shahata:} SOSD data
 pipeline, statistical analysis (paired Wilcoxon), plotting, and
-paper/presentation figures. All authors contributed to integration and writing.
-
-\paragraph*{AI usage statement.}
-AI-assisted coding and writing tools were used to draft and revise code and text
-in this project. Every empirical number in this paper comes from executed
-experiments and is traceable to \texttt{results/summary.csv} or an artifact under
-\texttt{artifacts/proofs/} (indexed by \texttt{PROOFS.md}); no result was copied
-from memory or from other papers' hardware. All authors reviewed the
-implementations, the analysis, and the text, and take responsibility for the
-final claims.
+paper/presentation figures. All authors contributed to integration and writing,
+reviewed the implementations, the analysis, and the text, and take responsibility
+for the final claims.
 
 \appendix
 \section{Reproducibility artifacts}

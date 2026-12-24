@@ -126,6 +126,7 @@ struct Options {
     std::size_t pgm_eps = 64;
     std::size_t rmi_buckets = 1024;
     // perf mode
+    bool plain_timer = false;
     bool perf = false;
     bool perf_inner = false;
     bool perf_probe = false;
@@ -160,6 +161,7 @@ void usage() {
         "  --max-competitor-pct X    refuse when a foreign process exceeds this pcpu (default 15)\n"
         "  --iqr-max-rel X           flag a group noisy above this relative IQR (default 0.25)\n"
         "  --pin-core C              sched_setaffinity to core C before timing\n"
+        "  --plain-timer             serialized/pipelined/two-stage timer uses plain rdtsc (no lfence)\n"
         "  --pgm-eps E               PGM epsilon (default 64)\n"
         "  --rmi-buckets B           RMI buckets (default 1024)\n"
         "  --perf                    hardware-counter mode over the four main indexes\n"
@@ -274,6 +276,8 @@ Options parse_args(int argc, char** argv) {
             opt.iqr_max_rel = std::stod(next());
         } else if (a == "--pin-core") {
             opt.pin_core = static_cast<int>(parse_size(next(), "--pin-core"));
+        } else if (a == "--plain-timer") {
+            opt.plain_timer = true;
         } else if (a == "--pgm-eps") {
             opt.pgm_eps = parse_size(next(), "--pgm-eps");
         } else if (a == "--rmi-buckets") {
@@ -620,7 +624,7 @@ struct NullStepper {
     bool fell_back(const State&) const { return false; }
 };
 
-template <class Stepper>
+template <class Stepper, bool Fenced = true>
 RunResult run_kway_shape(const Stepper& st, Shape shape, std::size_t k, const Keys& q,
                          double ns_per_tick) {
     RunResult r;
@@ -637,7 +641,7 @@ RunResult run_kway_shape(const Stepper& st, Shape shape, std::size_t k, const Ke
         const std::size_t g = std::min(k, q.size() - i);
         std::size_t live = 0;
         for (std::size_t l = 0; l < g; ++l) {
-            t0[l] = read_timer();
+            t0[l] = Fenced ? read_timer() : read_timer_plain();
             states[l] = st.begin(q[i + l]);
             if (two_stage) {
                 while (!states[l].done && st.in_stage1(states[l])) {
@@ -648,7 +652,7 @@ RunResult run_kway_shape(const Stepper& st, Shape shape, std::size_t k, const Ke
                 st.prefetch_next(states[l]);
             }
             if (states[l].done) {
-                const std::uint64_t t1 = read_timer();
+                const std::uint64_t t1 = Fenced ? read_timer() : read_timer_plain();
                 lat.push_back(static_cast<double>(t1 - t0[l]) * ns_per_tick);
                 if (st.fell_back(states[l])) {
                     ++r.fallbacks;
@@ -667,7 +671,7 @@ RunResult run_kway_shape(const Stepper& st, Shape shape, std::size_t k, const Ke
                 const bool done = st.advance(states[l], q[i + l]);
                 ++r.probes;
                 if (done) {
-                    const std::uint64_t t1 = read_timer();
+                    const std::uint64_t t1 = Fenced ? read_timer() : read_timer_plain();
                     lat.push_back(static_cast<double>(t1 - t0[l]) * ns_per_tick);
                     if (st.fell_back(states[l])) {
                         ++r.fallbacks;
@@ -814,32 +818,41 @@ BuiltIndex build_one(IndexKind kind, const Options& opt, const Keys& data) {
 
 // Runs one (shape, k) measurement, dispatching on the concrete index type so
 // the steppers stay inlined.
-RunResult run_one(const BuiltIndex& b, Shape shape, std::size_t k, const Keys& q,
-                  double ns_per_tick) {
+template <bool Fenced>
+RunResult run_one_impl(const BuiltIndex& b, Shape shape, std::size_t k, const Keys& q,
+                       double ns_per_tick) {
     if (shape == Shape::Batch) {
         return run_batch_shape(*b.index, q, ns_per_tick);
     }
     switch (b.kind) {
         case IndexKind::Binary: {
             const BinaryStepper st(*b.data);
-            return run_kway_shape(st, shape, k, q, ns_per_tick);
+            return run_kway_shape<BinaryStepper, Fenced>(st, shape, k, q, ns_per_tick);
         }
         case IndexKind::Eytzinger: {
             const EytzingerStepper st(*b.eytz);
-            return run_kway_shape(st, shape, k, q, ns_per_tick);
+            return run_kway_shape<EytzingerStepper, Fenced>(st, shape, k, q, ns_per_tick);
         }
         case IndexKind::Pgm: {
             const PgmStepper st(*b.pgm);
-            return run_kway_shape(st, shape, k, q, ns_per_tick);
+            return run_kway_shape<PgmStepper, Fenced>(st, shape, k, q, ns_per_tick);
         }
         case IndexKind::Rmi: {
             const RmiStepper st(*b.rmi);
-            return run_kway_shape(st, shape, k, q, ns_per_tick);
+            return run_kway_shape<RmiStepper, Fenced>(st, shape, k, q, ns_per_tick);
         }
         case IndexKind::Tlx:
             break;
     }
     throw std::runtime_error("no stepper for index " + b.name);
+}
+
+RunResult run_one(const BuiltIndex& b, Shape shape, std::size_t k, const Keys& q,
+                  double ns_per_tick, bool plain_timer = false) {
+    if (plain_timer) {
+        return run_one_impl<false>(b, shape, k, q, ns_per_tick);
+    }
+    return run_one_impl<true>(b, shape, k, q, ns_per_tick);
 }
 
 bool shape_supported(const BuiltIndex& b, Shape shape) {
@@ -1133,7 +1146,7 @@ void write_json_receipt(const std::string& path, const Options& opt, const Gate&
         out << (i ? "," : "") << jstr(opt.kinds[i]);
     }
     out << "],\n";
-    out << "    \"timer\": " << jstr(calib.is_tsc ? "lfence+rdtsc" : "steady_clock") << ",\n";
+    out << "    \"timer\": " << jstr(calib.is_tsc ? (opt.plain_timer ? "rdtsc" : "lfence+rdtsc") : "steady_clock") << ",\n";
     out << "    \"ns_per_tick\": " << jnum(calib.ns_per_tick) << ",\n";
     out << "    \"tsc_ghz\": " << jnum(calib.tsc_ghz) << ",\n";
     out << "    \"null_overhead_ns\": {\"batch\": " << jnum(static_cast<double>(null_batch_ns))
@@ -1431,7 +1444,8 @@ int run_sweep(const Options& opt) {
                             r.kind = qk.name;
                             r.rep = rep;
                             r.null_overhead_ns = null_for_rep;
-                            r.run = run_one(b, sh, k, qk.keys, calib.ns_per_tick);
+                            r.run = run_one(b, sh, k, qk.keys, calib.ns_per_tick,
+                                            opt.plain_timer);
                             if (!opt.quiet) {
                                 std::fprintf(stderr,
                                              "%s %-10s k=%-2zu %-10s %-11s rep%zu mean %8.2f ns "
