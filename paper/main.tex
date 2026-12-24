@@ -379,8 +379,32 @@
 \newcommand{\FrGapUnexpFull}{78.0}
 \newcommand{\FrLTwoMissDeltaLo}{10.8}
 \newcommand{\FrLTwoMissDeltaHi}{19.6}
-\newcommand{\FrDramDeltaLo}{8.8}
-\newcommand{\FrDramDeltaHi}{9.5}
+%
+% Close-out windows (frontier/mlp-codesign at 662fbfa): RMI at the paper's
+% B=16384 in a one-lane serialized state machine at full N, and the DRAM
+% line-fill counts at k=32 with their linear-pricing arithmetic.
+% unavailable: <- artifacts/proofs/frontier/close/rmi_b16384_{fb,osm}_nfull.json,
+% artifacts/proofs/frontier/close/fill_summary.json (per_fill_service_time)
+\newcommand{\FrRmiCloseFbKoneDelta}{20.0}
+\newcommand{\FrRmiCloseFbKoneIqr}{95.2}
+\newcommand{\FrRmiCloseOsmKoneDelta}{0.0}
+\newcommand{\FrRmiCloseOsmKoneIqr}{35.1}
+\newcommand{\FrRmiCloseFbKthirtytwoDelta}{2454.7}
+\newcommand{\FrRmiCloseFbKthirtytwoRatio}{0.772}
+\newcommand{\FrRmiCloseOsmKthirtytwoDelta}{3396.5}
+\newcommand{\FrRmiCloseOsmKthirtytwoRatio}{0.703}
+\newcommand{\FrDramCloseEytzFifty}{16.38}
+\newcommand{\FrDramCloseBinaryFifty}{7.67}
+\newcommand{\FrDramCloseExtraFifty}{8.71}
+\newcommand{\FrDramCloseEytzFull}{16.74}
+\newcommand{\FrDramCloseBinaryFull}{6.21}
+\newcommand{\FrDramCloseExtraFull}{10.53}
+\newcommand{\FrFillServiceFifty}{90.5}
+\newcommand{\FrFillServiceFull}{91.6}
+\newcommand{\FrFillPriceFifty}{788}
+\newcommand{\FrFillPriceFull}{964}
+\newcommand{\FrGapCyclesFifty}{356.7}
+\newcommand{\FrGapCyclesFull}{333.6}
 \newcommand{\FrThpTwoMbinAtEight}{1.43}
 \newcommand{\FrThpFourKbinAtEight}{1.56}
 \newcommand{\FrWalkFourKBinary}{26.9}
@@ -436,8 +460,9 @@ per-query tail study (100,000 oracle-verified samples per configuration,
 serialized lookups) widens the learned margin and places RMI ahead of binary
 search on \texttt{fb}/\texttt{osm\_cellids}, where the pipelined batch loop
 ranks binary ahead; a controlled re-measurement shows the ordering is not a
-timer artifact, and an explicit-lane-depth experiment shows the effect is a
-property of the batch protocol rather than of the indexes.
+timer artifact, and an explicit-lane-depth experiment at the same RMI parameters
+does not reproduce it, so the ordering depends on the isolation protocol rather
+than on the indexes.
 \end{abstract}
 
 \section{Introduction}
@@ -865,13 +890,21 @@ cycle splits it as follows: \FrGapMispFifty{} percent branch mispredictions,
 percent true page walks, and \FrGapUnexpFifty{} percent unexplained; at the full
 key count the same split is \FrGapMispFull{}, \FrGapTlbFull{} and
 \FrGapWalkFull{} percent, with \FrGapUnexpFull{} percent unexplained. Eytzinger
-also touches \FrLTwoMissDeltaLo{} to \FrLTwoMissDeltaHi{} more L2 misses and
-\FrDramDeltaLo{} to \FrDramDeltaHi{} more DRAM fills per query at those two
-sizes, but pricing those linearly would over-attribute them, because they overlap
-with the miss latency the unexplained term already absorbs; we do not quote a
-share of the gap for DRAM fills. What the counters support is weaker than a
-cause: the crossover is a concurrency effect that TLB pressure accompanies but
-does not cause.
+also touches \FrLTwoMissDeltaLo{} to \FrLTwoMissDeltaHi{} more L2 misses per
+query at those two sizes. The DRAM lines it fills were counted too, and the
+counts refuse to be priced: at $k=32$ Eytzinger touches \FrDramCloseExtraFifty{}
+more DRAM lines per query than binary search at $n=50$M
+(\FrDramCloseEytzFifty{} against \FrDramCloseBinaryFifty{}) and
+\FrDramCloseExtraFull{} more at the full key count (\FrDramCloseEytzFull{}
+against \FrDramCloseBinaryFull{}), and pricing those at the measured service time
+of one fill (\FrFillServiceFifty{} ns at 50M, \FrFillServiceFull{} ns at full
+$N$) gives \FrFillPriceFifty{} and \FrFillPriceFull{} ns per query, far above the
+entire $k=32$ gap in those windows (\FrGapCyclesFifty{} and \FrGapCyclesFull{}
+cycles per query). The line fills are therefore real and larger, and they cannot
+be added linearly because they overlap, so the unexplained share stays
+unexplained at \FrGapUnexpFifty{} and \FrGapUnexpFull{} percent. What the
+counters support is weaker than a cause: the crossover is a concurrency effect
+that TLB pressure accompanies but does not cause.
 
 Two limits are measured rather than argued. Page walks are neither necessary nor
 sufficient for the crossover: with 2MB pages binary search still wins on
@@ -1234,15 +1267,24 @@ grows from the batch \ResBooksPGMSpeedup{}$\times$ to
 \ResTailBooksMedianSpeedup{}$\times$, and even PGM's p99
 (\ResTailBooksPGMTail{}~ns) stays below binary's p50. The same effect places
 RMI ahead of binary on \texttt{fb} and \texttt{osm\_cellids}, where the batch
-protocol has RMI slower (single configuration, and a different one from the
-lane-depth sweep of Section~\ref{sec:klanes}: this measurement uses the paper's
-own RMI parameters, $B{=}16384$ with a binary last mile, where that sweep runs
-$B{=}1024$, so the two cannot be compared; see limitation~xii): isolated p50/p99
-favor RMI on both
+protocol has RMI slower: isolated p50/p99 favor RMI on both
 (\texttt{fb}: \ResTailFbRMIMed{}/\ResTailFbRMITail{} vs.\ binary
 \ResTailFbBinaryMed{}/\ResTailFbBinaryTail{}~ns; \texttt{osm\_cellids}:
 \ResTailOsmRMIMed{}/\ResTailOsmRMITail{} vs.\ \ResTailOsmBinaryMed{}/
-\ResTailOsmBinaryTail{}~ns).
+\ResTailOsmBinaryTail{}~ns). An independent one-lane measurement, at the paper's
+own RMI parameters ($B{=}16384$, binary last mile) and the same query kind at
+full $N$, does not reproduce that ordering: at $k=1$ the paired binary-minus-RMI
+p50 delta is a tie on both datasets (\FrRmiCloseFbKoneDelta{}~ns, IQR
+\FrRmiCloseFbKoneIqr{}, on \texttt{fb}; \FrRmiCloseOsmKoneDelta{}~ns, IQR
+\FrRmiCloseOsmKoneIqr{}, on \texttt{osm\_cellids}), and at $k=32$ binary search
+is ahead by \FrRmiCloseFbKthirtytwoDelta{}~ns on \texttt{fb} (ratio of p50
+medians \FrRmiCloseFbKthirtytwoRatio{}) and \FrRmiCloseOsmKthirtytwoDelta{}~ns on
+\texttt{osm\_cellids} (\FrRmiCloseOsmKthirtytwoRatio{};
+\texttt{artifacts/proofs/frontier/close/rmi\_b16384\_\{fb,osm\}\_nfull.json},
+against \texttt{artifacts/proofs/tail\_latency.json} for the timer above). The
+ordering between these two indexes at full $N$ therefore depends on the isolation
+protocol, and no index-level claim follows from it either way
+(limitation~xii).
 
 A controlled re-measurement (\texttt{tail\_reversal\_verify.json}: 100,000
 queries per index and kind, one build, the same query set and the same
@@ -1282,10 +1324,10 @@ and its absolute ns are correspondingly higher), so it is cited for ordering
 and overhead only. The batch-based claims of Section~\ref{sec:analysis} are
 protocol statements; both views are reported, and the batch view is the
 conservative one for RMI. The reordering itself is a property of the protocol,
-not of the index pair: it does not appear under an explicit lane depth at
-$k=1$ on either dataset (Section~\ref{sec:klanes}), although that sweep runs a
-different RMI bucket count, so it is a statement of its own and not a
-reconciliation (limitation~xii).
+not of the index pair: it does not appear under an explicit lane depth at $k=1$,
+neither in the lane-depth sweep of Section~\ref{sec:klanes} nor at the paper's
+own RMI bucket count, where an independent one-lane measurement finds a tie at
+$k=1$ and binary search ahead at $k=32$ (limitation~xii).
 
 (ii)~PGM pays for its guarantee in the tails: its p99/p50 ratio is the
 largest of the four methods on every dataset (e.g.\ \texttt{books}
@@ -1562,10 +1604,10 @@ margin widens once batches no longer pipeline (PGM p50 speedup
 \ResTailBooksMedianSpeedup{}$\times$ on books vs.\ the batch
 \ResBooksPGMSpeedup{}$\times$), and the RMI-versus-binary ordering differs
 between the batch loop and isolated per-query timing (Section~\ref{sec:tail}),
-which is a statement about the protocol rather than about the two indexes; in the
-lane-depth sweep's own configuration neither pair reverses there either, but that
-sweep ran a different RMI bucket count, so the two are not compared
-(limitation~xii).
+which is a statement about the protocol rather than about the two indexes; an
+independent one-lane measurement at the same RMI bucket count and full $N$ finds
+a tie at $k=1$ and binary search ahead at $k=32$, so the ordering there depends
+on the isolation protocol and carries no index-level claim (limitation~xii).
 
 \textbf{Limitations.} (i)~Single machine, warmed steady state: absolute ns/query
 do not transfer; rankings are for the recorded machine (\MachineInfo), to be
@@ -1594,12 +1636,18 @@ layout crossover and the workload table only, not for every index pair.
 (xi)~One operational caveat for reproduction: per-window command logs are
 gitignored by the repository, so the receipts are the JSON files under
 \texttt{artifacts/proofs/frontier/}, not the logs.
-(xii)~The isolated-timing RMI-versus-binary ordering of Section~\ref{sec:tail}
-was measured with the paper's own RMI configuration ($B{=}16384$, binary last
-mile), while the independent lane-depth sweep of Section~\ref{sec:klanes} ran
-$B{=}1024$ at full $N$; the two configurations cannot be compared, so that
-ordering stands as a single-configuration result and a same-parameter
-re-measurement on a quiet host is required before camera-ready.
+(xii)~The RMI-versus-binary ordering at full $N$ is a recorded protocol
+disagreement rather than a settled result. Two committed measurements at the same
+RMI configuration ($B{=}16384$, binary last mile) and the same query kind
+disagree: the isolated per-query timer of Section~\ref{sec:tail} (one query at a
+time under \texttt{lfence+rdtsc}, receipt
+\texttt{artifacts/proofs/tail\_latency.json}) puts RMI ahead on \texttt{fb} and
+\texttt{osm\_cellids}, while an independent one-lane serialized state machine
+(\texttt{artifacts/proofs/frontier/close/rmi\_b16384\_\{fb,osm\}\_nfull.json})
+finds a tie at $k=1$ and binary search ahead at $k=32$. The protocols differ in
+how the queries are isolated, so the paper reports both, claims no reconciliation
+between them, and draws no index-level conclusion from the ordering of these two
+indexes at full $N$.
 
 \section*{Author Contributions}
 \textbf{Mohamed Abdullah Abdullhamid:} classic baselines (binary search, B+-tree
