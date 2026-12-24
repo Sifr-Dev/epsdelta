@@ -1,0 +1,10 @@
+{
+  "schema": "epsdelta.frontier.memory_probe/1",
+  "timestamp": "2026-12-24T02:02:32Z",
+  "hostname": "mobilis",
+  "tsc_ghz": 3.093809131,
+  "loadavg": "0.78 0.65 0.70 1/1260 534958",
+  "pinned_cpu": -1,
+  "pointer_chase": [{"working_set_bytes": 1024, "ns_per_dependent_access": 0.8809092238, "accesses": 200000}, {"working_set_bytes": 4096, "ns_per_dependent_access": 0.8809593239, "accesses": 200000}, {"working_set_bytes": 16384, "ns_per_dependent_access": 0.881109624, "accesses": 200000}, {"working_set_bytes": 65536, "ns_per_dependent_access": 2.681054212, "accesses": 200000}, {"working_set_bytes": 262144, "ns_per_dependent_access": 3.374489039, "accesses": 200000}, {"working_set_bytes": 1048576, "ns_per_dependent_access": 9.938247222, "accesses": 200000}, {"working_set_bytes": 4194304, "ns_per_dependent_access": 9.756534332, "accesses": 200000}, {"working_set_bytes": 8388608, "ns_per_dependent_access": 10.4092257, "accesses": 393216}, {"working_set_bytes": 16777216, "ns_per_dependent_access": 34.06025346, "accesses": 786432}, {"working_set_bytes": 33554432, "ns_per_dependent_access": 68.0629044, "accesses": 1572864}, {"working_set_bytes": 67108864, "ns_per_dependent_access": 79.90109568, "accesses": 3145728}, {"working_set_bytes": 134217728, "ns_per_dependent_access": 83.50883752, "accesses": 6291456}, {"working_set_bytes": 268435456, "ns_per_dependent_access": 88.76173277, "accesses": 12582912}, {"working_set_bytes": 536870912, "ns_per_dependent_access": 89.84949761, "accesses": 25165824}],
+  "stream_read": [{"working_set_bytes": 1048576, "ns_per_byte": 0.03365562154}, {"working_set_bytes": 16777216, "ns_per_byte": 0.04731567576}, {"working_set_bytes": 134217728, "ns_per_byte": 0.03647257472}]
+}

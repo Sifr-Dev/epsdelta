@@ -70,20 +70,29 @@ for a in $(seq 1 "$ATTEMPTS"); do
     prewait "$LIMIT" || { echo "=== prewait timed out for attempt $a"; continue; }
     TMP=$(mktemp)
     {
-        echo "scripts/close_window_payload.py --name $NAME --mode $MODE --attempt $a --attempts-planned $ATTEMPTS --need 12 --gate-timeout $GATE_TIMEOUT --receipt $ROOT/$RECEIPT_REL --sample-out $ROOT/artifacts/proofs/frontier/close/gate_$NAME.json -- bash -c '$PAYLOAD_CMD'"
+        echo "taskset -c 0 scripts/close_window_payload.py --name $NAME --mode $MODE --attempt $a --attempts-planned $ATTEMPTS --need 12 --gate-timeout $GATE_TIMEOUT --receipt $ROOT/$RECEIPT_REL --sample-out $ROOT/artifacts/proofs/frontier/close/gate_$NAME.json -- bash -c '$PAYLOAD_CMD'"
     } >"$TMP"
     echo "=== $NAME attempt $a/$ATTEMPTS mode=$MODE $(date -u +%Y-%m-%dT%H:%M:%SZ)"
     "$ROOT/scripts/close_window.sh" "$NAME" <"$TMP"
     rm -f "$TMP"
     wrc=$(sed -n 's/.*"rc": \([0-9-]*\).*/\1/p' \
           "$ROOT/artifacts/proofs/frontier/close/windows/$NAME.json" 2>/dev/null | head -1)
-    rrc=$(python3 - "$ROOT/$RECEIPT" <<'EOF'
+    rrc=$(python3 - "$ROOT/$RECEIPT" "$ROOT/artifacts/proofs/frontier/close/gate_$NAME.json" <<'EOF'
 import json,sys
-try:
-    d=json.load(open(sys.argv[1]))
-    print(d.get("gate",{}).get("measurement_rc", d.get("metadata",{}).get("valid")))
-except Exception:
-    print("none")
+for p in sys.argv[1:]:
+    try:
+        d=json.load(open(p))
+        v=d.get("gate",{}).get("measurement_rc")
+        if v is None and "accepted" in d:
+            v=d.get("measurement_rc")
+        if v is not None:
+            print(v)
+            raise SystemExit
+    except SystemExit:
+        raise
+    except Exception:
+        pass
+print("none")
 EOF
 )
     echo "=== $NAME attempt $a window_rc=${wrc:-none} measurement_rc=${rrc:-none}"

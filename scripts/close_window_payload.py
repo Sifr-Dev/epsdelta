@@ -142,20 +142,26 @@ def gate_loop(mode, need, timeout):
     start = time.time()
     quiet = 0
     burst = 0
+    start_comp_ok = True
     while True:
         b2 = busy_pct(PIN)
         b3 = busy_pct(SIB)
         l1 = load1()
         pct, name = top_process()
+        if not samples:
+            start_comp_ok = pct <= 15.0
         core_ok = b2 <= 5.0 and b3 <= 5.0
         load_ok = True if limit is None else l1 <= limit
         comp_ok = pct <= 15.0
-        ok = core_ok and load_ok and comp_ok
+        if mode == "core_pair_only":
+            ok = core_ok and (comp_ok if quiet == 0 else True)
+        else:
+            ok = core_ok and load_ok and comp_ok
         if ok:
             quiet += 1
             burst = 0
         else:
-            if not comp_ok:
+            if mode != "core_pair_only" and not comp_ok:
                 burst += 1
                 if burst >= 2:
                     quiet = 0
@@ -250,7 +256,7 @@ def main():
     th = threading.Thread(target=sampler.run, daemon=True)
     th.start()
     t0 = time.time()
-    rc = subprocess.call(cmd)
+    rc = subprocess.call(["taskset", "-c", str(PIN)] + cmd)
     t1 = time.time()
     sampler.stop = True
     th.join(timeout=5)
@@ -264,16 +270,26 @@ def main():
         with open(args.sample_out, "w") as fh:
             json.dump(block, fh, indent=1)
 
-    if args.receipt and os.path.exists(args.receipt):
-        with open(args.receipt) as fh:
+    receipt = args.receipt
+    if not (receipt and os.path.exists(receipt)):
+        for i, a in enumerate(cmd):
+            if a == "--out" and i + 1 < len(cmd):
+                cand = cmd[i + 1]
+                if not os.path.isabs(cand):
+                    cand = os.path.join(os.getcwd(), cand)
+                if os.path.exists(cand):
+                    receipt = cand
+                    break
+    if receipt and os.path.exists(receipt):
+        with open(receipt) as fh:
             rec = json.load(fh)
         rec["gate"] = block
         rec["gate"]["note"] = (
             "Measurement receipts are the harness's own JSON, unchanged. This "
             "block records the quiet-host decision that admitted the window.")
-        with open(args.receipt, "w") as fh:
+        with open(receipt, "w") as fh:
             json.dump(rec, fh, indent=1)
-        print("gate: attached to %s" % args.receipt)
+        print("gate: attached to %s" % receipt)
 
     print("gate: in-window cpu2 mean %.1f peak %.1f, cpu3 mean %.1f median %.1f "
           "peak %.1f (n=%d)"

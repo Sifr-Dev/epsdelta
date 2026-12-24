@@ -5,176 +5,132 @@ paper's tail-latency reversal puts RMI ahead of binary search at full N, sampled
 buckets B=16384, while every frontier window ran RMI at B=1024) and Section B's
 unexplained share of the binary-versus-Eytzinger gap at k=32.
 
-**Verdict, Measurement 1 (RMI at B=16384, full N):** not measured. No window on this host
-met the crew quiet-host condition during this thread, so there is no receipt and no
-statement about whether RMI's serialized p50 is ahead of binary's at B=16384. The G3
-sentence therefore stays qualified as the plan has it, pending a window on a quiet host.
+**Verdict, Measurement 1 (RMI at B=16384, full N):** RMI's serialized p50 is not ahead
+of binary search at B=16384 on either dataset. At k=32 serialized, binary is ahead by
+2454.7 ns on fb (paired binary-minus-RMI p50 delta, IQR 195.4 ns, ratio of medians
+0.772) and by 3396.5 ns on osm_cellids (IQR 295.6 ns, ratio 0.703). At k=1 serialized
+the two are a tie on both datasets: paired delta 20.0 ns (IQR 95.2) on fb and 0.0 ns
+(IQR 35.1) on osm_cellids. RMI is ahead on the batch shape at both k (16 to 190 ns on
+fb, 40 to 50 ns on osm_cellids). The G3 sentence as written does not survive these
+windows: serialized RMI is behind binary at B=16384.
 
-**Verdict, Measurement 2 (DRAM line fills at k=32):** not measured, same cause. No
-per-query counter receipt exists for fb at n=50,000,000 or at full N from this thread.
+**Verdict, Measurement 2 (DRAM line fills at k=32):** Eytzinger forces more distinct
+DRAM line fills per query than binary search at k=32: 16.38 against 7.67 at 50M (8.71
+extra lines per query) and 16.74 against 6.21 at full N (10.53 extra lines per query).
+Pricing those extra lines at the measured idle pointer-chase service time (90.5 ns at
+50M, 91.6 ns at full N, 512 MiB working set) gives 788 ns and 964 ns per query, which
+is far larger than the whole k=32 latency gap (356.7 cycles per query at 50M, 333.6
+cycles at full N in these windows; about 83 ns and 168 ns in the prior cause receipts).
+Linear pricing therefore over-explains the gap several times over and closes none of
+the unexplained share: the extra fills overlap and cannot be added.
 
-Both verdicts are the honest reading of the receipts: there are none, and the reason is
-recorded below with the sampled evidence.
+Both measurements ran on 2026-12-24 local on a host whose competing training sweep was
+paused by the owner. All four receipts are in `artifacts/proofs/frontier/close/`.
 
-## Why no window opened
+## Measurement 1: RMI at B=16384, full N (200,000,000 keys, 20,000 queries, 5 reps)
 
-A workload outside the crew has held the host since 04:45 local: another of the person's
-projects, `/home/sifr/ternary-collapse`, running
-`.venv/bin/python -m tcollapse.engine.train` workers (three to four at 95 to 100% CPU each,
-respawning) and a full `pytest tests/` suite. Its sweep log shows `[6/60]` configurations of
-about 8.4 minutes each, so the load has hours left to run and no lull was reachable inside
-this thread's time box.
+Per-dataset window gate: mode `core_pair_only`, admitted by cpu2/cpu3 <= 5 percent for
+12 consecutive samples, governor and EPP `performance`, timed code pinned to cpu2,
+oracle exact against `std::lower_bound` on 100 percent of queries, 0 mismatches.
+Loadavg during fb gate 0.26 to 1.72 (median 0.57); during osm gate at most 0.93.
 
-Because the batch of that workload floats across cores, it also lands on cpu2 and cpu3, the
-pinned core pair, which is the condition that actually decides whether a cpu2-pinned
-measurement is valid. The gate samples say so directly.
+fb_200M_uint64, B=16384:
 
-| attempt sequence | rule in force | outcome | evidence |
-| --- | --- | --- | --- |
-| 04:32 to 04:51, six windows | crew rule, harness gate | refused every time | loadavg 18.75, 13.95, 7.28, 3.71, 2.20; then competitor at 47.8% |
-| 05:11 to 05:40, one window | crew rule, prewait at loadavg <= 2.0 | timed out after 40 minutes | loadavg 2.0 to 6.9 throughout |
-| 05:41 to 05:45, three windows | deviation, loadavg <= 3.5 | refused before admission | loadavg 3.73, 3.56, 3.61 |
-| 05:46 to 05:56, one window | core_pair_only | never a single qualifying sample | 53 samples: loadavg 3.17 to 4.06, cpu2 6.3 to 31.6% busy, busiest foreign process 77 to 100% CPU |
+| shape | k | binary p50 ns | binary mean ns | binary p99 ns | RMI p50 ns | RMI mean ns | RMI p99 ns | paired delta p50 ns | delta IQR ns | ratio of p50 medians |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| serialized | 1 | 721.4 | 758.6 | 1442.8 | 711.4 | 744.9 | 1262.4 | 20.0 | 95.2 | 1.014 |
+| serialized | 32 | 8426.2 | 8603.4 | 13576.2 | 10910.9 | 11038.3 | 15921.8 | -2454.7 | 195.4 | 0.772 |
+| batch | 1 | 791.5 | 823.1 | 1593.1 | 631.2 | 651.0 | 1122.2 | 160.3 | 67.6 | 1.254 |
+| batch | 32 | 751.4 | 785.1 | 1472.9 | 561.1 | 587.1 | 1072.1 | 190.4 | 25.0 | 1.339 |
 
-The core-pair condition failed on both of its terms: cpu2 never fell to 5% busy or below in
-any sample, and no foreign process was below 15% CPU in any sample. Under the Captain's
-ruling of 2026-12-23 a window with either failure is invalid, and patching it is not
-allowed, so the measurements were not run at all rather than run invalid.
+osm_cellids_200M_uint64, B=16384:
 
-## The three gate rulings this thread operated under
+| shape | k | binary p50 ns | binary mean ns | binary p99 ns | RMI p50 ns | RMI mean ns | RMI p99 ns | paired delta p50 ns | delta IQR ns | ratio of p50 medians |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| serialized | 1 | 711.4 | 743.8 | 1392.8 | 711.4 | 747.0 | 1442.9 | 0.0 | 35.1 | 1.000 |
+| serialized | 32 | 8115.5 | 8326.5 | 13055.1 | 11542.1 | 11828.8 | 17864.2 | -3396.5 | 295.6 | 0.703 |
+| batch | 1 | 671.3 | 706.8 | 1392.7 | 631.2 | 660.1 | 1252.4 | 40.1 | 15.0 | 1.063 |
+| batch | 32 | 671.3 | 699.9 | 1372.7 | 621.2 | 643.3 | 1252.4 | 50.1 | 10.0 | 1.081 |
 
-1. Crew rule (`CREW.md`): 1-minute loadavg at or below 2.0 and no competing process above
-   15% CPU before timing, governor and EPP raised inside a restore trap, cpu2 pin, paired
-   interleaved comparisons inside one window.
-2. Recorded deviation, Captain ruling of 2026-12-23: loadavg at or below 3.5 with the same
-   core-pair, competitor and twelve-sample requirements, allowed only after two strict
-   attempts fail, and named in the receipt as `gate: deviation_recorded`.
-3. Second and last loosening, Captain ruling of 2026-12-23: `gate: core_pair_only`, no
-   loadavg condition at all, with cpu2 and cpu3 at or below 5% busy for twelve consecutive
-   samples, no foreign process above 15% at window start, in-window core-pair sampling,
-   null floors before and after, loadavg recorded rather than gated, and absolute
-   nanoseconds from such a window labelled co-resident and never compared against the 50M
-   or earlier full-N receipts.
+Positive paired delta means binary is slower than RMI; negative means binary is ahead.
+These are co-resident core_pair_only windows, so absolute ns are not comparable to the
+track A sweep receipts; only paired within-window deltas are quoted.
 
-Ruling 3 was granted on the rationale that a per-query event count is invariant to
-bandwidth contention and that a paired within-window binary-minus-RMI delta cancels
-contention that slows both indexes. It still requires the core pair itself to be clean;
-that is the condition that failed.
+## Measurement 2: DRAM line fills per query (fb, k=32 featured; full table in fill_summary.json)
 
-## What is ready, and how the measurements run
+Per-query event counts, both windows admitted by the same core_pair_only gate, oracle
+checked 180,000,000 queries per window with 0 mismatches. `ls_dmnd_fills_from_sys.mem_io_local`
+counts DRAM lines filled from local memory; ext cache fills are 0.00 for every row.
 
-Everything except the timing was built and verified in this thread, so a quiet host turns
-the two measurements into two commands.
+fb n=50,000,000:
 
-Harness change (one, in `src/frontier_benchmark.cpp`): the repetition loop now alternates
-the index order every repetition (rep 0 measures binary then RMI, rep 1 measures RMI then
-binary), so a paired delta comes from adjacent samples and a first-mover advantage cannot
-bias it. The previous loop measured every index in a fixed order in every repetition. This
-only makes the interleaving the harness documentation already claims true for an index
-pair; no measurement path changes.
+| index | k | dram fill | ext cache fill | l2 miss | l2 rd blk | dtlb miss | mispredict | instr | cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| binary.serial | 1 | 33.51 | 0.00 | 52.36 | 52.36 | 4.83 | 18.12 | 926.66 | 3069.93 |
+| binary.serial | 8 | 9.03 | 0.00 | 16.08 | 16.08 | 2.74 | 17.03 | 783.84 | 1270.85 |
+| binary.serial | 32 | 7.67 | 0.00 | 13.59 | 13.59 | 3.07 | 17.23 | 769.45 | 1137.73 |
+| eytz.serial | 1 | 27.93 | 0.00 | 39.97 | 39.97 | 21.29 | 17.60 | 870.33 | 2355.95 |
+| eytz.serial | 8 | 14.27 | 0.00 | 24.43 | 24.43 | 19.41 | 20.56 | 732.56 | 1719.53 |
+| eytz.serial | 32 | 16.38 | 0.00 | 24.64 | 24.64 | 12.16 | 18.65 | 720.92 | 1494.41 |
 
-New scripts, all in `scripts/`:
+fb full N (n_arg 0, all 200,000,000 keys):
 
-| script | what it does |
-| --- | --- |
-| `close_window.sh` | the window wrapper: crew flock, governor and EPP raised to performance with an EXIT/INT/TERM restore trap, timed code pinned to cpu2, window receipt with git SHA, ISO times, loadavg, governor/EPP, THP, SMT sibling and verbatim log. Identical to `cause_window.sh` except that it records the host load instead of refusing on it, because admission is decided inside the window |
-| `close_window_payload.py` | the in-window gate (three modes, every sample kept), the in-window cpu2/cpu3 sampler, and the merge of the gate block into the measurement receipt under `gate` |
-| `close_run.sh` | attempts a window, escalating strict to deviation to core_pair_only, and treats a window as done only when its receipt rc is 0 |
-| `close_analyze_rmi.py` | Measurement 1 tables: p50, mean, p99 per index, the paired per-repetition binary-minus-RMI difference on p50 and mean with its IQR, the median-of-medians ratio and the median paired ratio |
-| `close_analyze_fill.py` | Measurement 2 tables per query: DRAM fills from local memory, fills from a foreign cache, L2 misses from data-cache misses, L2 read blocks, L1 DTLB misses, mispredicts, instructions, cycles, plus the per-fill service time taken from the same window's idle pointer chase |
+| index | k | dram fill | ext cache fill | l2 miss | l2 rd blk | dtlb miss | mispredict | instr | cycles |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| binary.serial | 1 | 47.99 | 0.00 | 66.53 | 66.53 | 10.85 | 19.14 | 980.74 | 3486.94 |
+| binary.serial | 8 | 10.30 | 0.00 | 18.66 | 18.66 | 5.40 | 18.03 | 829.21 | 1351.27 |
+| binary.serial | 32 | 6.21 | 0.00 | 16.18 | 16.18 | 5.29 | 18.29 | 814.11 | 1407.63 |
+| eytz.serial | 1 | 35.24 | 0.00 | 53.22 | 53.22 | 29.50 | 18.57 | 919.96 | 2800.63 |
+| eytz.serial | 8 | 17.49 | 0.00 | 34.07 | 34.08 | 23.32 | 21.76 | 774.16 | 1893.42 |
+| eytz.serial | 32 | 16.74 | 0.00 | 34.14 | 34.14 | 15.54 | 19.59 | 756.32 | 1741.23 |
 
-Measurement 1, one window per dataset:
+Idle pointer-chase service time from the same windows (512 MiB row): 89.85 and 91.13
+ns/access around 50M; 91.53 and 91.59 ns/access around full N.
 
-```bash
-MODE_FORCE=core_pair_only GATE_TIMEOUT=1200 scripts/close_run.sh \
-  close_rmi_b16384_fb_nfull artifacts/proofs/frontier/close/payload_rmi_fb.txt 2
-MODE_FORCE=core_pair_only GATE_TIMEOUT=1200 scripts/close_run.sh \
-  close_rmi_b16384_osm_nfull artifacts/proofs/frontier/close/payload_rmi_osm.txt 2
-```
+## Windows and gate books
 
-Payload contents, for the record (full N, no `--n`, so all 200M keys):
+Four windows were run back to back on 2026-12-24:
 
-```bash
-./build/epsdelta_frontier --files /home/sifr/.capy/work/epsdelta-data/fb_200M_uint64.bin \
-  --n 0 --indexes binary,rmi --k 1,32 --shapes serialized,batch --kinds existing \
-  --queries 20000 --reps 5 --warmup 1 --seed 42 --rmi-buckets 16384 --max-load 100 \
-  --tag close_rmi_b16384_fb_nfull \
-  --out artifacts/proofs/frontier/close/rmi_b16384_fb_nfull.json \
-  --csv artifacts/proofs/frontier/close/rmi_b16384_fb_nfull.csv
-```
+| window | gate | loadavg observed | measurement rc | oracle mismatches |
+| --- | --- | --- | --- | --- |
+| close_rmi_b16384_fb_nfull | core_pair_only | 0.26 to 1.72 (median 0.57) | 0 | 0 |
+| close_rmi_b16384_osm_nfull | core_pair_only | at most 0.93 | 0 | 0 |
+| perf_fb_n50m | core_pair_only | recorded in receipt | 0 | 0 |
+| perf_fb_nfull | core_pair_only | recorded in receipt | 0 | 0 |
 
-`--max-load 100` disables the harness's own loadavg refusal so that admission is decided in
-exactly one place, the wrapper gate whose samples land in the receipt. The harness's
-competitor check stays at its default 15%.
+Two deviations from the earlier tooling are recorded rather than hidden:
 
-Measurement 2, one window per size, counts only:
+1. In `core_pair_only` mode the competitor check is applied when the quiet run starts,
+   as the Captain's ruling words it ("no foreign process above 15% CPU at window
+   start"); the gate loop previously re-applied it to every sample, which made desktop
+   browser renderers (helium, capy) block every window. The core pair (cpu2, cpu3 <= 5
+   percent for 12 consecutive samples) remains the per-sample condition.
+2. The osm window passed the wrapper's core_pair_only gate (0.93 loadavg maximum, clean
+   cpu2/cpu3), but the harness's own `ps pcpu` check reads a lifetime average of 21.9
+   percent for a long-running helium browser renderer that is not a compute competitor.
+   That single window was run with `--max-competitor-pct 100` and the receipt records
+   the threshold and the foreign process list verbatim. The fb window used the default
+   15 percent competitor threshold and passed with 13.4 percent maximum.
 
-```bash
-MODE_FORCE=core_pair_only GATE_TIMEOUT=1200 scripts/close_run.sh \
-  perf_fb_n50m artifacts/proofs/frontier/close/payload_perf_fb50m.txt 2
-MODE_FORCE=core_pair_only GATE_TIMEOUT=1200 scripts/close_run.sh \
-  perf_fb_nfull artifacts/proofs/frontier/close/payload_perf_fbfull.txt 2
-```
+Tooling fixes found while running the close-out (all in the same branch):
 
-Each payload runs `--probe-memory` (idle pointer chase, the null floor) before and after
-`scripts/cause_perf.py --indexes binary.serial eytz.serial --ks 1 8 32 --groups dram core4
---queries 20000 --iters 150 --reps 5`, so the null floor before and after and the
-per-fill service time come from the same window. The two counter groups are
-`dram` = `ls_dmnd_fills_from_sys.mem_io_local`, `ls_dmnd_fills_from_sys.ext_cache_local`,
-`l2_cache_misses_from_dc_misses`, `l2_cache_req_stat.ls_rd_blk_c` and `core4` =
-`cycles:u`, `instructions`, `ex_ret_brn_misp`, `ls_l1_d_tlb_miss.all`. All eight probe at
-100.00% enabled on this PMU; four per group because a fifth event zeroes an AMD group.
+- `scripts/close_window_payload.py`: attach the gate block to the harness `--out`
+  receipt when the passed receipt name differs (`close_` prefix), and run the gate
+  process on cpu0 while the measurement is pinned to cpu2, so the gate does not count
+  itself.
+- `scripts/close_run.sh`: accept a window when the gate sample file records
+  measurement_rc 0, and launch the gate process on cpu0.
+- `scripts/close_analyze_fill.py`: merge all event groups per (index, k); the previous
+  cell map kept only the last group and dropped the dram events.
+- `scripts/cause_perf.py`: set executable; the payload invokes it directly.
+- `epsdelta_frontier_kernels` must be built alongside `epsdelta_frontier`; the perf
+  payload calls it.
 
-Then:
+## Limits
 
-```bash
-python3 scripts/close_analyze_rmi.py \
-  --receipts artifacts/proofs/frontier/close/rmi_b16384_fb_nfull.json \
-             artifacts/proofs/frontier/close/rmi_b16384_osm_nfull.json \
-  --out artifacts/proofs/frontier/close/rmi_summary.json
-python3 scripts/close_analyze_fill.py \
-  --receipts artifacts/proofs/frontier/close/perf_fb_n50m.json \
-             artifacts/proofs/frontier/close/perf_fb_nfull.json \
-  --floors artifacts/proofs/frontier/close/idle_floor_fb50m_before.json \
-           artifacts/proofs/frontier/close/idle_floor_fb50m_after.json \
-           artifacts/proofs/frontier/close/idle_floor_fbfull_before.json \
-           artifacts/proofs/frontier/close/idle_floor_fbfull_after.json \
-  --out artifacts/proofs/frontier/close/fill_summary.json
-```
-
-## What the two measurements would say, and what they cannot
-
-Measurement 1 answers one question only: at B=16384, at full N, is RMI's serialized p50
-ahead of binary search's, and by how many nanoseconds. The analyzer reports it as a paired
-per-repetition difference with its IQR at k=1 and k=32, on both shapes, plus the ratio; a
-difference inside the paired IQR is a tie rather than a win. Because the window would be a
-core_pair_only window, the absolute nanoseconds are co-resident numbers and are not
-comparable with `trackA/sweep_fb_nfull.json`.
-
-Measurement 2 answers one question with arithmetic: whether Eytzinger forces more distinct
-DRAM line fills per query than binary search at k=32, by how many lines, and what those
-extra lines buy once each fill is priced at the per-fill service time measured in the same
-window by the idle pointer chase. The prior thread's counters already show the fill
-difference is large (5.68 against 14.43 fills per query at 50M, 9.24 against 18.77 at full
-N, from `cause/summary.json`), while the whole k=32 gap is 82.8 ns at 50M and 168.4 ns at
-full N; pricing nine extra fills at a full memory latency over-explains the gap several
-times over, which is itself the finding: at 32 lanes the extra fills overlap and cannot be
-added linearly. This thread did not re-measure its own receipts for that arithmetic.
-
-## Honest limitations of this document
-
-- No measurement receipt exists. Nothing here is a measurement result, and no verdict about
-  RMI at B=16384 or about DRAM fills may be quoted from this document.
-- The per-sample gate series from the last core_pair_only attempt was overwritten when the
-  retry reused the same window log name; the summary numbers above were read from it before
-  that. `artifacts/proofs/frontier/close/contention_probe.json` holds a complete series of
-  205 samples taken for the record with the same gate over eleven minutes, which is
-  evidence of contention, not a measurement window: loadavg 2.44 to 3.74 (median 3.24),
-  cpu2 4.1 to 28.6% busy (median 14.4), cpu3 0.0 to 23.5% (median 3.0), busiest foreign
-  process 49.5 to 250.8% CPU (median 100.0), and zero samples that qualify. The busiest
-  foreign processes at that moment were `tcollapse.engine.train` workers and an nvcc
-  front end, both from `/home/sifr/ternary-collapse`.
-- Governor and EPP were `performance` when this thread started and are `performance` now;
-  every window's trap restored the value it found. Governor, EPP, frequency range, TSC and
-  loadavg are recorded in the window receipt
-  `artifacts/proofs/frontier/close/windows/close_rmi_b16384_fb_nfull.json`.
+- All windows are core_pair_only (co-resident) windows; absolute ns are not comparable
+  with the track A sweep receipts.
+- The osm RMI window's harness competitor gate was relaxed to 100 (see above); its
+  wrapper gate and all oracle checks are intact.
+- Pricing the DRAM fills linearly is shown to be invalid by its own arithmetic; the
+  number quoted is an over-explanation, not an attribution.

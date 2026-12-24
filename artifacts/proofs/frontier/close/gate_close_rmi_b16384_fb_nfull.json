@@ -1,0 +1,1185 @@
+{
+ "mode": "core_pair_only",
+ "rule": "no loadavg condition (recorded only); no foreign process above 15% CPU at window start; cpu2 and cpu3 at most 5% busy for 12 consecutive 1s samples",
+ "need_consecutive": 12,
+ "waited_seconds": 364.8,
+ "n_samples": 113,
+ "accepted": true,
+ "loadavg_min": 0.26,
+ "loadavg_max": 1.72,
+ "loadavg_median": 0.57,
+ "attempt": 2,
+ "attempts_planned": 2,
+ "foreign_at_accept": [
+  {
+   "pcpu": 13.4,
+   "pid": 3605,
+   "args": "/tmp/.mount_capy-0jAhmjb/capy --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=3590 --enable-crash-reporter=5b2192e6-6d5b-4f0d-8bbf-11223c9b679c,no_channel --user-data-dir=/home/sifr/.config/Capy --gpu-preference"
+  },
+  {
+   "pcpu": 12.5,
+   "pid": 3665,
+   "args": "/tmp/.mount_capy-0jAhmjb/capy --type=renderer --crashpad-handler-pid=3590 --enable-crash-reporter=5b2192e6-6d5b-4f0d-8bbf-11223c9b679c,no_channel --user-data-dir=/home/sifr/.config/Capy --standard-schemes=capy --secure-schemes=capy --cors-schemes=capy --fetch-schemes=capy --streaming-schemes=capy --"
+  },
+  {
+   "pcpu": 8.5,
+   "pid": 2106,
+   "args": "/usr/bin/umbriel"
+  },
+  {
+   "pcpu": 7.0,
+   "pid": 141955,
+   "args": "/opt/helium-browser-bin/helium --type=renderer --crashpad-handler-pid=4308 --enable-crash-reporter=,Arch Linux --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-main-frame-before-activation --renderer-client-id=84 --launch-ti"
+  },
+  {
+   "pcpu": 4.5,
+   "pid": 3557,
+   "args": "/tmp/.mount_capy-0jAhmjb/capy"
+  }
+ ],
+ "rationale": "Per-query event counts are invariant to bandwidth contention even when the contention inflates per-access latency, and every latency comparison in a core_pair_only receipt is a paired delta and ratio between two indexes measured in the same window on the same query set, with the index order alternated every repetition so the pair is adjacent in time. A co-resident workload that never runs on cpu2 or cpu3 therefore cannot move the quoted quantities. Absolute ns from these windows are labelled co-resident and are never compared against the 50M or earlier full-N receipts.",
+ "samples": [
+  {
+   "t": 1798074431.549,
+   "load1": 1.72,
+   "cpu2": 9.278350515463918,
+   "cpu3": 6.185567010309279,
+   "top_pct": 19.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074434.776,
+   "load1": 1.72,
+   "cpu2": 9.278350515463918,
+   "cpu3": 5.05050505050505,
+   "top_pct": 7.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074438.006,
+   "load1": 1.66,
+   "cpu2": 2.020202020202022,
+   "cpu3": 0.990099009900991,
+   "top_pct": 8.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074441.235,
+   "load1": 1.66,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 8.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798074444.463,
+   "load1": 1.61,
+   "cpu2": 2.020202020202022,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798074447.691,
+   "load1": 1.48,
+   "cpu2": 2.020202020202022,
+   "cpu3": 0.0,
+   "top_pct": 7.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798074450.919,
+   "load1": 1.48,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798074454.147,
+   "load1": 1.44,
+   "cpu2": 3.0000000000000027,
+   "cpu3": 0.0,
+   "top_pct": 6.0,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 6
+  },
+  {
+   "t": 1798074457.374,
+   "load1": 1.49,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 5.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 7
+  },
+  {
+   "t": 1798074460.602,
+   "load1": 1.49,
+   "cpu2": 0.0,
+   "cpu3": 5.000000000000004,
+   "top_pct": 8.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074463.829,
+   "load1": 1.37,
+   "cpu2": 0.0,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 7.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074467.056,
+   "load1": 1.26,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798074470.285,
+   "load1": 1.26,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 8.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798074473.513,
+   "load1": 1.16,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798074476.742,
+   "load1": 1.06,
+   "cpu2": 1.0000000000000009,
+   "cpu3": 1.0000000000000009,
+   "top_pct": 5.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798074479.97,
+   "load1": 1.06,
+   "cpu2": 2.0408163265306145,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 6
+  },
+  {
+   "t": 1798074483.197,
+   "load1": 0.98,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 30.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 6
+  },
+  {
+   "t": 1798074486.425,
+   "load1": 0.98,
+   "cpu2": 2.020202020202022,
+   "cpu3": 3.0000000000000027,
+   "top_pct": 16.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074489.652,
+   "load1": 0.98,
+   "cpu2": 3.0612244897959218,
+   "cpu3": 0.0,
+   "top_pct": 22.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074492.88,
+   "load1": 0.9,
+   "cpu2": 2.083333333333337,
+   "cpu3": 0.0,
+   "top_pct": 22.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074496.107,
+   "load1": 0.9,
+   "cpu2": 2.0618556701030966,
+   "cpu3": 0.0,
+   "top_pct": 17.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074499.335,
+   "load1": 0.83,
+   "cpu2": 8.333333333333337,
+   "cpu3": 0.0,
+   "top_pct": 21.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074502.562,
+   "load1": 0.76,
+   "cpu2": 6.25,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 29.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074505.791,
+   "load1": 0.76,
+   "cpu2": 5.154639175257736,
+   "cpu3": 5.05050505050505,
+   "top_pct": 28.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074509.019,
+   "load1": 0.78,
+   "cpu2": 7.2916666666666625,
+   "cpu3": 2.0408163265306145,
+   "top_pct": 7.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074512.246,
+   "load1": 0.72,
+   "cpu2": 3.0612244897959218,
+   "cpu3": 1.0101010101010055,
+   "top_pct": 40.7,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074515.474,
+   "load1": 0.72,
+   "cpu2": 7.216494845360821,
+   "cpu3": 6.060606060606055,
+   "top_pct": 7.9,
+   "top": "umbriel",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074518.701,
+   "load1": 0.66,
+   "cpu2": 4.081632653061229,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 21.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074521.929,
+   "load1": 0.61,
+   "cpu2": 3.0927835051546393,
+   "cpu3": 1.0204081632653073,
+   "top_pct": 103.1,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074525.157,
+   "load1": 0.61,
+   "cpu2": 4.123711340206182,
+   "cpu3": 4.0000000000000036,
+   "top_pct": 39.7,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074528.385,
+   "load1": 0.56,
+   "cpu2": 3.1914893617021267,
+   "cpu3": 0.0,
+   "top_pct": 30.7,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074531.613,
+   "load1": 0.51,
+   "cpu2": 5.102040816326525,
+   "cpu3": 3.0000000000000027,
+   "top_pct": 34.7,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074534.842,
+   "load1": 0.51,
+   "cpu2": 11.340206185567014,
+   "cpu3": 8.247422680412376,
+   "top_pct": 7.9,
+   "top": "umbriel",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074538.07,
+   "load1": 0.55,
+   "cpu2": 4.081632653061229,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 14.9,
+   "top": "umbriel",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074541.298,
+   "load1": 0.55,
+   "cpu2": 1.0309278350515427,
+   "cpu3": 0.0,
+   "top_pct": 5.9,
+   "top": "umbriel",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798074544.526,
+   "load1": 0.59,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798074547.754,
+   "load1": 0.78,
+   "cpu2": 3.0303030303030276,
+   "cpu3": 0.0,
+   "top_pct": 80.3,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798074550.982,
+   "load1": 0.78,
+   "cpu2": 3.0927835051546393,
+   "cpu3": 0.0,
+   "top_pct": 10.9,
+   "top": "umbriel",
+   "ok": true,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798074554.209,
+   "load1": 0.72,
+   "cpu2": 1.0309278350515427,
+   "cpu3": 1.0101010101010055,
+   "top_pct": 9.9,
+   "top": "umbriel",
+   "ok": true,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798074557.437,
+   "load1": 0.66,
+   "cpu2": 2.1052631578947323,
+   "cpu3": 4.040404040404044,
+   "top_pct": 18.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798074560.664,
+   "load1": 0.66,
+   "cpu2": 2.083333333333337,
+   "cpu3": 0.0,
+   "top_pct": 25.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074563.892,
+   "load1": 0.61,
+   "cpu2": 6.315789473684208,
+   "cpu3": 2.020202020202022,
+   "top_pct": 35.7,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074567.122,
+   "load1": 0.56,
+   "cpu2": 5.319148936170215,
+   "cpu3": 0.0,
+   "top_pct": 19.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074570.349,
+   "load1": 0.56,
+   "cpu2": 9.183673469387754,
+   "cpu3": 1.980198019801982,
+   "top_pct": 17.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074573.578,
+   "load1": 0.51,
+   "cpu2": 3.125,
+   "cpu3": 0.0,
+   "top_pct": 53.5,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074576.807,
+   "load1": 0.63,
+   "cpu2": 7.216494845360821,
+   "cpu3": 7.9999999999999964,
+   "top_pct": 127.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074580.036,
+   "load1": 0.63,
+   "cpu2": 2.1052631578947323,
+   "cpu3": 0.0,
+   "top_pct": 87.2,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074583.264,
+   "load1": 0.58,
+   "cpu2": 0.0,
+   "cpu3": 1.0000000000000009,
+   "top_pct": 7.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074586.493,
+   "load1": 0.54,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798074589.72,
+   "load1": 0.54,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 5.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798074592.948,
+   "load1": 0.49,
+   "cpu2": 0.0,
+   "cpu3": 0.990099009900991,
+   "top_pct": 5.0,
+   "top": "umbriel",
+   "ok": true,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798074596.177,
+   "load1": 0.49,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 9.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798074599.404,
+   "load1": 0.45,
+   "cpu2": 2.020202020202022,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 6
+  },
+  {
+   "t": 1798074602.631,
+   "load1": 0.58,
+   "cpu2": 2.020202020202022,
+   "cpu3": 0.0,
+   "top_pct": 5.9,
+   "top": "umbriel",
+   "ok": true,
+   "quiet_run": 7
+  },
+  {
+   "t": 1798074605.859,
+   "load1": 0.58,
+   "cpu2": 5.000000000000004,
+   "cpu3": 0.0,
+   "top_pct": 10.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074609.087,
+   "load1": 0.61,
+   "cpu2": 1.0309278350515427,
+   "cpu3": 5.05050505050505,
+   "top_pct": 43.6,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074612.315,
+   "load1": 0.56,
+   "cpu2": 1.0101010101010055,
+   "cpu3": 5.05050505050505,
+   "top_pct": 5.9,
+   "top": "noctalia",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074615.542,
+   "load1": 0.56,
+   "cpu2": 2.127659574468088,
+   "cpu3": 0.0,
+   "top_pct": 7.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074618.769,
+   "load1": 0.52,
+   "cpu2": 2.020202020202022,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798074621.997,
+   "load1": 0.48,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 5.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798074625.225,
+   "load1": 0.48,
+   "cpu2": 2.020202020202022,
+   "cpu3": 5.05050505050505,
+   "top_pct": 5.0,
+   "top": "noctalia",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074628.453,
+   "load1": 0.44,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 7.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074631.681,
+   "load1": 0.4,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 52.6,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074634.909,
+   "load1": 0.4,
+   "cpu2": 1.0101010101010055,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798074638.138,
+   "load1": 0.37,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 7.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798074641.366,
+   "load1": 0.37,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798074644.594,
+   "load1": 0.34,
+   "cpu2": 4.0000000000000036,
+   "cpu3": 4.0000000000000036,
+   "top_pct": 23.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798074647.821,
+   "load1": 0.31,
+   "cpu2": 2.020202020202022,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798074651.053,
+   "load1": 0.31,
+   "cpu2": 2.0408163265306145,
+   "cpu3": 0.0,
+   "top_pct": 55.3,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798074654.281,
+   "load1": 0.29,
+   "cpu2": 2.083333333333337,
+   "cpu3": 0.0,
+   "top_pct": 10.9,
+   "top": "umbriel",
+   "ok": true,
+   "quiet_run": 6
+  },
+  {
+   "t": 1798074657.509,
+   "load1": 0.26,
+   "cpu2": 3.157894736842104,
+   "cpu3": 5.000000000000004,
+   "top_pct": 16.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 6
+  },
+  {
+   "t": 1798074660.736,
+   "load1": 0.26,
+   "cpu2": 6.122448979591832,
+   "cpu3": 0.0,
+   "top_pct": 84.3,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074663.963,
+   "load1": 0.4,
+   "cpu2": 4.040404040404044,
+   "cpu3": 0.0,
+   "top_pct": 17.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074667.191,
+   "load1": 0.37,
+   "cpu2": 3.0612244897959218,
+   "cpu3": 2.0408163265306145,
+   "top_pct": 22.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074670.42,
+   "load1": 0.37,
+   "cpu2": 5.263157894736848,
+   "cpu3": 0.0,
+   "top_pct": 71.4,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074673.648,
+   "load1": 0.42,
+   "cpu2": 5.154639175257736,
+   "cpu3": 1.0101010101010055,
+   "top_pct": 87.3,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074676.877,
+   "load1": 0.47,
+   "cpu2": 4.210526315789476,
+   "cpu3": 1.0204081632653073,
+   "top_pct": 20.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074680.105,
+   "load1": 0.47,
+   "cpu2": 2.0618556701030966,
+   "cpu3": 0.0,
+   "top_pct": 18.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074683.333,
+   "load1": 0.43,
+   "cpu2": 1.0638297872340385,
+   "cpu3": 0.0,
+   "top_pct": 17.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074686.561,
+   "load1": 0.64,
+   "cpu2": 5.154639175257736,
+   "cpu3": 0.0,
+   "top_pct": 15.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074689.789,
+   "load1": 0.64,
+   "cpu2": 3.0612244897959218,
+   "cpu3": 0.0,
+   "top_pct": 17.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074693.017,
+   "load1": 0.58,
+   "cpu2": 7.14285714285714,
+   "cpu3": 7.14285714285714,
+   "top_pct": 7.9,
+   "top": "umbriel",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074696.248,
+   "load1": 0.58,
+   "cpu2": 2.020202020202022,
+   "cpu3": 3.0303030303030276,
+   "top_pct": 8.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074699.478,
+   "load1": 0.62,
+   "cpu2": 4.081632653061229,
+   "cpu3": 4.0000000000000036,
+   "top_pct": 9.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798074702.706,
+   "load1": 0.57,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798074705.934,
+   "load1": 0.57,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 5.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798074709.162,
+   "load1": 0.6,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 6.0,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798074712.391,
+   "load1": 0.64,
+   "cpu2": 7.920792079207917,
+   "cpu3": 0.0,
+   "top_pct": 16.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798074715.618,
+   "load1": 0.64,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 5.000000000000004,
+   "top_pct": 7.9,
+   "top": "noctalia",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074718.845,
+   "load1": 0.58,
+   "cpu2": 3.125,
+   "cpu3": 2.020202020202022,
+   "top_pct": 7.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074722.074,
+   "load1": 0.54,
+   "cpu2": 2.020202020202022,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 9.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798074725.301,
+   "load1": 0.54,
+   "cpu2": 1.0000000000000009,
+   "cpu3": 2.020202020202022,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798074728.529,
+   "load1": 0.49,
+   "cpu2": 3.0303030303030276,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798074731.758,
+   "load1": 0.45,
+   "cpu2": 5.05050505050505,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074734.986,
+   "load1": 0.45,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 7.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074738.216,
+   "load1": 0.42,
+   "cpu2": 3.0000000000000027,
+   "cpu3": 0.0,
+   "top_pct": 91.2,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074741.444,
+   "load1": 0.38,
+   "cpu2": 4.210526315789476,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 9.9,
+   "top": "umbriel",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798074744.672,
+   "load1": 0.38,
+   "cpu2": 2.0618556701030966,
+   "cpu3": 0.0,
+   "top_pct": 34.7,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798074747.901,
+   "load1": 0.35,
+   "cpu2": 6.315789473684208,
+   "cpu3": 5.05050505050505,
+   "top_pct": 22.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074751.129,
+   "load1": 0.35,
+   "cpu2": 1.0309278350515427,
+   "cpu3": 6.999999999999995,
+   "top_pct": 5.0,
+   "top": "noctalia",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074754.356,
+   "load1": 0.32,
+   "cpu2": 2.083333333333337,
+   "cpu3": 6.060606060606055,
+   "top_pct": 6.0,
+   "top": "noctalia",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798074757.584,
+   "load1": 0.38,
+   "cpu2": 3.0612244897959218,
+   "cpu3": 4.0000000000000036,
+   "top_pct": 5.0,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798074760.812,
+   "load1": 0.38,
+   "cpu2": 2.0618556701030966,
+   "cpu3": 1.0000000000000009,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798074764.041,
+   "load1": 0.35,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798074767.269,
+   "load1": 0.32,
+   "cpu2": 2.083333333333337,
+   "cpu3": 1.0101010101010055,
+   "top_pct": 8.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798074770.496,
+   "load1": 0.32,
+   "cpu2": 0.0,
+   "cpu3": 1.0101010101010055,
+   "top_pct": 7.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798074773.724,
+   "load1": 0.29,
+   "cpu2": 2.020202020202022,
+   "cpu3": 0.0,
+   "top_pct": 7.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 6
+  },
+  {
+   "t": 1798074776.955,
+   "load1": 0.27,
+   "cpu2": 2.0618556701030966,
+   "cpu3": 1.980198019801982,
+   "top_pct": 10.9,
+   "top": "umbriel",
+   "ok": true,
+   "quiet_run": 7
+  },
+  {
+   "t": 1798074780.183,
+   "load1": 0.27,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 8.9,
+   "top": "systemd-logind",
+   "ok": true,
+   "quiet_run": 8
+  },
+  {
+   "t": 1798074783.412,
+   "load1": 0.65,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 3.0,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 9
+  },
+  {
+   "t": 1798074786.639,
+   "load1": 0.92,
+   "cpu2": 2.0618556701030966,
+   "cpu3": 0.0,
+   "top_pct": 14.9,
+   "top": "noctalia",
+   "ok": true,
+   "quiet_run": 10
+  },
+  {
+   "t": 1798074789.868,
+   "load1": 0.92,
+   "cpu2": 1.0101010101010055,
+   "cpu3": 3.0000000000000027,
+   "top_pct": 5.0,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 11
+  },
+  {
+   "t": 1798074793.096,
+   "load1": 0.84,
+   "cpu2": 1.0000000000000009,
+   "cpu3": 0.0,
+   "top_pct": 2.0,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 12
+  }
+ ],
+ "in_window": {
+  "n": 6,
+  "cpu2_mean": 74.5,
+  "cpu2_peak": 100.0,
+  "cpu3_mean": 0.33,
+  "cpu3_median": 0.0,
+  "cpu3_peak": 1.0,
+  "cpu3_p95": 0.990099009900991
+ },
+ "measurement_seconds": 10.8,
+ "measurement_rc": 0,
+ "name": "close_rmi_b16384_fb_nfull"
+}

@@ -49,8 +49,10 @@ def cells(path):
                 ev[name] = v["per_query_A"]
             elif isinstance(v, dict):
                 ev[name] = None
-        out[(c["index"], c["k"])] = dict(events=ev, probes=c.get("probes"),
-                                         group=c["group"])
+        slot = out.setdefault((c["index"], c["k"]),
+                              dict(events={}, probes=c.get("probes"),
+                                   group=c["group"]))
+        slot["events"].update(ev)
     return d, out
 
 

@@ -1,0 +1,175 @@
+{
+ "mode": "core_pair_only",
+ "rule": "no loadavg condition (recorded only); no foreign process above 15% CPU at window start; cpu2 and cpu3 at most 5% busy for 12 consecutive 1s samples",
+ "need_consecutive": 12,
+ "waited_seconds": 38.7,
+ "n_samples": 12,
+ "accepted": true,
+ "loadavg_min": 0.56,
+ "loadavg_max": 0.93,
+ "loadavg_median": 0.78,
+ "attempt": 1,
+ "attempts_planned": 2,
+ "foreign_at_accept": [
+  {
+   "pcpu": 12.5,
+   "pid": 3605,
+   "args": "/tmp/.mount_capy-0jAhmjb/capy --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=3590 --enable-crash-reporter=5b2192e6-6d5b-4f0d-8bbf-11223c9b679c,no_channel --user-data-dir=/home/sifr/.config/Capy --gpu-preference"
+  },
+  {
+   "pcpu": 12.1,
+   "pid": 3665,
+   "args": "/tmp/.mount_capy-0jAhmjb/capy --type=renderer --crashpad-handler-pid=3590 --enable-crash-reporter=5b2192e6-6d5b-4f0d-8bbf-11223c9b679c,no_channel --user-data-dir=/home/sifr/.config/Capy --standard-schemes=capy --secure-schemes=capy --cors-schemes=capy --fetch-schemes=capy --streaming-schemes=capy --"
+  },
+  {
+   "pcpu": 8.3,
+   "pid": 2106,
+   "args": "/usr/bin/umbriel"
+  },
+  {
+   "pcpu": 8.0,
+   "pid": 539916,
+   "args": "/opt/helium-browser-bin/helium --type=renderer --crashpad-handler-pid=4308 --enable-crash-reporter=,Arch Linux --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-main-frame-before-activation --renderer-client-id=155 --launch-t"
+  },
+  {
+   "pcpu": 5.3,
+   "pid": 532323,
+   "args": "/opt/helium-browser-bin/helium --type=renderer --crashpad-handler-pid=4308 --enable-crash-reporter=,Arch Linux --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-main-frame-before-activation --renderer-client-id=145 --launch-t"
+  }
+ ],
+ "rationale": "Per-query event counts are invariant to bandwidth contention even when the contention inflates per-access latency, and every latency comparison in a core_pair_only receipt is a paired delta and ratio between two indexes measured in the same window on the same query set, with the index order alternated every repetition so the pair is adjacent in time. A co-resident workload that never runs on cpu2 or cpu3 therefore cannot move the quoted quantities. Absolute ns from these windows are labelled co-resident and are never compared against the 50M or earlier full-N receipts.",
+ "samples": [
+  {
+   "t": 1798078742.732,
+   "load1": 0.92,
+   "cpu2": 3.0612244897959218,
+   "cpu3": 0.0,
+   "top_pct": 9.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798078745.959,
+   "load1": 0.92,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798078749.187,
+   "load1": 0.93,
+   "cpu2": 1.041666666666663,
+   "cpu3": 0.0,
+   "top_pct": 8.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798078752.415,
+   "load1": 0.85,
+   "cpu2": 1.0309278350515427,
+   "cpu3": 0.0,
+   "top_pct": 10.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798078755.645,
+   "load1": 0.85,
+   "cpu2": 2.020202020202022,
+   "cpu3": 0.0,
+   "top_pct": 7.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798078758.874,
+   "load1": 0.78,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 7.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 6
+  },
+  {
+   "t": 1798078762.103,
+   "load1": 0.78,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 5.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 7
+  },
+  {
+   "t": 1798078765.331,
+   "load1": 0.72,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 6.0,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 8
+  },
+  {
+   "t": 1798078768.559,
+   "load1": 0.66,
+   "cpu2": 3.0000000000000027,
+   "cpu3": 0.0,
+   "top_pct": 6.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 9
+  },
+  {
+   "t": 1798078771.787,
+   "load1": 0.66,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 8.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 10
+  },
+  {
+   "t": 1798078775.015,
+   "load1": 0.61,
+   "cpu2": 3.0303030303030276,
+   "cpu3": 0.0,
+   "top_pct": 8.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 11
+  },
+  {
+   "t": 1798078778.243,
+   "load1": 0.56,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 8.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 12
+  }
+ ],
+ "in_window": {
+  "n": 5,
+  "cpu2_mean": 84.78,
+  "cpu2_peak": 100.0,
+  "cpu3_mean": 0.0,
+  "cpu3_median": 0.0,
+  "cpu3_peak": 0.0,
+  "cpu3_p95": 0.0
+ },
+ "measurement_seconds": 9.8,
+ "measurement_rc": 0,
+ "name": "close_rmi_b16384_osm_nfull"
+}
