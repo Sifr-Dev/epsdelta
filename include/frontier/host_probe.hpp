@@ -30,12 +30,18 @@ inline std::uint64_t read_timer() {
     __asm__ __volatile__("lfence\n\trdtsc" : "=a"(lo), "=d"(hi) :: "memory");
     return (static_cast<std::uint64_t>(hi) << 32) | static_cast<std::uint64_t>(lo);
 }
+inline std::uint64_t read_timer_plain() {
+    std::uint32_t lo, hi;
+    __asm__ __volatile__("rdtsc" : "=a"(lo), "=d"(hi) :: "memory");
+    return (static_cast<std::uint64_t>(hi) << 32) | static_cast<std::uint64_t>(lo);
+}
 #else
 inline bool timer_is_tsc() { return false; }
 inline std::uint64_t read_timer() {
     return static_cast<std::uint64_t>(
         std::chrono::steady_clock::now().time_since_epoch().count());
 }
+inline std::uint64_t read_timer_plain() { return read_timer(); }
 #endif
 
 struct TimerCalib {

@@ -1,0 +1,25 @@
+{
+  "tool": "epsdelta_rmi_stages",
+  "dataset": "/home/sifr/.capy/work/epsdelta-data/fb_200M_uint64.bin",
+  "n": 200000000,
+  "queries": 100000,
+  "seed": 42,
+  "rmi_buckets": 16384,
+  "oracle_mismatches": 0,
+  "mean_window_width": 2402.38183,
+  "timer": {"x86": true, "tsc_ghz": 3.094073669, "ns_per_tick": 0.3231985101, "null_lfence_ns": 29.877729, "null_plain_ns": 15.970256},
+  "lfence_rdtsc": {
+    "model_p50": 140.2681534, "model_p95": 310.5937682, "model_p99": 470.9002292, "model_mean": 167.7492896,
+    "window_p50": 400.7661525, "window_p95": 671.2833055, "window_p99": 861.6472279, "window_mean": 420.292281,
+    "total_p50": 561.0726135, "total_p95": 871.6663817, "total_p99": 1072.049458, "total_mean": 588.0415706,
+    "model_only_p50": 120.2298458, "model_only_mean": 119.5361195, "window_only_p50": 390.7469987, "window_only_mean": 419.5438502,
+    "fallbacks": 0
+  },
+  "plain_rdtsc": {
+    "model_p50": 110.2106919, "model_p95": 250.4788453, "model_p99": 440.8427678, "model_mean": 132.5858832,
+    "window_p50": 410.7853063, "window_p95": 701.3407669, "window_p99": 891.7046893, "window_mean": 435.9418987,
+    "total_p50": 550.7302612, "total_p95": 861.6472279, "total_p99": 1052.01115, "total_mean": 568.5277818,
+    "model_only_p50": 100.1915381, "model_only_mean": 105.5554602, "window_only_p50": 220.4213839, "window_only_mean": 254.3586043,
+    "fallbacks": 0
+  }
+}
