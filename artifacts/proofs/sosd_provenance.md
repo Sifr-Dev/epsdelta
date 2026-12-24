@@ -1,16 +1,16 @@
-# SOSD provenance — sources, probes, downloads, formats
+# SOSD provenance: sources, probes, downloads, formats
 
-Status of this file: **final** — `books` and `wiki_ts` were downloaded,
+Status of this file: **final**, `books` and `wiki_ts` were downloaded,
 verified, and decompressed on this host (§5); `fb` and `osm_cellids` were
 probed live (§2) but not downloaded in this session (one dataset at a time;
 run `./scripts/download_sosd.sh fb` / `osm_cellids` to fetch them). Every
 size/hash below is either copied from the Harvard Dataverse API response, a
-live HTTP `Content-Range` header, or a local `stat`/`md5sum`/`sha256sum` run —
+live HTTP `Content-Range` header, or a local `stat`/`md5sum`/`sha256sum` run,
 nothing is estimated or recalled from memory.
 
 - Date (host clock at probe time): 2026-12-14, +02:00 (`date -Is` → `2026-12-14T04:45:46+02:00`)
 - Host: `mobilis`; disk `/home/sifr` 476G total / 136G free at start; RAM 15Gi
-  (5.6Gi used, 1.7Gi free, 9.1Gi buff/cache) — one dataset at a time, streamed.
+  (5.6Gi used, 1.7Gi free, 9.1Gi buff/cache), one dataset at a time, streamed.
 - Tools: `curl 8.23.0`, `zstd 1.6.0` (`/usr/bin/zstd`, `/usr/bin/unzstd` present),
   `python3 3.14.10`, `md5sum`/`sha256sum`/`stat` present, `shellcheck` present.
 - Pre-existing cache search (bounded): `find /home/sifr -maxdepth 4` for
@@ -74,12 +74,12 @@ in every case (e.g. `attachment; filename*=UTF-8''books_200M_uint64.zst`).
 
 | candidate | result |
 |---|---|
-| `https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/NPOSEI` | HTTP 404, JSON body, `content-length: 127` — that DOI guess is not this dataset |
+| `https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/NPOSEI` | HTTP 404, JSON body, `content-length: 127`, that DOI guess is not this dataset |
 | `https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/NPOSEI` | HTTP 202, `content-length: 0` (bot/queue page, no file list) |
-| `https://sosd-data.s3.amazonaws.com/books_200M_uint64.zst` | HTTP 404 `application/xml` — no such public bucket/object found |
-| `https://sosd-data.s3.amazonaws.com/books_800M_uint64.zst` | curl exit 35 (SSL connect error), http_code `000` — no usable object |
-| Dropbox `https://www.dropbox.com/s/y2u3nbanbnbmg7n/books_800M_uint64.zst?dl=1` (upstream SOSD `scripts/download.sh`) | HEAD (-L): final HTTP 200, `content-length: 4094295332`, `accept-ranges: bytes`, 3 redirects — real, but it is the **800M** variant, not the pinned 200M Dataverse file |
-| Dropbox `https://www.dropbox.com/s/j1d4ufn4fyb4po2/osm_cellids_800M_uint64.zst?dl=1` (upstream) | HEAD (-L): final HTTP 200, `content-length: 3668280263`, `accept-ranges: bytes`, 3 redirects — real 800M variant, not pinned |
+| `https://sosd-data.s3.amazonaws.com/books_200M_uint64.zst` | HTTP 404 `application/xml`, no such public bucket/object found |
+| `https://sosd-data.s3.amazonaws.com/books_800M_uint64.zst` | curl exit 35 (SSL connect error), http_code `000`, no usable object |
+| Dropbox `https://www.dropbox.com/s/y2u3nbanbnbmg7n/books_800M_uint64.zst?dl=1` (upstream SOSD `scripts/download.sh`) | HEAD (-L): final HTTP 200, `content-length: 4094295332`, `accept-ranges: bytes`, 3 redirects; real, but it is the **800M** variant, not the pinned 200M Dataverse file |
+| Dropbox `https://www.dropbox.com/s/j1d4ufn4fyb4po2/osm_cellids_800M_uint64.zst?dl=1` (upstream) | HEAD (-L): final HTTP 200, `content-length: 3668280263`, `accept-ranges: bytes`, 3 redirects; real 800M variant, not pinned |
 
 Upstream reference (for cross-checking decompressed checksums):
 `learnedsystems/SOSD/scripts/download.sh` downloads the same Dataverse
@@ -155,7 +155,7 @@ python3 scripts/subsample.py data/raw/books_200M_uint64.bin --powers-of-10
 ```
 
 Rule (deterministic, no seed/RNG): evenly spaced indices
-`idx_i = floor(i * N_total / N)`, `i = 0..N-1` — range-preserving, sorted
+`idx_i = floor(i * N_total / N)`, `i = 0..N-1`, range-preserving, sorted
 order kept, duplicates in the input kept (no deduplication). First-N was
 rejected: on sorted data it would keep only the smallest keys. Output keeps
 the SOSD 8-byte count header unless `--raw-output`. Stdlib-only, mmap +
@@ -171,47 +171,47 @@ Executed via `./scripts/download_sosd.sh books` then
 is git-ignored (`data/*` except `data/.gitkeep`); the script's own run log is
 `data/raw/SOSD_DOWNLOAD_LOG.txt`.
 
-### books — `books_200M_uint64` (pinned default), COMPLETE
+### books: `books_200M_uint64` (pinned default), COMPLETE
 
 - Wall time 20m34.896s at ≈0.87 MB/s from the signed S3 URL (curl progress
   showed ~0.99–1.12 MB/s instantaneous in later samples; the elapsed figure
   includes connection setup). Exit 0.
 - Mid-run `.part` snapshot at 04:59:35+02:00: 472M on disk
-  (`stat` minutes later: `books_200M_uint64.zst.part 521539584 bytes`) —
+  (`stat` minutes later: `books_200M_uint64.zst.part 521539584 bytes`);
   i.e. resume state was real and would have been reused by `-C -`.
 - Final files (exact `stat`):
-  - `data/raw/books_200M_uint64.zst` — **1072930920 bytes**
-    - MD5 `cd1f8bcb0dfd36f9ab08d160b887bf8a` — **equals Dataverse API MD5 (§1)**
+  - `data/raw/books_200M_uint64.zst`, **1072930920 bytes**
+    - MD5 `cd1f8bcb0dfd36f9ab08d160b887bf8a`, **equals Dataverse API MD5 (§1)**
     - SHA256 `a7df7c9bff1e0e64a7c458f03ee0996f31120e03cab50a00603deca5a1fd576e`
       (also logged by the script at verification time, 05:08:48+02:00)
-  - `data/raw/books_200M_uint64.bin` — **1600000008 bytes**
+  - `data/raw/books_200M_uint64.bin`, **1600000008 bytes**
     (= 8 + 200000000×8; header count read back = **200000000** ✓)
-    - MD5 `aeedc7be338399ced89d0bb82287e024` — locally computed; no
+    - MD5 `aeedc7be338399ced89d0bb82287e024`, locally computed; no
       upstream-published decompressed MD5 exists for this file (§2)
     - SHA256 `c71eb78eebb746f0e525e47d3d7e6b097f680c45cf17f1ead1d1f22a8950f939`
     - Full chunked scan: sorted ✓, **0 adjacent duplicate pairs** (unique),
       first key 0, last key 9223372036854784874.
 - Skip path re-tested: re-running `./scripts/download_sosd.sh books` exits 0
   in ~1.2s with `skip: ... already complete (... md5 ok)` and
-  `skip decompress: ... .bin is newer than ... .zst` — no re-download.
+  `skip decompress: ... .bin is newer than ... .zst`, no re-download.
 
-### wiki_ts — `wiki_ts_200M_uint64`, COMPLETE (second end-to-end dataset)
+### wiki_ts: `wiki_ts_200M_uint64`, COMPLETE (second end-to-end dataset)
 
 - Wall time 2m8.094s, exit 0. One transient at the very start
   (`curl: (35) Recv failure: Connection reset by peer`) was recovered
-  automatically by curl's `--retry-all-errors` — evidence the retry wiring
+  automatically by curl's `--retry-all-errors`, evidence the retry wiring
   works on this host's flaky network; no `.part` loss.
-- `data/raw/wiki_ts_200M_uint64.zst` — **116483593 bytes**
-  - MD5 `6a2b17020959084ce2640177ee4afd5e` — **equals Dataverse API MD5 (§1)**
+- `data/raw/wiki_ts_200M_uint64.zst`, **116483593 bytes**
+  - MD5 `6a2b17020959084ce2640177ee4afd5e`, **equals Dataverse API MD5 (§1)**
   - SHA256 `47bab046b0eb739388f4818711de6437fe99566d32ffde24a7b2d27e79094aa2`
-- `data/raw/wiki_ts_200M_uint64.bin` — **1600000008 bytes** (header = 200000000 ✓)
-  - MD5 `4f1402b1c476d67f77d2da4955432f7d` — **exactly equals upstream SOSD
+- `data/raw/wiki_ts_200M_uint64.bin`, **1600000008 bytes** (header = 200000000 ✓)
+  - MD5 `4f1402b1c476d67f77d2da4955432f7d`, **exactly equals upstream SOSD
     `scripts/download.sh`'s published decompressed MD5 for this file (§2)**.
     This independently confirms file identity, zstd decompression, and the
     §3 header-format reading.
   - SHA256 `097f218d6fc55d93ac3b5bdafc6f35bb34f027972334e929faea3da8198ea34d`
   - Full chunked scan: sorted ✓, first key 979672113, last key 1216240436,
-    **109562976 adjacent duplicate pairs** (timestamps repeat heavily — so
+    **109562976 adjacent duplicate pairs** (timestamps repeat heavily, so
     `wiki_ts` subsamples legitimately contain duplicate keys; the subsampler
     preserves them by design, §4).
 
@@ -255,11 +255,11 @@ the Harvard Dataverse listing for doi:10.7910/DVN/JGVF9A.
 
 ## 6. Fallbacks / if the pinned source fails later
 
-1. Re-run `./scripts/download_sosd.sh <dataset>` — it resumes from `.part`
+1. Re-run `./scripts/download_sosd.sh <dataset>`, it resumes from `.part`
    (`curl -C -`) and re-resolves a fresh signed S3 URL each attempt (the
    3600 s signature expiry therefore does not break long/resumed downloads).
 2. Dropbox 800M variants (§2) are live fallbacks for `books`/`osm_cellids`
-   only, at 800M keys — a different scale than the pinned 200M files; using
+   only, at 800M keys, a different scale than the pinned 200M files; using
    them would change every N in the experiments and must be re-pinned
    explicitly, not silently substituted.
 3. `books32` (Dataverse `5YTV8K`, 580452341 B) is the upstream-SOSD books

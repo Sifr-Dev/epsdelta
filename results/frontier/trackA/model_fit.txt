@@ -1,0 +1,80 @@
+form (a) fitted on all cells: theta=[2.364, 3.661, 1.181] rms_log=0.262
+    holdout books form a: top1 12/12 = 100.0%   pairwise 62/72 =  86.1%
+    mean|rel|  27.9% p90|rel|  43.6%
+    holdout fb form a: top1 12/12 = 100.0%   pairwise 43/72 =  59.7%
+    mean|rel|  19.4% p90|rel|  43.1%
+    holdout osm_cellids form a: top1 12/12 = 100.0%   pairwise 62/72 =  86.1%
+    mean|rel|  18.7% p90|rel|  40.0%
+    holdout wiki_ts form a: top1 12/12 = 100.0%   pairwise 41/72 =  56.9%
+    mean|rel|  25.0% p90|rel|  38.5%
+form (b) fitted on all cells: theta=[1.191, 1.204] rms_log=0.249
+    holdout books form b: top1 12/12 = 100.0%   pairwise 62/72 =  86.1%
+    mean|rel|  26.3% p90|rel|  49.7%
+    holdout fb form b: top1 12/12 = 100.0%   pairwise 44/72 =  61.1%
+    mean|rel|  16.7% p90|rel|  55.1%
+    holdout osm_cellids form b: top1 12/12 = 100.0%   pairwise 62/72 =  86.1%
+    mean|rel|  16.0% p90|rel|  51.5%
+    holdout wiki_ts form b: top1 12/12 = 100.0%   pairwise 41/72 =  56.9%
+    mean|rel|  23.1% p90|rel|  49.7%
+
+roof line fitted on all cells: CPI=0.582 L_txn=5.34 ns q=2.36 rms_log=0.119
+    holdout books roof (CPI=0.618,L=5.21,q=2.31): top1 12/12 = 100.0%   pairwise 72/72 = 100.0%
+    mean|rel|  11.5% p90|rel|  26.4% max|rel|  29.8%
+    holdout fb roof (CPI=0.566,L=5.47,q=2.42): top1 12/12 = 100.0%   pairwise 70/72 =  97.2%
+    mean|rel|   8.4% p90|rel|  19.1% max|rel|  22.6%
+      miss ds=fb k=3 eytzinger vs rmi measured ratio 1.084 predicted 0.98
+      miss ds=fb k=4 eytzinger vs rmi measured ratio 1.055 predicted 0.927
+    holdout osm_cellids roof (CPI=0.564,L=5.47,q=2.41): top1 12/12 = 100.0%   pairwise 63/72 =  87.5%
+    mean|rel|   9.8% p90|rel|  23.5% max|rel|  28.7%
+      miss ds=osm_cellids k=4 eytzinger vs rmi measured ratio 1.175 predicted 0.998
+      miss ds=osm_cellids k=6 eytzinger vs rmi measured ratio 1.103 predicted 0.946
+      miss ds=osm_cellids k=8 eytzinger vs rmi measured ratio 1.089 predicted 0.928
+      miss ds=osm_cellids k=12 eytzinger vs rmi measured ratio 1.164 predicted 0.916
+      miss ds=osm_cellids k=16 eytzinger vs rmi measured ratio 1.099 predicted 0.912
+      miss ds=osm_cellids k=24 eytzinger vs rmi measured ratio 1.133 predicted 0.909
+      miss ds=osm_cellids k=32 eytzinger vs rmi measured ratio 1.067 predicted 0.909
+      miss ds=osm_cellids k=48 eytzinger vs rmi measured ratio 1.076 predicted 0.908
+      miss ds=osm_cellids k=64 eytzinger vs rmi measured ratio 1.097 predicted 0.907
+    holdout wiki_ts roof (CPI=0.585,L=5.19,q=2.34): top1 12/12 = 100.0%   pairwise 68/72 =  94.4%
+    mean|rel|  11.2% p90|rel|  19.7% max|rel|  21.6%
+      miss ds=wiki_ts k=2 binary vs rmi measured ratio 1.03 predicted 0.991
+      miss ds=wiki_ts k=3 binary vs eytzinger measured ratio 1.11 predicted 0.976
+      miss ds=wiki_ts k=3 eytzinger vs rmi measured ratio 0.983 predicted 1.046
+      miss ds=wiki_ts k=4 eytzinger vs rmi measured ratio 0.961 predicted 1.015
+    all cells roof: top1 48/48 = 100.0%   pairwise 276/288 =  95.8%
+  trivial 'k=1 winner stays winner' pairwise 219/288 =  76.0%
+
+non-degenerate winner task (binary vs eytzinger, all k >= 2, all datasets):
+  model 43/44 =  97.7%   trivial k=1-winner 4/44 =   9.1%
+
+pairwise ordering accuracy per index pair (model / trivial), pooled over datasets:
+  eytzinger vs rmi       model  38/ 48 =  79.2%   trivial  30/ 48 =  62.5%
+  binary vs eytzinger    model  47/ 48 =  97.9%   trivial   8/ 48 =  16.7%
+  binary vs rmi          model  47/ 48 =  97.9%   trivial  37/ 48 =  77.1%
+  binary vs pgm          model  48/ 48 = 100.0%   trivial  48/ 48 = 100.0%
+  eytzinger vs pgm       model  48/ 48 = 100.0%   trivial  48/ 48 = 100.0%
+  pgm vs rmi             model  48/ 48 = 100.0%   trivial  48/ 48 = 100.0%
+
+predicted vs measured crossing location, binary vs eytzinger, per holdout:
+  books         predicted k*=2.33  measured k*=3  grid step 1 vs 2  within +/-1 step: True  (training residual rms_log=0.119)
+  fb            predicted k*=2.1  measured k*=3  grid step 1 vs 2  within +/-1 step: True  (training residual rms_log=0.122)
+  osm_cellids   predicted k*=2.0  measured k*=3  grid step 1 vs 2  within +/-1 step: True  (training residual rms_log=0.112)
+  wiki_ts       predicted k*=3.42  measured k*=3  grid step 2 vs 2  within +/-1 step: True  (training residual rms_log=0.118)
+    miss ds=fb k=4 eytzinger vs rmi measured ratio 1.055 predicted 0.951
+    miss ds=osm_cellids k=6 eytzinger vs rmi measured ratio 1.103 predicted 0.972
+    miss ds=osm_cellids k=8 eytzinger vs rmi measured ratio 1.089 predicted 0.954
+    miss ds=osm_cellids k=12 eytzinger vs rmi measured ratio 1.164 predicted 0.942
+    miss ds=osm_cellids k=16 eytzinger vs rmi measured ratio 1.099 predicted 0.939
+    miss ds=osm_cellids k=24 eytzinger vs rmi measured ratio 1.133 predicted 0.936
+    miss ds=osm_cellids k=32 eytzinger vs rmi measured ratio 1.067 predicted 0.935
+    miss ds=osm_cellids k=48 eytzinger vs rmi measured ratio 1.076 predicted 0.934
+    miss ds=osm_cellids k=64 eytzinger vs rmi measured ratio 1.097 predicted 0.934
+    miss ds=wiki_ts k=2 binary vs rmi measured ratio 1.03 predicted 0.986
+    miss ds=wiki_ts k=3 binary vs eytzinger measured ratio 1.11 predicted 0.982
+    miss ds=wiki_ts k=3 eytzinger vs rmi measured ratio 0.983 predicted 1.032
+
+residual structure of the roof line, by index (mean signed rel error):
+  binary     mean rel   +1.4%  sd   5.1%  walks/probe  0.16
+  eytzinger  mean rel   +1.8%  sd   7.9%  walks/probe  0.74
+  pgm        mean rel  +13.1%  sd   6.8%  walks/probe  0.17
+  rmi        mean rel   -9.8%  sd  12.2%  walks/probe  0.04

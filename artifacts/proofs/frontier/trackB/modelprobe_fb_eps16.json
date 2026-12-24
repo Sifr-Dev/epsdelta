@@ -1,0 +1,8 @@
+{
+  "schema": "epsdelta.frontier.kernels.modelprobe/1",
+  "metadata": {"git_sha": "ec1c018cbf7823eaa18ed3d112f4798d6cd50c0e", "git_branch": "frontier/track-b", "timestamp": "2026-12-23T00:08:36Z", "hostname": "mobilis", "nproc": 16, "dataset": "fb_200M_uint64", "n": 50000000, "queries": 20000, "iters": 5, "seed": 42, "loadavg_before": "0.96 1.28 1.27 2/1300 347763", "governor_before": "performance", "epp_before": "performance", "tsc_ghz": 3.09414, "pinned_cpu": 2, "index_bytes_per_key": [{"label": "pgm(eps=16)", "index_bytes_per_key": 0.175193}, {"label": "binary", "index_bytes_per_key": 0}]},
+  "probes": [
+    {"dataset": "fb_200M_uint64", "family": "pgm", "k": 1, "ns_per_query": 128.939, "resolved_fraction": 0, "window_keys_mean": 34},
+    {"dataset": "fb_200M_uint64", "family": "pgm", "k": 32, "ns_per_query": 90.9785, "resolved_fraction": 0, "window_keys_mean": 34}
+  ]
+}

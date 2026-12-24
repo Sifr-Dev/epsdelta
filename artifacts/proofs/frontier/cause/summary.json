@@ -1,0 +1,266 @@
+{
+ "schema": "epsdelta.frontier.cause.summary/1",
+ "verdict": "Track A's counter is correct as an L1 DTLB miss count under the per-query (per-iteration) denominator. The falsification thread's absolute figures are that same count divided once more by the iteration count, so they are low by exactly iters. The causal story in both is wrong: with huge pages ~99.5 percent of those misses are L2 TLB hits, true page walks are ~0.05 to 0.13 per query at 50M, and the crossover gap is not explained by page translation.",
+ "oracle": {
+  "checked_total": 306000000,
+  "mismatches_total": 0,
+  "required": 1000000
+ },
+ "counter_reconciliation": [
+  {
+   "index": "binary.serial",
+   "k": 1,
+   "queries": 20000,
+   "iters": 150,
+   "raw_per_iter": 95715.22,
+   "per_query_A": 4.785761,
+   "per_query_B": 0.03190507333333333,
+   "ab_ratio": 150.0,
+   "probes_per_query": 25.6602,
+   "per_probe": 0.18650521040366014,
+   "walk_per_query": 0.06371099999999999,
+   "walk_share_of_tlb_miss": 0.013312616321625755,
+   "instr_per_query": 927.334741
+  },
+  {
+   "index": "eytz.serial",
+   "k": 1,
+   "queries": 20000,
+   "iters": 150,
+   "raw_per_iter": 421461.2,
+   "per_query_A": 21.07306,
+   "per_query_B": 0.14048706666666666,
+   "ab_ratio": 150.00000000000003,
+   "probes_per_query": 25.66025,
+   "per_probe": 0.821233620093335,
+   "walk_per_query": 0.155564,
+   "walk_share_of_tlb_miss": 0.007382126753304931,
+   "instr_per_query": 870.9570223333333
+  },
+  {
+   "index": "binary.serial",
+   "k": 8,
+   "queries": 20000,
+   "iters": 150,
+   "raw_per_iter": 54576.52,
+   "per_query_A": 2.7288259999999998,
+   "per_query_B": 0.018192173333333332,
+   "ab_ratio": 150.0,
+   "probes_per_query": 25.6602,
+   "per_probe": 0.10634468944123583,
+   "walk_per_query": 0.048701,
+   "walk_share_of_tlb_miss": 0.01784686894657263,
+   "instr_per_query": 784.2030303333333
+  },
+  {
+   "index": "eytz.serial",
+   "k": 8,
+   "queries": 20000,
+   "iters": 150,
+   "raw_per_iter": 387713.28,
+   "per_query_A": 19.385664000000002,
+   "per_query_B": 0.12923776,
+   "ab_ratio": 150.0,
+   "probes_per_query": 25.66025,
+   "per_probe": 0.7554744790093628,
+   "walk_per_query": 0.12117666666666665,
+   "walk_share_of_tlb_miss": 0.006250839108047403,
+   "instr_per_query": 733.7506446666666
+  },
+  {
+   "index": "binary.serial",
+   "k": 32,
+   "queries": 20000,
+   "iters": 150,
+   "raw_per_iter": 60318.98,
+   "per_query_A": 3.015949,
+   "per_query_B": 0.020106326666666667,
+   "ab_ratio": 150.0,
+   "probes_per_query": 25.6602,
+   "per_probe": 0.1175341189858224,
+   "walk_per_query": 0.050458666666666666,
+   "walk_share_of_tlb_miss": 0.01673061005562981,
+   "instr_per_query": 768.929382
+  },
+  {
+   "index": "eytz.serial",
+   "k": 32,
+   "queries": 20000,
+   "iters": 150,
+   "raw_per_iter": 243299.25333333333,
+   "per_query_A": 12.164962666666666,
+   "per_query_B": 0.0810997511111111,
+   "ab_ratio": 150.0,
+   "probes_per_query": 25.66025,
+   "per_probe": 0.47407810394156974,
+   "walk_per_query": 0.12946333333333332,
+   "walk_share_of_tlb_miss": 0.010642312424688083,
+   "instr_per_query": 720.46985
+  }
+ ],
+ "prices": {
+  "cyc_per_walk": 4.867760999383744,
+  "cyc_per_dtlb": 8.645718836044898,
+  "intercept": -13.013109508041362,
+  "points": [
+   {
+    "index": "binary.serial",
+    "k": 1,
+    "dcyc": 414.9778345,
+    "dtlb": 34.968070166666664,
+    "dwalk": 26.881685166666664
+   },
+   {
+    "index": "binary.serial",
+    "k": 32,
+    "dcyc": 97.21800966666649,
+    "dtlb": 9.575678,
+    "dwalk": 7.659162333333334
+   },
+   {
+    "index": "eytz.serial",
+    "k": 1,
+    "dcyc": 90.95808483333326,
+    "dtlb": 6.704262,
+    "dwalk": 17.064767833333335
+   },
+   {
+    "index": "eytz.serial",
+    "k": 32,
+    "dcyc": 205.23613433333344,
+    "dtlb": 10.061262499999998,
+    "dwalk": 16.265376666666665
+   }
+  ]
+ },
+ "anchors": {
+  "misp_cyc": 18,
+  "walk_cyc": 200
+ },
+ "gap_decomposition": [
+  {
+   "label": "50M",
+   "k": 32,
+   "gap_cycles": 289.88320999999996,
+   "gap_ns": 82.82377428571428,
+   "deltas": {
+    "branch_mispredict": 1.4035186666666668,
+    "l1_dtlb": 9.149013666666665,
+    "page_walks": 0.07900466666666665,
+    "l2_miss": 10.779432,
+    "dram_fill": 8.75427033333333
+   },
+   "cycles_marginal": {
+    "branch_mispredict": 25.263336000000002,
+    "l1_dtlb_l2hit": 79.09979978913218,
+    "page_walks": 0.3845758351693129,
+    "unexplained": 185.1354983756985
+   },
+   "share": {
+    "branch_mispredict": 0.08715004915255356,
+    "l1_dtlb_l2hit": 0.2728678207652392,
+    "page_walks": 0.0013266578466869913,
+    "unexplained": 0.6386554722355203
+   },
+   "page_walks_anchor_share": 0.054507928670078316,
+   "counters_binary": {
+    "cyc": 983.5635593333334,
+    "misp": 17.046448666666667,
+    "l2": 13.608173999999998,
+    "tlb": 3.015949,
+    "walk": 0.050458666666666666,
+    "dram": 5.678855333333334
+   },
+   "counters_eytz": {
+    "cyc": 1273.4467693333334,
+    "misp": 18.449967333333333,
+    "l2": 24.387605999999998,
+    "tlb": 12.164962666666666,
+    "walk": 0.12946333333333332,
+    "dram": 14.433125666666665
+   }
+  },
+  {
+   "label": "full N",
+   "k": 32,
+   "gap_cycles": 589.3554844999999,
+   "gap_ns": 168.38728128571424,
+   "deltas": {
+    "branch_mispredict": 1.5994859999999989,
+    "l1_dtlb": 10.266123999999998,
+    "page_walks": 2.4367290000000015,
+    "l2_miss": 19.559507999999997,
+    "dram_fill": 9.53373
+   },
+   "cycles_marginal": {
+    "branch_mispredict": 28.79074799999998,
+    "l1_dtlb_l2hit": 88.75802163997257,
+    "page_walks": 11.86141439226736,
+    "unexplained": 459.9453004677599
+   },
+   "share": {
+    "branch_mispredict": 0.048851243022580176,
+    "l1_dtlb_l2hit": 0.150601842138236,
+    "page_walks": 0.02012607790072642,
+    "unexplained": 0.7804208369384573
+   },
+   "page_walks_anchor_share": 0.8269131497324691,
+   "counters_binary": {
+    "cyc": 1223.75855,
+    "misp": 18.435679500000003,
+    "l2": 23.5617355,
+    "tlb": 13.5671855,
+    "walk": 10.318914,
+    "dram": 9.2371
+   },
+   "counters_eytz": {
+    "cyc": 1813.1140345,
+    "misp": 20.0351655,
+    "l2": 43.1212435,
+    "tlb": 23.8333095,
+    "walk": 12.755643000000001,
+    "dram": 18.77083
+   }
+  }
+ ],
+ "thp": {
+  "off": {
+   "label": "4K (no MADV_HUGEPAGE)",
+   "ratio": {
+    "1": 0.6858073669109319,
+    "2": 0.8699555128999887,
+    "3": 1.0169867350451312,
+    "4": 1.1243875502528913,
+    "8": 1.2825841860835583,
+    "32": 1.2928921804645976,
+    "64": 1.2827071919283564
+   },
+   "kstar": 3,
+   "r8": 1.2825841860835583,
+   "r32": 1.2928921804645976,
+   "screens": 2,
+   "thp_system": "madvise",
+   "madv": "glibc.malloc.hugetlb=0"
+  },
+  "on": {
+   "label": "2M (MADV_HUGEPAGE)",
+   "ratio": {
+    "1": 0.7516117612937996,
+    "2": 0.8878133093819298,
+    "3": 0.989772434150854,
+    "4": 1.0752717518048733,
+    "8": 1.2180211000159908,
+    "32": 1.269696961857887,
+    "64": 1.2211483684518616
+   },
+   "kstar": 4,
+   "r8": 1.2180211000159908,
+   "r32": 1.269696961857887,
+   "screens": 2,
+   "thp_system": "madvise",
+   "madv": "glibc.malloc.hugetlb=1"
+  }
+ },
+ "recommended_sentence": "At fb n=50M the binary and Eytzinger layouts issue the same 25.66 dependent probes per query, but Eytzinger takes about 4.6 times as many L1 DTLB misses (21.1 against 4.8 per query at k=1), almost all of which are L2 TLB hits rather than page-table walks; at k=32 this translation cost accounts for about a quarter to a third of the 29 percent gap, branch mispredictions for about 9 percent, and the rest is the lower memory-level parallelism of Eytzinger's breadth-first layout, so the crossover is a concurrency effect that TLB pressure accompanies but does not cause.",
+ "decisive_experiment": "Hold the lane count and the query stream fixed and vary page size over at least three levels (4K, 2M, 1G) on the same allocation while measuring both the ranking and the per-query page-walk count; a causal claim about page translation is only supported if the crossover k* moves monotonically with the walk count. The 4K against 2M arm here already fails that test: k* moves from 3 to 4 and the k=32 ratio from 1.29 to 1.27, one grid step and inside noise, while the walk count changes by more than 300x."
+}

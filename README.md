@@ -1,4 +1,8 @@
-# Epsilon Delta — Learned Indexes vs. Classic Search
+# Epsilon Delta: Learned Indexes vs. Classic Search
+
+A systems study comparing learned indexes (RMI, PGM-index) against classic
+exact-search baselines (binary search, B+-trees) on real SOSD key
+distributions: latency, memory, and build-time cost.
 
 Reproducible C++20 systems benchmark suite comparing **Binary search**, **TLX B+-tree**, **Two-stage linear RMI**, and **PGM-index** on four SOSD real key distributions (`books`, `fb`, `osm_cellids`, `wiki_ts`).
 
@@ -8,24 +12,23 @@ Reproducible C++20 systems benchmark suite comparing **Binary search**, **TLX B+
 
 | Method | Latency (ns/query) | Key Finding (SOSD held-out queries) |
 |---|---:|---|
-| PGM-index (`eps=64`) | `232.1–321.5` | Fastest on `books`, `fb`, `osm_cellids`; beats binary search on all 4 datasets (`1.20–1.82x` paired Wilcoxon, `p <= 0.047`) |
-| 2-stage linear RMI | — | Edges PGM on `wiki_ts`; beats binary search only on `books` and `wiki_ts` (existing queries) |
-| Binary search (`std::lower_bound`) | `386.6–436.7` | Zero index-only memory overhead |
-| TLX B+-tree (`key, rank` map) | `701.8–845.0` | Slowest everywhere; `10.5625 B/key` index-only (`18.5625 B/key` total) at every `N` |
+| PGM-index (`eps=64`) | `232.1-321.5` | Fastest on `books`, `fb`, `osm_cellids`; beats binary search on all 4 datasets (`1.20-1.82x` paired Wilcoxon, `p <= 0.047`) |
+| 2-stage linear RMI | `298.8-565.6` | Edges PGM on `wiki_ts`; beats binary search only on `books` and `wiki_ts` (existing queries) |
+| Binary search (`std::lower_bound`) | `386.6-436.7` | Zero index-only memory overhead |
+| TLX B+-tree (`key, rank` map) | `701.8-845.0` | Slowest everywhere; `10.5625 B/key` index-only (`18.5625 B/key` total) at every `N` |
 
 ## Attribution & Research Question
 
-*Introduction to Algorithms — Experimental Algorithmics Project*
+*Introduction to Algorithms - Experimental Algorithmics Project*
 (Faculty of Artificial Intelligence, Kafrelsheikh University; Instructor: Dr. Fatma M. Talaat)
 Topic 2: Learned indexes vs. classic search
 
-**Research question (verbatim):** "Do learned indexes (RMI, PGM-index) beat binary search and B+-trees on real key distributions, and what does each cost in memory and build time?"
+**Research question:** "Do learned indexes (RMI, PGM-index) beat binary search
+and B+-trees on real key distributions, and what does each cost in memory and
+build time?"
 
-**Team Epsilon Delta**
-
-1. Mohamed Abdullah Abdullhamid — Classic baselines, C++ benchmark harness, correctness oracle, experimental rigor
-2. Essam Mohamed Abo El-Magd — Learned index implementations (2-stage linear RMI + PGM-index integration) & epsilon/bucket ablations
-3. Yousef Mohamed Ibrahim Shahata — SOSD data pipeline, statistical analysis (Wilcoxon), plotting, and paper/presentation figures
+**Authors:** Mohamed Abdullah Abdullhamid, Essam Mohamed Abo El-Magd, and
+Yousef Mohamed Ibrahim Shahata (see the paper's Author Contributions).
 
 ## Overview
 
@@ -40,10 +43,10 @@ We compare four exact-search methods on the SOSD real key distributions
 - **PGM-index**: piecewise-linear segments with a guaranteed maximum error ε;
   prediction plus bounded local search in the ε-window.
 
-Correctness is gated first (independent oracle; proposal H3), then we report,
+Correctness is gated first (independent oracle), then we report,
 per dataset on held-out queries: latency (ns/query, median + IQR over 7 reps),
 memory (index-only and total bytes, and bytes/key under both definitions), and
-build time (ms, median) — plus PGM-ε and RMI-bucket ablations and paired
+build time (ms, median), plus PGM-ε and RMI-bucket ablations and paired
 Wilcoxon signed-rank comparisons with effect sizes. Hyperparameters are tuned
 on a disjoint tuning query set; all reported numbers use held-out queries.
 
@@ -87,16 +90,10 @@ proof-artifact index and evidence pointers.
 epsdelta/
 ├── README.md                  # this file
 ├── PROOFS.md                  # master proof-artifact index (start here for evidence)
-├── docs/
-│   ├── proposal.tex           # 1-2 page proposal (article)
-│   ├── progress_report.tex    # 2-page progress report with verified initial results
-│   └── QA_DEFENSE.md          # anticipated instructor Q&A -> evidence pointers
-├── slides/
-│   └── presentation.tex       # Beamer deck (Mohamed / Essam / Yousef sections)
-├── paper/                     # final paper, references.bib, figures/*.pdf
-│   ├── references.bib         # bibliography (proposal/progress cite via ../paper/references)
-│   └── figures/               # generated PDFs included by slides/paper via \IfFileExists
-├── src/                       # C++ indexes + harness (owners: Mohamed, Essam)
+├── paper/                     # manuscript, references.bib, tables/*.tex, figures/*.pdf
+│   ├── references.bib         # bibliography
+│   └── figures/               # generated vector PDFs included by the paper
+├── src/                       # C++ indexes + harness
 ├── scripts/
 │   ├── reproduce.sh           # one-command rebuild + rerun (see below)
 │   └── ...                    # download/subsample/benchmark/analyze/fill_macros/reproduce
@@ -117,7 +114,7 @@ epsdelta/
 | CMake | build system | 4.5.1 | FetchContent for PGM/TLX |
 | SOSD datasets | real key distributions | Harvard Dataverse doi:10.7910/DVN/JGVF9A (books/fb/osm 200M uint64; wiki_ts deduped 90,437,011); MD5+SHA-256 in `artifacts/proofs/sosd_provenance.md` | verified |
 | Python + numpy/pandas/scipy/matplotlib | statistics, figures | analysis runs under uv-managed CPython 3.13.18 (`.venv`; `uv.lock` requires Python >=3.11), host `python3` 3.14.10 per `artifacts/proofs/machine_info.txt`; numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, matplotlib 3.11.2 (`uv.lock`) | pinned |
-| TeX Live 2026 (Arch) + LIPIcs v2021.1.3 | paper/slides/proposal build | `paper/lipics-v2021.cls` byte-identical from official zip (SHA-256 in `paper/LIPICS_FETCH_NOTES.md`); `plainurl.bst` used (in host TeX Live; not bundled with LIPIcs zip) | verified |
+| TeX Live 2026 (Arch) + LIPIcs v2021.1.3 | paper build | `paper/lipics-v2021.cls` byte-identical from official zip (SHA-256 in `paper/LIPICS_FETCH_NOTES.md`); `plainurl.bst` used (in host TeX Live; not bundled with LIPIcs zip) | verified |
 
 Bibliography keys expected in `paper/references.bib` (main agent reconciles):
 `kraska2018rmi`, `ferragina2020pgm`, `marcus2020sosd`, `kipf2020learned`,
@@ -144,11 +141,23 @@ Supporting steps (`scripts/`):
 
 - Fetch/verify SOSD datasets: `./scripts/download_sosd.sh books|fb|osm_cellids|wiki_ts|all`
   (resumable, MD5-verified; subsample with `scripts/subsample.py`).
-- Correctness gate: `./build/epsdelta_correctness` (synthetic + SOSD files) — must PASS before timing.
+- Correctness gate: `./build/epsdelta_correctness` (synthetic + SOSD files); must PASS before timing.
 - Benchmarks: `./scripts/run_benchmarks.sh --fresh` (tuning seed 777 @10M prefixes,
   held-out seed 42 at full N, 7 reps, warmup 2, one dataset at a time).
-- Analysis: `uv run python scripts/analyze.py && uv run python scripts/fill_macros.py`
-  regenerates `results/summary.csv`, proofs, `paper/tables/`, `paper/figures/`, and paper macros.
+- Phase 2 tail latency: `./scripts/run_tail.sh --fresh` (per-query sampling at full
+  deduped N, held-out seed 42, 100,000 oracle-verified samples per dataset/index/kind;
+  one dataset per invocation to bound RAM). Writes `results/tail_latency_raw.csv`
+  (gitignored, ~219 MB) and `results/tail_metadata.jsonl`; run log at
+  `artifacts/proofs/tail_run.log`. The harness verifies every sample against the
+  `std::lower_bound` oracle before timing it and aborts on any mismatch.
+- Analysis (order matters): `uv run python scripts/analyze.py` (summary, Wilcoxon +
+  effect sizes, case studies, figures) then `uv run python scripts/tail_stats.py`
+  (tail percentiles, proof, CDF figure, table) then `uv run python scripts/fill_macros.py`
+  (paper macros). Together they regenerate `results/summary.csv`,
+  `results/tail_latency_summary.csv`, proofs, `paper/tables/`, `paper/figures/`, and macros.
+
+`./scripts/reproduce.sh` runs the whole chain above (build, correctness, benchmarks,
+tail run, analysis, macro fill, LaTeX) end to end.
 
 Hardware (this machine; full capture in `artifacts/proofs/machine_info.txt`): AMD Ryzen 7 7435HS
 (8 cores/16 threads, 16 MiB L3), 15 GiB RAM, Arch Linux:
@@ -161,7 +170,7 @@ lscpu; free -h   # full capture -> artifacts/proofs/machine_info.txt
 
 v1.1.0 reproduce run (`results/benchmarks.csv`, 1,568 rows; summaries in
 `results/summary.csv`). Median held-out existing-query latency (ns/query) at full
-deduped N, 7 reps — binary / RMI(B=16384) / PGM(eps=64) / TLX B+-tree:
+deduped N, 7 reps: binary / RMI(B=16384) / PGM(eps=64) / TLX B+-tree:
 
 | Dataset | Binary | RMI | PGM | TLX | PGM speedup vs binary (Wilcoxon) |
 |---|---|---|---|---|---|
@@ -179,19 +188,81 @@ Tuning knees (10M prefixes, largest-eps-within-10% rule): PGM eps=64 (books) / 1
 proofs: `PROOFS.md`. A first interfered run is preserved (labelled) under
 `artifacts/proofs/run1_interfered/`; rankings unchanged.
 
+### Phase 2 tail latency (isolated per-query timing)
+
+The v1.1.0 numbers above are batch means (100,000-query batches, 7 reps). Phase 2
+adds isolated per-query timing (`scripts/run_tail.sh`): the same held-out query
+sets, 100,000 samples per (dataset, index, kind), every sample verified against
+the `std::lower_bound` oracle before it is timed (0 mismatches; receipt in
+`artifacts/proofs/tail_latency.json`), timed with `lfence+rdtsc` (TSC calibrated
+per invocation; measured null-loop overhead 29.9-30.8 ns, identical for all
+methods). Receipts: `results/tail_latency_summary.csv` (exact percentiles) and
+`paper/tables/tail_latency.tex` / `paper/figures/tail_cdf.pdf`. Headlines:
+
+- Isolated timing widens the learned margin and can reverse rankings. Binary
+  search's dependent-load chain overlaps consecutive queries in the batch loop,
+  so its batch mean understates isolated latency most (per-query-mean / batch-median
+  cross-check ratios 1.47-1.70 for binary vs 0.81-1.16 for PGM). On books, PGM p50
+  is 241.2 ns vs binary 663.3 ns (p50 speedup 2.75x, vs the batch 1.82x), and even
+  PGM's p99 (592.9 ns) stays below binary's p50.
+- The RMI-vs-binary ordering reverses on fb/osm_cellids under isolated timing
+  (RMI p50 571.3 vs binary 651.5 on fb; 589.6 vs 659.5 on osm), where the batch
+  protocol had RMI slower. A controlled three-shape check on the same build,
+  query set, and oracle-verified warmup (`src/tail_verify.cpp`; receipts
+  `artifacts/proofs/tail_reversal_verify.log` and
+  `results/tail_reversal_verify.json`) confirms the reversal is not an lfence
+  or warming artifact: it persists with plain rdtsc (no fence), the constant
+  timer overhead is smaller than the gap, and binary search's
+  serialized-over-batch ratio is far larger than RMI's (cross-query overlap
+  removed by serialization). Both views are reported; the batch view is the
+  conservative one for RMI.
+- PGM pays for its guarantee in the tails: its p99/p50 ratio is the largest of the
+  four methods on every dataset (2.34-2.56), the epsilon-window fallback producing
+  rare slow queries.
+- The wiki_ts PGM/B+-tree batch medians carried the widest IQRs of the full-N run
+  (37-110 ns); isolated timing lands below those batch medians, consistent with
+  run-time noise in the batch protocol (cross-check ratios and note in
+  `tail_latency.json`).
+
+## Artifact inventory
+
+Every number in the paper and this README is generated programmatically from the
+artifacts below (no manual transcription). `PROOFS.md` is the master index; the
+paper's Appendix A repeats a condensed inventory.
+
+Raw receipts (committed unless noted):
+
+- `results/benchmarks.csv`: 7-repetition batch benchmark rows (1,568 rows).
+- `results/tail_metadata.jsonl`: per-group tail calibration, build ms, oracle-gate result (32 groups).
+- `results/tail_latency_raw.csv`: per-query tail samples (~3.2M rows, ~219 MB). Gitignored; regenerated deterministically by `scripts/run_tail.sh` (fixed seed + query generator).
+- `artifacts/proofs/tail_run.log`: tail-run stdout (calibration lines, per-group completions).
+- `results/tail_reversal_verify.json` + `artifacts/proofs/tail_reversal_verify.log`: controlled three-shape check (serialized lfence+rdtsc, serialized plain rdtsc, pipelined batch) of binary vs RMI on fb/osm_cellids (`./build/epsdelta_tail_verify --files ...`; source `src/tail_verify.cpp`).
+- `artifacts/proofs/correctness_test.log`, `machine_info.txt`, `reproduce_run.log`, `sanity_check.md`, `sosd_provenance.md`, `citations_audit.md`, `run1_interfered/`: correctness gate, environment, reproduction log, sanity check, data provenance, citations audit, preserved interfered run.
+
+Derived summaries and proofs:
+
+- `results/summary.csv`: per-group median/IQR/min/max (`scripts/analyze.py`).
+- `results/tail_latency_summary.csv`: exact tail percentiles + batch cross-check (`scripts/tail_stats.py`).
+- `artifacts/proofs/wilcoxon_stats.csv`: paired Wilcoxon + effect sizes (median speedup, rank-biserial r, median paired difference) (`scripts/analyze.py`).
+- `artifacts/proofs/scaling_fits.json`, `case_studies.json`, `tail_latency.json`: scaling fits, break-even/worst-bucket case studies, tail protocol receipt.
+
+Paper outputs (all generated, vector):
+
+- `paper/tables/{main_results,ablation_pgm,ablation_rmi,tail_latency}.tex`.
+- `paper/figures/{scaling,pareto,pareto_sweep,break_even_curves,ablation_pgm,ablation_rmi,latency_by_dataset,tail_cdf}.pdf`.
+- `paper/main.pdf`: compiled LIPIcs manuscript (zero errors, zero undefined references/citations, zero overfull hboxes).
+
+Regenerate everything with `./scripts/reproduce.sh`.
+
 ## Documents
 
-- `docs/proposal.tex` — RQ, falsifiable hypotheses H1–H3, algorithms, datasets/splits, measures, work split, risks.
-- `docs/progress_report.tex` — verified checklist, correctness outcome (100% pass), initial held-out results table, sanity-check summary, remaining plan.
-- `docs/QA_DEFENSE.md` — toughest expected questions, each mapped to a proof file / figure / CSV.
-- `slides/presentation.tex` — 10-minute Beamer talk (Mohamed / Essam / Yousef sections, speaker notes, guarded figure includes).
-- `PROOFS.md` — master index: requirement → proof file under `artifacts/proofs/`.
+- `paper/main.tex`: the LIPIcs manuscript (build via `cd paper && latexmk -pdf main.tex`).
+- `PROOFS.md`: master index: requirement -> proof file under `artifacts/proofs/`.
 
 ## License
 
 This project's own code, text, and figures are released under the MIT
-License (see `LICENSE`). Academic use — coursework project for the
-Introduction to Algorithms course, Faculty of Artificial Intelligence,
-Kafrelsheikh University. Upstream components
-retain their own licenses: LIPIcs template LPPL + CC-BY (`paper/LICENSE.md`),
-PGM-index and TLX under their upstream licenses, SOSD data CC0 (Harvard Dataverse).
+License (see `LICENSE`).
+Upstream components retain their own licenses: LIPIcs template LPPL + CC-BY
+(`paper/LICENSE.md`), PGM-index and TLX under their upstream licenses, SOSD
+data CC0 (Harvard Dataverse).

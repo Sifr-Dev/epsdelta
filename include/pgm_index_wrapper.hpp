@@ -103,6 +103,48 @@ public:
 #endif
     }
 
+    // Stage-1 result of the model: either the answer is already known
+    // (resolved), or [lo, hi) is the range in which the answer lies.
+    // Mirrors lower_bound() exactly, including the sentinel/overshoot
+    // guards, so an external driver can run stage 2 itself and stay
+    // bit-identical.
+    struct Window {
+        bool resolved = false;
+        std::size_t pos = 0;
+        std::size_t lo = 0;
+        std::size_t hi = 0;
+    };
+
+    Window window(std::uint64_t key) const {
+        Window w;
+#if EPSDELTA_HAVE_PGM
+        const std::size_t n = data_.size();
+        if (n == 0) {
+            w.resolved = true;
+            w.pos = 0;
+            return w;
+        }
+        if (effective_n_ == 0) {
+            w.resolved = true;
+            w.pos = 0;
+            return w;
+        }
+        if (key > data_[effective_n_ - 1]) {
+            w.resolved = true;
+            w.pos = effective_n_;
+            return w;
+        }
+        const pgm::ApproxPos ap = std::visit(
+            [key](const auto& ix) { return ix.search(key); }, index_);
+        w.lo = std::min(ap.lo, effective_n_);
+        w.hi = std::min(std::max(ap.hi, w.lo), effective_n_);
+#else
+        (void)key;
+        throw std::runtime_error("PGMIndexWrapper: PGM-index not available");
+#endif
+        return w;
+    }
+
     std::size_t lower_bound(std::uint64_t key) const override {
 #if EPSDELTA_HAVE_PGM
         const std::size_t n = data_.size();
@@ -157,6 +199,7 @@ public:
 #endif
     }
 
+    const std::vector<std::uint64_t>& data() const { return data_; }
     std::size_t requested_epsilon() const { return requested_epsilon_; }
     std::size_t actual_epsilon() const { return actual_epsilon_; }
     std::size_t effective_n() const { return effective_n_; }

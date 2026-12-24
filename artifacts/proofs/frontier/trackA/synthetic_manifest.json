@@ -1,0 +1,30 @@
+{
+ "generator": "scripts/frontier_model.py cmd_synth",
+ "seed": 20261223,
+ "files": [
+  {
+   "kind": "pareto",
+   "path": "/home/sifr/.capy/work/epsdelta-data/synthetic/pareto_20M_uint64.bin",
+   "n": 19999996,
+   "seed": 20261223
+  },
+  {
+   "kind": "lognormal",
+   "path": "/home/sifr/.capy/work/epsdelta-data/synthetic/lognormal_20M_uint64.bin",
+   "n": 20000000,
+   "seed": 20261223
+  },
+  {
+   "kind": "piecewise",
+   "path": "/home/sifr/.capy/work/epsdelta-data/synthetic/piecewise_20M_uint64.bin",
+   "n": 20000000,
+   "seed": 20261223
+  },
+  {
+   "kind": "noisystep",
+   "path": "/home/sifr/.capy/work/epsdelta-data/synthetic/noisystep_20M_uint64.bin",
+   "n": 20000000,
+   "seed": 20261223
+  }
+ ]
+}

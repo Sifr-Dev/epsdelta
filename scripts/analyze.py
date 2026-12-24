@@ -8,14 +8,16 @@ bytes_per_key,max_abs_error), and regenerates:
 
 * ``results/summary.csv``                     - median/IQR/min/max per group
 * ``artifacts/proofs/wilcoxon_stats.csv``     - paired Wilcoxon comparisons
+  with effect sizes (median speedup ratio, rank-biserial r, median paired
+  difference; positive effect = index_a faster than index_b)
 * ``artifacts/proofs/scaling_fits.json``      - log-log latency-vs-N fits
 * ``artifacts/proofs/case_studies.json``      - break-even / smooth-win /
                                                 OSM worst bucket (only from
                                                 real CSVs / the raw case-study
                                                 JSON when present)
 * ``paper/tables/{main_results,ablation_pgm,ablation_rmi}.tex``
-* ``paper/figures/{scaling,pareto,ablation_pgm,ablation_rmi,
-  latency_by_dataset}.pdf``
+* ``paper/figures/{scaling,pareto,pareto_sweep,break_even_curves,
+  ablation_pgm,ablation_rmi,latency_by_dataset}.pdf``
 
 The script is deliberately tolerant: missing files, missing columns,
 empty inputs and tiny (smoke) inputs all produce valid (possibly empty)
@@ -263,6 +265,12 @@ def load_results(results_dir: Path) -> pd.DataFrame:
     csv_paths = sorted(results_dir.glob("*.csv"))
     # summary.csv is our own output; never ingest it as raw input.
     csv_paths = [p for p in csv_paths if p.name != "summary.csv"]
+    # tail_latency_*.csv are outputs of the separate Phase 2 tail pipeline
+    # (scripts/run_tail.sh + scripts/tail_stats.py), not benchmark
+    # repetitions; ingesting them would mix per-query samples into the
+    # 7-repetition groups and corrupt summary/wilcoxon.
+    csv_paths = [p for p in csv_paths
+                 if not p.name.startswith("tail_latency")]
     if not csv_paths:
         warn(f"no CSV files in {results_dir}; producing empty outputs")
         df = pd.DataFrame(columns=EXPECTED_COLUMNS)
@@ -365,7 +373,8 @@ def wilcoxon_comparisons(df: pd.DataFrame) -> pd.DataFrame:
     out_cols = [
         "dataset", "n", "query_kind", "index_a", "config_a", "index_b",
         "config_b", "baseline_kind", "n_pairs", "W", "p_value",
-        "median_speedup_ratio", "median_a_ns", "median_b_ns",
+        "median_speedup_ratio", "rank_biserial_r", "median_diff_ns",
+        "median_a_ns", "median_b_ns",
     ]
     if df.empty or "lookup_ns_per_query" not in df.columns:
         return pd.DataFrame(columns=out_cols)
@@ -438,6 +447,7 @@ def wilcoxon_comparisons(df: pd.DataFrame) -> pd.DataFrame:
                 on="repetition", suffixes=("_a", "_b"), how="inner",
             ).dropna()
             n_pairs = int(len(merged))
+            rb = med_diff = np.nan
             if n_pairs == 0:
                 w_stat, p_val, ratio = np.nan, np.nan, np.nan
                 med_a = float(a["lookup_ns_per_query"].median()) if len(a) else np.nan
@@ -450,6 +460,23 @@ def wilcoxon_comparisons(df: pd.DataFrame) -> pd.DataFrame:
                 valid = vb > 0
                 ratio = float(np.median(vb[valid] / va[valid])) if valid.any() and (va[valid] != 0).all() else np.nan
                 diffs = vb - va
+                # Effect sizes, positive = index_a (candidate) faster than
+                # index_b (baseline), matching median_speedup_ratio > 1:
+                #  - rank_biserial_r: (W+ - W-)/(W+ + W-) over the signed
+                #    ranks of the paired differences (zeros excluded, as in
+                #    the test's zero_method="wilcox");
+                #  - median_diff_ns: median paired difference (baseline -
+                #    candidate) in ns/query.
+                nz = diffs[diffs != 0]
+                if nz.size:
+                    ranks = scipy_stats.rankdata(np.abs(nz))
+                    w_plus = float(ranks[nz > 0].sum())
+                    w_minus = float(ranks[nz < 0].sum())
+                    tot = w_plus + w_minus
+                    rb = (w_plus - w_minus) / tot if tot > 0 else 0.0
+                else:
+                    rb = 0.0
+                med_diff = float(np.median(diffs)) if diffs.size else np.nan
                 if np.all(diffs == 0):
                     w_stat, p_val = 0.0, 1.0
                 elif n_pairs < 2:
@@ -470,6 +497,8 @@ def wilcoxon_comparisons(df: pd.DataFrame) -> pd.DataFrame:
                 "n_pairs": n_pairs,
                 "W": w_stat, "p_value": p_val,
                 "median_speedup_ratio": ratio,
+                "rank_biserial_r": rb,
+                "median_diff_ns": med_diff,
                 "median_a_ns": float(med_a) if med_a == med_a else np.nan,
                 "median_b_ns": float(med_b) if med_b == med_b else np.nan,
             })
@@ -1183,6 +1212,194 @@ def plot_pareto(summary, path: Path) -> None:
     _save(fig, path)
 
 
+def _tuning_knees(s: pd.DataFrame, ds: str):
+    """PGM/RMI knees on the tuning split, fill_macros.py rule.
+
+    PGM: largest eps in {16,64,256} within 10% of the family's best median
+    at n=10M (memory-minimizing: larger eps => fewer segments). RMI:
+    smallest bucket in {1024,16384,262144} within 10% of best (min across
+    last-mile modes). Returns (pgm_eps_or_None, (rmi_bucket, rmi_mode)_or_None).
+    """
+    lat = "lookup_ns_per_query_median"
+
+    def _row(index, config):
+        r = s[(s["dataset"] == ds) & (s["n"] == 10_000_000)
+              & (s["index"] == index) & (s["config"] == config)
+              & (s["query_kind"] == "existing")]
+        return float(r[lat].iloc[0]) if len(r) else None
+
+    pgm_vals = {e: _row("pgm", f"eps={e};actual_eps={e}") for e in (16, 64, 256)}
+    pgm_vals = {e: v for e, v in pgm_vals.items() if v is not None}
+    pgm_knee = None
+    if pgm_vals:
+        mn = min(pgm_vals.values())
+        within = [e for e, v in pgm_vals.items() if v <= 1.10 * mn]
+        if within:
+            pgm_knee = max(within)
+
+    rmi_vals = {}
+    for b in (1024, 16384, 262144):
+        modes = [(m, _row("rmi", f"buckets={b};mode={m}")) for m in ("binary", "linear")]
+        modes = [(m, v) for m, v in modes if v is not None]
+        if modes:
+            rmi_vals[b] = min(modes, key=lambda mv: mv[1])
+    rmi_knee = None
+    if rmi_vals:
+        mn = min(v[1] for v in rmi_vals.values())
+        within = [b for b, v in rmi_vals.items() if v[1] <= 1.10 * mn]
+        if within:
+            rmi_knee = min(within)
+            rmi_knee = (rmi_knee, rmi_vals[rmi_knee][0])
+    return pgm_knee, rmi_knee
+
+
+def plot_pareto_sweep(summary: pd.DataFrame, path: Path) -> None:
+    """Tuning-split memory-vs-latency sweep (seed 777, 10M prefixes).
+
+    Points: PGM eps in {4,16,64,256,1024} and RMI buckets {1024,16384,
+    262144} x {binary,linear} last mile, all at n=10M on the tuning seed,
+    existing queries. Stars mark the knees (10% rule, _tuning_knees).
+    Binary/TLX are deliberately absent: their 10M ladder rows use the
+    held-out seed, and mixing seeds inside one panel would violate the
+    tuning/held-out split.
+    """
+    import matplotlib.pyplot as plt
+    lat = "lookup_ns_per_query_median"
+    if (summary.empty or lat not in summary.columns
+            or "size_bytes_index_only_median" not in summary.columns):
+        return _placeholder(path, "Pareto sweep (tuning)")
+    s = summary[(summary["n"] == 10_000_000)
+                & (summary["query_kind"] == "existing")
+                & (summary["index"].isin(["pgm", "rmi"]))].copy()
+    s["mem"] = s["size_bytes_index_only_median"] / s["n"]
+    s = s[(s["mem"] > 0) & (s[lat] > 0)]
+    if s.empty:
+        return _placeholder(path, "Pareto sweep (tuning)")
+    datasets = sorted(s["dataset"].astype(str).unique(), key=short_dataset)
+    fig, axes = plt.subplots(2, 2, figsize=(6.9, 5.4), squeeze=False)
+    for di, ds in enumerate(datasets[:4]):
+        ax = axes.flat[di]
+        sub = s[s["dataset"] == ds]
+        for index, color, marker in (("pgm", "#009E73", "o"),
+                                     ("rmi", "#D55E00", "s")):
+            pts = sub[sub["index"] == index]
+            if pts.empty:
+                continue
+            ax.scatter(pts["mem"], pts[lat], color=color, marker=marker,
+                       s=42, alpha=0.9, edgecolors="white", linewidths=0.5,
+                       label=f"{index} (all configs)")
+        pgm_knee, rmi_knee = _tuning_knees(s, ds)
+        if pgm_knee is not None:
+            r = sub[(sub["index"] == "pgm")
+                    & (sub["config"] == f"eps={pgm_knee};actual_eps={pgm_knee}")]
+            if len(r):
+                ax.scatter([float(r["mem"].iloc[0])], [float(r[lat].iloc[0])],
+                           facecolors="none", edgecolors="black", s=170,
+                           linewidths=1.4, marker="*")
+                ax.annotate(f"knee eps={pgm_knee}",
+                            (float(r["mem"].iloc[0]), float(r[lat].iloc[0])),
+                            textcoords="offset points", xytext=(6, -10),
+                            fontsize=7)
+        if rmi_knee is not None:
+            b, mode = rmi_knee
+            r = sub[(sub["index"] == "rmi")
+                    & (sub["config"] == f"buckets={b};mode={mode}")]
+            if len(r):
+                ax.scatter([float(r["mem"].iloc[0])], [float(r[lat].iloc[0])],
+                           facecolors="none", edgecolors="black", s=170,
+                           linewidths=1.4, marker="*")
+                ax.annotate(f"knee B={b}/{mode}",
+                            (float(r["mem"].iloc[0]), float(r[lat].iloc[0])),
+                            textcoords="offset points", xytext=(6, 6),
+                            fontsize=7)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_title(short_dataset(ds), fontsize=9)
+        ax.set_xlabel("index-only memory (bytes/key)")
+        ax.set_ylabel("median lookup (ns/query)")
+        ax.legend(frameon=False, fontsize=7, loc="best")
+    for di in range(len(datasets), 4):
+        axes.flat[di].set_visible(False)
+    fig.suptitle("Memory--latency sweep, tuning split (seed 777, 10M prefixes, "
+                 "existing queries)", fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    _save(fig, path)
+
+
+def plot_break_even_curves(summary: pd.DataFrame, cases: dict, path: Path) -> None:
+    """Build-time break-even curves from measured medians (full N).
+
+    Cumulative cost C(Q) = build_ms + Q * lat_ns * 1e-6 [ms], with build
+    and latency medians from the held-out full-N run (seed 42, existing
+    queries, main configurations: binary, PGM eps=64, RMI B=16384/binary).
+    Crossings with binary are marked where case_studies.json reports a
+    break-even at full N; families that never break even (slower per query)
+    stay above the binary curve. The curves are a linear model over the
+    measured medians, not new measurements.
+    """
+    import matplotlib.pyplot as plt
+    lat = "lookup_ns_per_query_median"
+    MAIN_CFG = {
+        "binary": "binary",
+        "pgm": "eps=64;actual_eps=64",
+        "rmi": "buckets=16384;mode=binary",
+    }
+    COLORS = {"binary": "#000000", "pgm": "#009E73", "rmi": "#D55E00"}
+    if summary.empty or lat not in summary.columns:
+        return _placeholder(path, "Break-even curves")
+    s = summary[summary["query_kind"] == "existing"].copy()
+    if s.empty:
+        return _placeholder(path, "Break-even curves")
+    full_n = s.groupby("dataset")["n"].max()
+    be = {}
+    for x in (cases or {}).get("break_even_table", []):
+        if x.get("query_kind") != "existing":
+            continue
+        be[(x.get("dataset"), x.get("n"), x.get("learned_index"))] = \
+            x.get("break_even_queries")
+    datasets = sorted(s["dataset"].astype(str).unique(), key=short_dataset)
+    q = np.logspace(3, 9, 240)
+    fig, axes = plt.subplots(2, 2, figsize=(6.9, 5.4), squeeze=False)
+    for di, ds in enumerate(datasets[:4]):
+        ax = axes.flat[di]
+        n_full = int(full_n.get(ds, 0))
+        drew = False
+        for index, cfg in MAIN_CFG.items():
+            r = s[(s["dataset"] == ds) & (s["n"] == n_full)
+                  & (s["index"] == index) & (s["config"] == cfg)]
+            if r.empty:
+                continue
+            build = float(r["build_ms_median"].iloc[0])
+            l_ns = float(r[lat].iloc[0])
+            if not (build > 0 and l_ns > 0):
+                continue
+            ax.plot(q, build + q * l_ns * 1e-6, color=COLORS[index],
+                    linewidth=1.4, label=index)
+            drew = True
+            if index != "binary":
+                q_star = be.get((ds, n_full, index))
+                if q_star is not None and 1e3 <= float(q_star) <= 1e9:
+                    ax.axvline(float(q_star), color=COLORS[index],
+                               linestyle=":", linewidth=1.0, alpha=0.8)
+                    ax.annotate(f"q*={float(q_star):.2e}",
+                                (float(q_star), ax.get_ylim()[1]),
+                                textcoords="offset points", xytext=(3, -10),
+                                fontsize=7, color=COLORS[index])
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_title(f"{short_dataset(ds)} (N={n_full:,})", fontsize=9)
+        ax.set_xlabel("query volume Q")
+        ax.set_ylabel("cumulative cost (ms)")
+        if drew:
+            ax.legend(frameon=False, fontsize=7, loc="upper left")
+    for di in range(len(datasets), 4):
+        axes.flat[di].set_visible(False)
+    fig.suptitle("Break-even curves: C(Q) = build + Q x latency "
+                 "(measured medians, full $N$)", fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    _save(fig, path)
+
+
 def plot_latency_by_dataset(summary, path: Path) -> None:
     import matplotlib.pyplot as plt
     lat = "lookup_ns_per_query_median"
@@ -1352,6 +1569,8 @@ def main(argv=None) -> int:
     figures_dir = paper_dir / "figures"
     plot_scaling(summary, figures_dir / "scaling.pdf")
     plot_pareto(summary, figures_dir / "pareto.pdf")
+    plot_pareto_sweep(summary, figures_dir / "pareto_sweep.pdf")
+    plot_break_even_curves(summary, cases, figures_dir / "break_even_curves.pdf")
     plot_ablation(summary, figures_dir / "ablation_pgm.pdf", "pgm")
     plot_ablation(summary, figures_dir / "ablation_rmi.pdf", "rmi")
     plot_latency_by_dataset(summary, figures_dir / "latency_by_dataset.pdf")

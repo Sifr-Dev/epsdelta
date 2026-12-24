@@ -1,0 +1,375 @@
+{
+ "mode": "core_pair_only",
+ "rule": "no loadavg condition (recorded only); no foreign process above 15% CPU at window start; cpu2 and cpu3 at most 5% busy for 12 consecutive 1s samples",
+ "need_consecutive": 12,
+ "waited_seconds": 103.3,
+ "n_samples": 32,
+ "accepted": true,
+ "loadavg_min": 0.83,
+ "loadavg_max": 1.84,
+ "loadavg_median": 1.27,
+ "attempt": 1,
+ "attempts_planned": 2,
+ "foreign_at_accept": [
+  {
+   "pcpu": 12.6,
+   "pid": 3605,
+   "args": "/tmp/.mount_capy-0jAhmjb/capy --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=3590 --enable-crash-reporter=5b2192e6-6d5b-4f0d-8bbf-11223c9b679c,no_channel --user-data-dir=/home/sifr/.config/Capy --gpu-preference"
+  },
+  {
+   "pcpu": 12.1,
+   "pid": 3665,
+   "args": "/tmp/.mount_capy-0jAhmjb/capy --type=renderer --crashpad-handler-pid=3590 --enable-crash-reporter=5b2192e6-6d5b-4f0d-8bbf-11223c9b679c,no_channel --user-data-dir=/home/sifr/.config/Capy --standard-schemes=capy --secure-schemes=capy --cors-schemes=capy --fetch-schemes=capy --streaming-schemes=capy --"
+  },
+  {
+   "pcpu": 8.4,
+   "pid": 2106,
+   "args": "/usr/bin/umbriel"
+  },
+  {
+   "pcpu": 8.1,
+   "pid": 532323,
+   "args": "/opt/helium-browser-bin/helium --type=renderer --crashpad-handler-pid=4308 --enable-crash-reporter=,Arch Linux --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-main-frame-before-activation --renderer-client-id=145 --launch-t"
+  },
+  {
+   "pcpu": 4.3,
+   "pid": 3557,
+   "args": "/tmp/.mount_capy-0jAhmjb/capy"
+  }
+ ],
+ "rationale": "Per-query event counts are invariant to bandwidth contention even when the contention inflates per-access latency, and every latency comparison in a core_pair_only receipt is a paired delta and ratio between two indexes measured in the same window on the same query set, with the index order alternated every repetition so the pair is adjacent in time. A co-resident workload that never runs on cpu2 or cpu3 therefore cannot move the quoted quantities. Absolute ns from these windows are labelled co-resident and are never compared against the 50M or earlier full-N receipts.",
+ "samples": [
+  {
+   "t": 1798077982.875,
+   "load1": 1.81,
+   "cpu2": 2.0000000000000018,
+   "cpu3": 0.0,
+   "top_pct": 8.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798077986.103,
+   "load1": 1.81,
+   "cpu2": 2.0408163265306145,
+   "cpu3": 0.0,
+   "top_pct": 44.6,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798077989.33,
+   "load1": 1.74,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 9.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798077992.557,
+   "load1": 1.84,
+   "cpu2": 2.0408163265306145,
+   "cpu3": 1.0101010101010055,
+   "top_pct": 48.6,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798077995.784,
+   "load1": 1.84,
+   "cpu2": 2.083333333333337,
+   "cpu3": 1.0101010101010055,
+   "top_pct": 13.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798077999.01,
+   "load1": 1.78,
+   "cpu2": 4.123711340206182,
+   "cpu3": 0.0,
+   "top_pct": 13.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 6
+  },
+  {
+   "t": 1798078002.237,
+   "load1": 1.71,
+   "cpu2": 3.0927835051546393,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 12.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 7
+  },
+  {
+   "t": 1798078005.463,
+   "load1": 1.71,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 5.000000000000004,
+   "top_pct": 5.0,
+   "top": "capy",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798078008.691,
+   "load1": 1.58,
+   "cpu2": 0.0,
+   "cpu3": 0.0,
+   "top_pct": 7.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798078011.919,
+   "load1": 1.58,
+   "cpu2": 1.0101010101010055,
+   "cpu3": 1.0000000000000009,
+   "top_pct": 11.9,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798078015.148,
+   "load1": 1.53,
+   "cpu2": 0.0,
+   "cpu3": 4.040404040404044,
+   "top_pct": 6.0,
+   "top": "capy",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798078018.375,
+   "load1": 1.49,
+   "cpu2": 5.2083333333333375,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 24.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798078021.602,
+   "load1": 1.49,
+   "cpu2": 2.0618556701030966,
+   "cpu3": 3.0303030303030276,
+   "top_pct": 14.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798078024.833,
+   "load1": 1.37,
+   "cpu2": 0.0,
+   "cpu3": 3.0000000000000027,
+   "top_pct": 22.7,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798078028.061,
+   "load1": 1.26,
+   "cpu2": 5.2083333333333375,
+   "cpu3": 4.040404040404044,
+   "top_pct": 25.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798078031.287,
+   "load1": 1.26,
+   "cpu2": 0.0,
+   "cpu3": 2.020202020202022,
+   "top_pct": 23.8,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798078034.513,
+   "load1": 1.16,
+   "cpu2": 6.122448979591832,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 15.9,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798078037.741,
+   "load1": 1.06,
+   "cpu2": 3.0612244897959218,
+   "cpu3": 0.990099009900991,
+   "top_pct": 81.3,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798078040.968,
+   "load1": 1.06,
+   "cpu2": 8.333333333333337,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 70.4,
+   "top": "helium",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798078044.194,
+   "load1": 1.38,
+   "cpu2": 5.2083333333333375,
+   "cpu3": 0.0,
+   "top_pct": 2.0,
+   "top": "noctalia",
+   "ok": false,
+   "quiet_run": 0
+  },
+  {
+   "t": 1798078047.421,
+   "load1": 1.27,
+   "cpu2": 2.0000000000000018,
+   "cpu3": 0.0,
+   "top_pct": 4.0,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 1
+  },
+  {
+   "t": 1798078050.648,
+   "load1": 1.27,
+   "cpu2": 3.0303030303030276,
+   "cpu3": 0.0,
+   "top_pct": 6.0,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 2
+  },
+  {
+   "t": 1798078053.876,
+   "load1": 1.17,
+   "cpu2": 0.0,
+   "cpu3": 2.020202020202022,
+   "top_pct": 5.0,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 3
+  },
+  {
+   "t": 1798078057.103,
+   "load1": 1.07,
+   "cpu2": 2.020202020202022,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 35.7,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 4
+  },
+  {
+   "t": 1798078060.33,
+   "load1": 1.07,
+   "cpu2": 2.020202020202022,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 5.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 5
+  },
+  {
+   "t": 1798078063.557,
+   "load1": 1.07,
+   "cpu2": 2.0000000000000018,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 5.0,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 6
+  },
+  {
+   "t": 1798078066.783,
+   "load1": 1.07,
+   "cpu2": 1.0309278350515427,
+   "cpu3": 4.0000000000000036,
+   "top_pct": 11.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 7
+  },
+  {
+   "t": 1798078070.011,
+   "load1": 0.98,
+   "cpu2": 1.0204081632653073,
+   "cpu3": 0.0,
+   "top_pct": 12.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 8
+  },
+  {
+   "t": 1798078073.239,
+   "load1": 0.9,
+   "cpu2": 2.020202020202022,
+   "cpu3": 2.970297029702973,
+   "top_pct": 31.7,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 9
+  },
+  {
+   "t": 1798078076.466,
+   "load1": 0.9,
+   "cpu2": 2.020202020202022,
+   "cpu3": 3.0000000000000027,
+   "top_pct": 9.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 10
+  },
+  {
+   "t": 1798078079.691,
+   "load1": 0.83,
+   "cpu2": 2.0000000000000018,
+   "cpu3": 0.0,
+   "top_pct": 11.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 11
+  },
+  {
+   "t": 1798078082.918,
+   "load1": 0.84,
+   "cpu2": 1.0309278350515427,
+   "cpu3": 2.0000000000000018,
+   "top_pct": 11.9,
+   "top": "helium",
+   "ok": true,
+   "quiet_run": 12
+  }
+ ],
+ "in_window": {
+  "n": 306,
+  "cpu2_mean": 99.45,
+  "cpu2_peak": 100.0,
+  "cpu3_mean": 2.5,
+  "cpu3_median": 0.0,
+  "cpu3_peak": 42.27,
+  "cpu3_p95": 11.111111111111116
+ },
+ "measurement_seconds": 610.9,
+ "measurement_rc": 0,
+ "name": "perf_fb_nfull"
+}

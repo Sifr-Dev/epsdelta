@@ -59,5 +59,10 @@ core.*
 results/case_*.json
 results/case_studies_raw.json
 
+# Regenerable raw per-query tail samples (219 MB, ~3.2M rows). Deterministic
+# query generator + seed; derived receipts ARE committed: tail_metadata.jsonl,
+# tail_latency_summary.csv, artifacts/proofs/tail_latency.json, tail_run.log.
+results/tail_latency_raw.csv
+
 # Submission bundle (built locally, never committed)
 dist/

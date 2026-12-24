@@ -1,0 +1,242 @@
+[
+ {
+  "dataset": "books",
+  "a": "binary",
+  "b": "rmi",
+  "gain_k1": 0.6406336779257347,
+  "gain_k64": 0.8876895823502181,
+  "kstar": null,
+  "ci": "[12, 12]",
+  "p_cross": 0.058
+ },
+ {
+  "dataset": "books",
+  "a": "binary",
+  "b": "pgm",
+  "gain_k1": 0.4415836483876769,
+  "gain_k64": 0.6016592285411002,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "books",
+  "a": "eytzinger",
+  "b": "rmi",
+  "gain_k1": 0.8643712970199501,
+  "gain_k64": 0.6306653259846393,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "books",
+  "a": "eytzinger",
+  "b": "pgm",
+  "gain_k1": 0.5958041920860512,
+  "gain_k64": 0.4274530433205397,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "books",
+  "a": "pgm",
+  "b": "rmi",
+  "gain_k1": 1.450764040436812,
+  "gain_k64": 1.475402587113444,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "books",
+  "a": "binary",
+  "b": "eytzinger",
+  "gain_k1": 0.741155658609229,
+  "gain_k64": 1.4075446132452174,
+  "kstar": 3,
+  "ci": "[3, 3]",
+  "p_cross": 1.0
+ },
+ {
+  "dataset": "fb",
+  "a": "binary",
+  "b": "rmi",
+  "gain_k1": 1.083836766278065,
+  "gain_k64": 1.3733063458095887,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "fb",
+  "a": "binary",
+  "b": "pgm",
+  "gain_k1": 0.565636184136013,
+  "gain_k64": 0.7759492405728639,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "fb",
+  "a": "eytzinger",
+  "b": "rmi",
+  "gain_k1": 1.449377630322956,
+  "gain_k64": 0.9699015646142984,
+  "kstar": 6,
+  "ci": "[4, 8]",
+  "p_cross": 1.0
+ },
+ {
+  "dataset": "fb",
+  "a": "eytzinger",
+  "b": "pgm",
+  "gain_k1": 0.7564058146904049,
+  "gain_k64": 0.5480163874501209,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "fb",
+  "a": "pgm",
+  "b": "rmi",
+  "gain_k1": 1.916137610491774,
+  "gain_k64": 1.7698404405882413,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "fb",
+  "a": "binary",
+  "b": "eytzinger",
+  "gain_k1": 0.7477946006635691,
+  "gain_k64": 1.415923425544439,
+  "kstar": 3,
+  "ci": "[3, 3]",
+  "p_cross": 1.0
+ },
+ {
+  "dataset": "osm_cellids",
+  "a": "binary",
+  "b": "rmi",
+  "gain_k1": 1.2565916354803777,
+  "gain_k64": 1.5560597307465993,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "osm_cellids",
+  "a": "binary",
+  "b": "pgm",
+  "gain_k1": 0.570101523339897,
+  "gain_k64": 0.8167665867760322,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "osm_cellids",
+  "a": "eytzinger",
+  "b": "rmi",
+  "gain_k1": 1.6421909905552867,
+  "gain_k64": 1.0968518452780867,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "osm_cellids",
+  "a": "eytzinger",
+  "b": "pgm",
+  "gain_k1": 0.7450436234781406,
+  "gain_k64": 0.5757310726349398,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "osm_cellids",
+  "a": "pgm",
+  "b": "rmi",
+  "gain_k1": 2.2041541445438173,
+  "gain_k64": 1.9051461653062098,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "osm_cellids",
+  "a": "binary",
+  "b": "eytzinger",
+  "gain_k1": 0.7651921382515177,
+  "gain_k64": 1.4186599014674484,
+  "kstar": 3,
+  "ci": "[3, 3]",
+  "p_cross": 1.0
+ },
+ {
+  "dataset": "wiki_ts",
+  "a": "binary",
+  "b": "rmi",
+  "gain_k1": 0.9409564767540475,
+  "gain_k64": 1.2570880442272137,
+  "kstar": 2,
+  "ci": "[2, 2]",
+  "p_cross": 0.944
+ },
+ {
+  "dataset": "wiki_ts",
+  "a": "binary",
+  "b": "pgm",
+  "gain_k1": 0.4824523304859775,
+  "gain_k64": 0.6824955905287632,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "wiki_ts",
+  "a": "eytzinger",
+  "b": "rmi",
+  "gain_k1": 1.2920172605887155,
+  "gain_k64": 0.9125357666387032,
+  "kstar": 3,
+  "ci": "[3, 3]",
+  "p_cross": 1.0
+ },
+ {
+  "dataset": "wiki_ts",
+  "a": "eytzinger",
+  "b": "pgm",
+  "gain_k1": 0.662450127926656,
+  "gain_k64": 0.4954319944340592,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "wiki_ts",
+  "a": "pgm",
+  "b": "rmi",
+  "gain_k1": 1.9503615534538212,
+  "gain_k64": 1.8418991443641202,
+  "kstar": null,
+  "ci": "none",
+  "p_cross": 0.0
+ },
+ {
+  "dataset": "wiki_ts",
+  "a": "binary",
+  "b": "eytzinger",
+  "gain_k1": 0.7282847570668638,
+  "gain_k64": 1.377576737466037,
+  "kstar": 3,
+  "ci": "[2, 3]",
+  "p_cross": 1.0
+ }
+]
