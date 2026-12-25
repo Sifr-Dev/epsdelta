@@ -6,7 +6,7 @@
 % byte-for-byte unmodified as distributed in the official LIPIcs zip.  That class
 % file defines NO "ahead-of-print"/"creative" options (unknown options are
 % passed through to article and ignored) and NO "article-noauthor" class;
-% the documented course/article variant of this class is the bare class
+% the documented article variant of this class is the bare class
 % plus \hideLIPIcs (lipics-v2021.cls: \def\hideLIPIcs), which suppresses
 % the proceedings copyright/volume footer that does not apply to a non-proceedings
 % paper.  We therefore use \documentclass{lipics-v2021} + \hideLIPIcs.
@@ -445,22 +445,15 @@
 \title{Learned Indexes vs.\ Classic Search on Real Key Distributions}
 \subtitle{Latency, memory, and build-time costs of RMI and the PGM-index on SOSD}
 \titlerunning{Learned Indexes vs.\ Classic Search on Real Key Distributions}
-\authorrunning{M.~A.~Salahi, E.~M.~Abo El-Magd, and Y.~M.~I. Shahata}
-\Copyright{Mohamed Abdullah Salahi, Essam Mohamed Abo El-Magd, and Yousef Mohamed Ibrahim Shahata}
+\authorrunning{M.~A.~Salahi}
+\Copyright{Mohamed Abdullah Salahi}
 
 \author{Mohamed Abdullah Salahi}
        {Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt}{mohamed@salahi.dev}{}{}
-\author{Essam Mohamed Abo El-Magd}
-       {Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt}{}{}{}
-\author{Yousef Mohamed Ibrahim Shahata}
-       {Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt}{}{}{}
 
 \ccsdesc[500]{Theory of computation~Search problems}
 \ccsdesc[500]{Information systems~Database management system engines}
 \keywords{learned indexes, RMI, PGM-index, B+-trees, binary search, SOSD}
-\acknowledgements{We thank Dr.\ Fatma M.\ Talaat, instructor of Introduction to
-Algorithms (Experimental Algorithmics Project, Faculty of Artificial Intelligence,
-Kafrelsheikh University), for posing Topic~2, learned indexes vs.\ classic search.}
 
 \begin{document}
 \maketitle
@@ -1707,17 +1700,6 @@ $k=1$ latency is therefore not the isolated per-query latency of
 Section~\ref{sec:tail}, and the verifier arm's absolute levels come from a
 higher-clock run than the fence windows, so neither is used for an index-level
 ranking at full $N$.
-
-\section*{Author Contributions}
-\textbf{Mohamed Abdullah Salahi:} classic baselines (binary search, B+-tree
-integration), the C++ benchmark harness, the correctness oracle, and experimental
-rigor. \textbf{Essam Mohamed Abo El-Magd:} learned-index implementations
-(two-stage linear RMI and PGM-index integration) and the
-$\varepsilon$/bucket ablations. \textbf{Yousef Mohamed Ibrahim Shahata:} SOSD data
-pipeline, statistical analysis (paired Wilcoxon), plotting, and
-paper/presentation figures. All authors contributed to integration and writing,
-reviewed the implementations, the analysis, and the text, and take responsibility
-for the final claims.
 
 \appendix
 \section{Reproducibility artifacts}

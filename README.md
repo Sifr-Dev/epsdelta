@@ -310,7 +310,7 @@ If you use this benchmark or the results, please cite:
 ```bibtex
 @misc{epsdelta2026,
   title  = {Epsilon Delta: Learned Indexes vs. Classic Search on Real Key Distributions},
-  author = {Salahi, Mohamed Abdullah and Abo El-Magd, Essam Mohamed and Shahata, Yousef Mohamed Ibrahim},
+  author = {Salahi, Mohamed Abdullah},
   year   = {2026},
   note   = {Software and experimental artifacts, https://github.com/Sifr-Dev/epsdelta}
 }
