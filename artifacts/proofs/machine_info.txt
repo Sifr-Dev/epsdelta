@@ -52,7 +52,7 @@ Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspa
 Mem:            15Gi       3.5Gi       7.0Gi       8.1Mi       5.2Gi        11Gi
 Swap:          4.0Gi       1.6Gi       2.4Gi
 --- uname ---
-Linux mobilis 7.3.6-zen1-1-zen #1 ZEN SMP PREEMPT_DYNAMIC Tue, 24 Nov 2026 04:07:57 +0000 x86_64 GNU/Linux
+Linux benchmark-host 7.3.6-zen1-1-zen #1 ZEN SMP PREEMPT_DYNAMIC Tue, 24 Nov 2026 04:07:57 +0000 x86_64 GNU/Linux
 --- os-release ---
 NAME="Arch Linux"
 PRETTY_NAME="Arch Linux"
@@ -84,44 +84,6 @@ pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux)
 kpathsea version 6.4.2
 --- git HEAD ---
 9fd1e38dae8a6bc66015d341d8ec2b54998ab608
---- git status ---
- M .gitignore
- M CMakeLists.txt
- M PROOFS.md
- M README.md
- M artifacts/proofs/case_studies.json
- M artifacts/proofs/machine_info.txt
- M artifacts/proofs/reproduce_run.log
- M artifacts/proofs/sanity_check.md
- M artifacts/proofs/scaling_fits.json
- M artifacts/proofs/wilcoxon_stats.csv
- M docs/QA_DEFENSE.md
- M docs/progress_report.pdf
- M docs/progress_report.tex
- M docs/proposal.pdf
- M docs/proposal.tex
- M include/tlx_btree_wrapper.hpp
- M paper/figures/ablation_pgm.pdf
- M paper/figures/ablation_rmi.pdf
- M paper/figures/latency_by_dataset.pdf
- M paper/figures/pareto.pdf
- M paper/figures/scaling.pdf
- M paper/main.pdf
- M paper/main.tex
- M paper/tables/ablation_pgm.tex
- M paper/tables/ablation_rmi.tex
- M paper/tables/main_results.tex
- M results/benchmark_run.log
- M results/benchmarks.csv
- M results/summary.csv
- M scripts/analyze.py
- M scripts/download_sosd.sh
- M scripts/fill_macros.py
- M scripts/reproduce.sh
- M scripts/run_benchmarks.sh
- M slides/presentation.pdf
- M slides/presentation.tex
-?? LICENSE
 --- compiler flags: -O3 -DNDEBUG -std=c++20 (Release) ---
         FetchContent_Declare(pgm_index
             GIT_TAG "${EPSDELTA_PGM_TAG}")

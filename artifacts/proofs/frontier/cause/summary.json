@@ -1,6 +1,6 @@
 {
  "schema": "epsdelta.frontier.cause.summary/1",
- "verdict": "Track A's counter is correct as an L1 DTLB miss count under the per-query (per-iteration) denominator. The falsification thread's absolute figures are that same count divided once more by the iteration count, so they are low by exactly iters. The causal story in both is wrong: with huge pages ~99.5 percent of those misses are L2 TLB hits, true page walks are ~0.05 to 0.13 per query at 50M, and the crossover gap is not explained by page translation.",
+ "verdict": "The concurrency sweep's counter is correct as an L1 DTLB miss count under the per-query (per-iteration) denominator. The falsification thread's absolute figures are that same count divided once more by the iteration count, so they are low by exactly iters. The causal story in both is wrong: with huge pages ~99.5 percent of those misses are L2 TLB hits, true page walks are ~0.05 to 0.13 per query at 50M, and the crossover gap is not explained by page translation.",
  "oracle": {
   "checked_total": 306000000,
   "mismatches_total": 0,

@@ -10,7 +10,7 @@
 # measurement lock, raises governor and EPP to performance, pins the timed code
 # to cpu2 and restores governor and EPP from an EXIT/INT/TERM trap.
 #
-# Gate policy, per the Captain's ruling of 2026-12-23:
+# Gate policy, per the recorded 2026-12-23 ruling:
 #   attempts 1 and 2 run the unchanged crew rule (1-min loadavg <= 2.0);
 #   attempt 3 and 4 the recorded deviation (loadavg <= 3.5); attempt 5 and later
 #   the second recorded loosening, core_pair_only (no loadavg condition, the

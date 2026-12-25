@@ -38,8 +38,8 @@
 #   - Resumable: curl -L -C - into <name>.zst.part; Dataverse/S3 honours Range.
 #   - If the host retry helper exists it wraps curl:
 #       $EPSDELTA_RETRY_HELPER --max-attempts $SOSD_RETRY_MAX_ATTEMPTS ...
-#     (EPSDELTA_RETRY_HELPER env override; default host path
-#     /home/sifr/.config/opencode/bin/retry. Default 5 attempts;
+#     (EPSDELTA_RETRY_HELPER env override; unset means no wrapper.
+#     Default 5 attempts;
 #     SOSD_RETRY_MAX_ATTEMPTS=0 means the helper's endless mode).
 #     curl's own --retry also retries transient errors / 429 / 5xx.
 #   - A complete, checksum-valid <name>.zst is never re-downloaded.
@@ -48,7 +48,7 @@
 #     fully into RAM by this script.
 #
 # Env overrides:
-#   EPSDELTA_RETRY_HELPER  host retry helper    (default: /home/sifr/.config/opencode/bin/retry)
+#   EPSDELTA_RETRY_HELPER  host retry helper    (default: none)
 #   SOSD_DATA_DIR          raw cache dir        (default: <repo>/data/raw)
 #   SOSD_DECOMPRESS        0 to skip decompress (default: 1)
 #   SOSD_RETRY_MAX_ATTEMPTS  retry-helper cap   (default: 5; 0 = endless)
@@ -59,7 +59,7 @@ cd "$(dirname "$0")/.."
 REPO_ROOT="$(pwd)"
 DATA_DIR="${SOSD_DATA_DIR:-$REPO_ROOT/data/raw}"
 LOG_FILE="$DATA_DIR/SOSD_DOWNLOAD_LOG.txt"
-RETRY_HELPER="${EPSDELTA_RETRY_HELPER:-/home/sifr/.config/opencode/bin/retry}"
+RETRY_HELPER="${EPSDELTA_RETRY_HELPER:-}"
 RETRY_MAX="${SOSD_RETRY_MAX_ATTEMPTS:-5}"
 DECOMPRESS="${SOSD_DECOMPRESS:-1}"
 DRY_RUN="${SOSD_DRY_RUN:-0}"

@@ -7,7 +7,7 @@ thing plus ITERS timed kernel passes. The delta divided by ITERS is what one
 timed loop pass costs. That single quantity is then expressed under two
 denominators, exactly the two the two prior threads used:
 
-  definition A (Track A / scripts/frontier_model.py):  per_iter / queries
+  definition A (concurrency sweep / scripts/frontier_model.py):  per_iter / queries
   definition B (falsification thread):                 per_iter / (queries*iters)
 
 Both are reported from one raw count so the arithmetic is auditable. Nothing
@@ -23,12 +23,14 @@ import os
 import statistics
 import subprocess
 import sys
+import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(REPO, "build", "epsdelta_frontier_kernels")
+TMP_BASE = os.environ.get("EPSDELTA_SCRATCH", os.path.join(tempfile.gettempdir(), "epsdelta-cause-scratch"))
 
 # Four events per group. Three was the committed safe size; four verified at
-# 100.00% enabled on this PMU (see docs/frontier_cause.md), five is where perf
+# 100.00% enabled on this PMU (measured on the benchmark host), five is where perf
 # began dropping events. Page walks are the tlb_reload_*_l2_miss events: valid
 # fills into the L1 DTLB ORIGINATING FROM THE PAGE TABLE WALKER, so an L2-TLB
 # miss that actually touched page tables. tlb_reload *_l2_hit is an L2 TLB hit
@@ -148,7 +150,7 @@ def main():
     ap.add_argument("--arm", default="thp_always")
     args = ap.parse_args()
 
-    tmpdir = "/home/sifr/.capy/work/cause-scratch"
+    tmpdir = TMP_BASE
     os.makedirs(tmpdir, exist_ok=True)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
 
@@ -242,8 +244,8 @@ def measure_probes(file, index, k, n_arg, queries, seed):
     The sweep receipt identifies a row by family/engine, not by CLI kernel id,
     so the match is on family plus k.
     """
-    tmp = "/home/sifr/.capy/work/cause-scratch/probe_sweep_%s_%d.json" % (
-        index.replace(".", "_"), k)
+    tmp = os.path.join(TMP_BASE, "probe_sweep_%s_%d.json" % (
+        index.replace(".", "_"), k))
     cmd = [BIN, "--files", file, "--n", str(n_arg), "--kernels", index,
            "--k", str(k), "--queries", str(queries), "--seed", str(seed),
            "--reps", "1", "--warmup", "0", "--kinds", "existing",

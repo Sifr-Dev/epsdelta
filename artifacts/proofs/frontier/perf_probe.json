@@ -1,43 +1,190 @@
 {
-  "schema": "epsdelta.frontier.perf_probe/1",
-  "timestamp": "2026-12-22T22:28:04Z",
-  "hostname": "mobilis",
-  "perf_event_paranoid": "1",
-  "perf_version": "perf version 7.3.6-1\n",
-  "cpuinfo_model": " AMD Ryzen 7 7435HS\n",
-  "sysctl_to_enable_more": "sudo sysctl -w kernel.perf_event_paranoid=0"
-  ,"events": [
-    {"event": "cycles", "status": "ok", "value": "3002408", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n3002408,,cycles,1301551,100.00,,\n"},
-    {"event": "cycles:u", "status": "ok", "value": "510458", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n510458,,cycles:u,1075688,100.00,,\n"},
-    {"event": "instructions", "status": "ok", "value": "2270544", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n2270544,,instructions,999775,100.00,,\n"},
-    {"event": "cache-misses", "status": "ok", "value": "45283", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n45283,,cache-misses,1057243,100.00,,\n"},
-    {"event": "cache-references", "status": "ok", "value": "185019", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n185019,,cache-references,1009083,100.00,,\n"},
-    {"event": "branch-misses", "status": "ok", "value": "52003", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n52003,,branch-misses,992332,100.00,,\n"},
-    {"event": "stalled-cycles-frontend", "status": "ok", "value": "965236", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n965236,,stalled-cycles-frontend,934353,100.00,,\n"},
-    {"event": "stalled-cycles-backend", "status": "unsupported", "value": "", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\nError:\nNo supported events found.\nThe stalled-cycles-backend event is not supported.\n"},
-    {"event": "LLC-loads", "status": "unsupported", "value": "", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\nError:\nNo supported events found.\nThe LLC-loads event is not supported.\n"},
-    {"event": "LLC-load-misses", "status": "unsupported", "value": "", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\nError:\nNo supported events found.\nThe LLC-load-misses event is not supported.\n"},
-    {"event": "mem_load_retired.l3_miss", "status": "unsupported", "value": "", "raw": "event syntax error: 'mem_load_retired.l3_miss'\n                     \\___ Bad event name\n\nUnable to find event on a PMU of 'mem_load_retired.l3_miss'\nRun 'perf list' for a list of valid events\n\n Usage: perf stat [<options>] [<command>]\n\n    -e, --event <event>   event selector. use 'perf list' to list available events\n"},
-    {"event": "ls_not_halted_cyc", "status": "ok", "value": "2786786", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n2786786,,ls_not_halted_cyc,939191,100.00,,\n"},
-    {"event": "ls_dispatch.ld_dispatch", "status": "ok", "value": "640352", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n640352,,ls_dispatch.ld_dispatch,996500,100.00,,\n"},
-    {"event": "ls_mab_alloc.all_allocations", "status": "ok", "value": "52668", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n52668,,ls_mab_alloc.all_allocations,941837,100.00,,\n"},
-    {"event": "ls_alloc_mab_count", "status": "ok", "value": "985226", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n985226,,ls_alloc_mab_count,1005947,100.00,,\n"},
-    {"event": "ls_inef_sw_pref.mab_mch_cnt", "status": "ok", "value": "19", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n19,,ls_inef_sw_pref.mab_mch_cnt,921357,100.00,,\n"},
-    {"event": "l2_cache_misses_from_dc_misses", "status": "ok", "value": "14641", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n14641,,l2_cache_misses_from_dc_misses,1010746,100.00,,\n"},
-    {"event": "l2_cache_req_stat.ls_rd_blk_c", "status": "ok", "value": "14864", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n14864,,l2_cache_req_stat.ls_rd_blk_c,942388,100.00,,\n"},
-    {"event": "ls_dmnd_fills_from_sys.ext_cache_local", "status": "ok", "value": "0", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n0,,ls_dmnd_fills_from_sys.ext_cache_local,1044629,100.00,,\n"},
-    {"event": "ls_dmnd_fills_from_sys.mem_io_local", "status": "ok", "value": "1997", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n1997,,ls_dmnd_fills_from_sys.mem_io_local,961864,100.00,,\n"},
-    {"event": "ls_any_fills_from_sys.int_cache", "status": "ok", "value": "10266", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n10266,,ls_any_fills_from_sys.int_cache,1545800,100.00,,\n"},
-    {"event": "ls_l1_d_tlb_miss.all", "status": "ok", "value": "6925", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n6925,,ls_l1_d_tlb_miss.all,979406,100.00,,\n"},
-    {"event": "l2_latency.l2_cycles_waiting_on_fills", "status": "ok", "value": "872867", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n872867,,l2_latency.l2_cycles_waiting_on_fills,977824,100.00,,\n"},
-    {"event": "ex_ret_brn_misp", "status": "ok", "value": "52556", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n52556,,ex_ret_brn_misp,961264,100.00,,\n"},
-    {"event": "ex_ret_instr", "status": "ok", "value": "2249650", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n2249650,,ex_ret_instr,1028860,100.00,,\n"},
-    {"event": "de_no_dispatch_per_system_control", "status": "unsupported", "value": "", "raw": "event syntax error: 'de_no_dispatch_per_system_control'\n                     \\___ Bad event name\n\nUnable to find event on a PMU of 'de_no_dispatch_per_system_control'\nRun 'perf list' for a list of valid events\n\n Usage: perf stat [<options>] [<command>]\n\n    -e, --event <event>   event selector. use 'perf list' to list available events\n"},
-    {"event": "ic_fw32", "status": "ok", "value": "800891", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n800891,,ic_fw32,1076649,100.00,,\n"}
-  ],
-  "groups": [
-    {"group": "core", "status": "ok", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n440002,,cycles:u,957566,100.00,,\n2257766,,instructions,957566,100.00,,\n14567,,l2_cache_misses_from_dc_misses,957566,100.00,,\n53277,,ls_mab_alloc.all_allocations,957566,100.00,,\n52416,,ex_ret_brn_misp,957566,100.00,,\n"},
-    {"group": "fill", "status": "ok", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n438918,,cycles:u,979596,100.00,,\n2896685,,ls_not_halted_cyc,979596,100.00,,\n0,,ls_dmnd_fills_from_sys.ext_cache_local,979596,100.00,,\n627387,,ls_dispatch.ld_dispatch,979596,100.00,,\n7431,,ls_l1_d_tlb_miss.all,979596,100.00,,\n"},
-    {"group": "group_of_six", "status": "all_not_counted", "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n<not counted>,,cycles:u,0,0.00,,\n<not counted>,,instructions,0,0.00,,\n<not counted>,,branch-misses,0,0.00,,\n<not counted>,,ls_dispatch.ld_dispatch,0,0.00,,\n<not counted>,,ex_ret_brn_misp,0,0.00,,\n<not counted>,,ls_mab_alloc.all_allocations,0,0.00,,\n"}
-  ]
+ "schema": "epsdelta.frontier.perf_probe/1",
+ "timestamp": "2026-12-22T22:28:04Z",
+ "hostname": "benchmark-host",
+ "perf_event_paranoid": "1",
+ "perf_version": "perf version 7.3.6-1\n",
+ "cpuinfo_model": " AMD Ryzen 7 7435HS\n",
+ "sysctl_to_enable_more": "sudo sysctl -w kernel.perf_event_paranoid=0",
+ "events": [
+  {
+   "event": "cycles",
+   "status": "ok",
+   "value": "3002408",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n3002408,,cycles,1301551,100.00,,\n"
+  },
+  {
+   "event": "cycles:u",
+   "status": "ok",
+   "value": "510458",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n510458,,cycles:u,1075688,100.00,,\n"
+  },
+  {
+   "event": "instructions",
+   "status": "ok",
+   "value": "2270544",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n2270544,,instructions,999775,100.00,,\n"
+  },
+  {
+   "event": "cache-misses",
+   "status": "ok",
+   "value": "45283",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n45283,,cache-misses,1057243,100.00,,\n"
+  },
+  {
+   "event": "cache-references",
+   "status": "ok",
+   "value": "185019",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n185019,,cache-references,1009083,100.00,,\n"
+  },
+  {
+   "event": "branch-misses",
+   "status": "ok",
+   "value": "52003",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n52003,,branch-misses,992332,100.00,,\n"
+  },
+  {
+   "event": "stalled-cycles-frontend",
+   "status": "ok",
+   "value": "965236",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n965236,,stalled-cycles-frontend,934353,100.00,,\n"
+  },
+  {
+   "event": "stalled-cycles-backend",
+   "status": "unsupported",
+   "value": "",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\nError:\nNo supported events found.\nThe stalled-cycles-backend event is not supported.\n"
+  },
+  {
+   "event": "LLC-loads",
+   "status": "unsupported",
+   "value": "",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\nError:\nNo supported events found.\nThe LLC-loads event is not supported.\n"
+  },
+  {
+   "event": "LLC-load-misses",
+   "status": "unsupported",
+   "value": "",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\nError:\nNo supported events found.\nThe LLC-load-misses event is not supported.\n"
+  },
+  {
+   "event": "mem_load_retired.l3_miss",
+   "status": "unsupported",
+   "value": "",
+   "raw": "event syntax error: 'mem_load_retired.l3_miss'\n                     \\___ Bad event name\n\nUnable to find event on a PMU of 'mem_load_retired.l3_miss'\nRun 'perf list' for a list of valid events\n\n Usage: perf stat [<options>] [<command>]\n\n    -e, --event <event>   event selector. use 'perf list' to list available events\n"
+  },
+  {
+   "event": "ls_not_halted_cyc",
+   "status": "ok",
+   "value": "2786786",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n2786786,,ls_not_halted_cyc,939191,100.00,,\n"
+  },
+  {
+   "event": "ls_dispatch.ld_dispatch",
+   "status": "ok",
+   "value": "640352",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n640352,,ls_dispatch.ld_dispatch,996500,100.00,,\n"
+  },
+  {
+   "event": "ls_mab_alloc.all_allocations",
+   "status": "ok",
+   "value": "52668",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n52668,,ls_mab_alloc.all_allocations,941837,100.00,,\n"
+  },
+  {
+   "event": "ls_alloc_mab_count",
+   "status": "ok",
+   "value": "985226",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n985226,,ls_alloc_mab_count,1005947,100.00,,\n"
+  },
+  {
+   "event": "ls_inef_sw_pref.mab_mch_cnt",
+   "status": "ok",
+   "value": "19",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n19,,ls_inef_sw_pref.mab_mch_cnt,921357,100.00,,\n"
+  },
+  {
+   "event": "l2_cache_misses_from_dc_misses",
+   "status": "ok",
+   "value": "14641",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n14641,,l2_cache_misses_from_dc_misses,1010746,100.00,,\n"
+  },
+  {
+   "event": "l2_cache_req_stat.ls_rd_blk_c",
+   "status": "ok",
+   "value": "14864",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n14864,,l2_cache_req_stat.ls_rd_blk_c,942388,100.00,,\n"
+  },
+  {
+   "event": "ls_dmnd_fills_from_sys.ext_cache_local",
+   "status": "ok",
+   "value": "0",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n0,,ls_dmnd_fills_from_sys.ext_cache_local,1044629,100.00,,\n"
+  },
+  {
+   "event": "ls_dmnd_fills_from_sys.mem_io_local",
+   "status": "ok",
+   "value": "1997",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n1997,,ls_dmnd_fills_from_sys.mem_io_local,961864,100.00,,\n"
+  },
+  {
+   "event": "ls_any_fills_from_sys.int_cache",
+   "status": "ok",
+   "value": "10266",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n10266,,ls_any_fills_from_sys.int_cache,1545800,100.00,,\n"
+  },
+  {
+   "event": "ls_l1_d_tlb_miss.all",
+   "status": "ok",
+   "value": "6925",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n6925,,ls_l1_d_tlb_miss.all,979406,100.00,,\n"
+  },
+  {
+   "event": "l2_latency.l2_cycles_waiting_on_fills",
+   "status": "ok",
+   "value": "872867",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n872867,,l2_latency.l2_cycles_waiting_on_fills,977824,100.00,,\n"
+  },
+  {
+   "event": "ex_ret_brn_misp",
+   "status": "ok",
+   "value": "52556",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n52556,,ex_ret_brn_misp,961264,100.00,,\n"
+  },
+  {
+   "event": "ex_ret_instr",
+   "status": "ok",
+   "value": "2249650",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n2249650,,ex_ret_instr,1028860,100.00,,\n"
+  },
+  {
+   "event": "de_no_dispatch_per_system_control",
+   "status": "unsupported",
+   "value": "",
+   "raw": "event syntax error: 'de_no_dispatch_per_system_control'\n                     \\___ Bad event name\n\nUnable to find event on a PMU of 'de_no_dispatch_per_system_control'\nRun 'perf list' for a list of valid events\n\n Usage: perf stat [<options>] [<command>]\n\n    -e, --event <event>   event selector. use 'perf list' to list available events\n"
+  },
+  {
+   "event": "ic_fw32",
+   "status": "ok",
+   "value": "800891",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n800891,,ic_fw32,1076649,100.00,,\n"
+  }
+ ],
+ "groups": [
+  {
+   "group": "core",
+   "status": "ok",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n440002,,cycles:u,957566,100.00,,\n2257766,,instructions,957566,100.00,,\n14567,,l2_cache_misses_from_dc_misses,957566,100.00,,\n53277,,ls_mab_alloc.all_allocations,957566,100.00,,\n52416,,ex_ret_brn_misp,957566,100.00,,\n"
+  },
+  {
+   "group": "fill",
+   "status": "ok",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n438918,,cycles:u,979596,100.00,,\n2896685,,ls_not_halted_cyc,979596,100.00,,\n0,,ls_dmnd_fills_from_sys.ext_cache_local,979596,100.00,,\n627387,,ls_dispatch.ld_dispatch,979596,100.00,,\n7431,,ls_l1_d_tlb_miss.all,979596,100.00,,\n"
+  },
+  {
+   "group": "group_of_six",
+   "status": "all_not_counted",
+   "raw": "Warning:\nworkload 'sleep' specified without the system-wide (-a) option\n<not counted>,,cycles:u,0,0.00,,\n<not counted>,,instructions,0,0.00,,\n<not counted>,,branch-misses,0,0.00,,\n<not counted>,,ls_dispatch.ld_dispatch,0,0.00,,\n<not counted>,,ex_ret_brn_misp,0,0.00,,\n<not counted>,,ls_mab_alloc.all_allocations,0,0.00,,\n"
+  }
+ ]
 }

@@ -1,10 +1,94 @@
 {
-  "schema": "epsdelta.frontier.memory_probe/1",
-  "timestamp": "2026-12-24T02:06:16Z",
-  "hostname": "mobilis",
-  "tsc_ghz": 3.094862154,
-  "loadavg": "1.97 1.50 1.04 1/1203 537476",
-  "pinned_cpu": -1,
-  "pointer_chase": [{"working_set_bytes": 1024, "ns_per_dependent_access": 0.8968864723, "accesses": 200000}, {"working_set_bytes": 4096, "ns_per_dependent_access": 0.8806595784, "accesses": 200000}, {"working_set_bytes": 16384, "ns_per_dependent_access": 0.8807096614, "accesses": 200000}, {"working_set_bytes": 65536, "ns_per_dependent_access": 2.668122064, "accesses": 200000}, {"working_set_bytes": 262144, "ns_per_dependent_access": 2.725817687, "accesses": 200000}, {"working_set_bytes": 1048576, "ns_per_dependent_access": 9.887737635, "accesses": 200000}, {"working_set_bytes": 4194304, "ns_per_dependent_access": 10.68866507, "accesses": 200000}, {"working_set_bytes": 8388608, "ns_per_dependent_access": 18.56544285, "accesses": 393216}, {"working_set_bytes": 16777216, "ns_per_dependent_access": 58.10055893, "accesses": 786432}, {"working_set_bytes": 33554432, "ns_per_dependent_access": 78.3075418, "accesses": 1572864}, {"working_set_bytes": 67108864, "ns_per_dependent_access": 82.51417118, "accesses": 3145728}, {"working_set_bytes": 134217728, "ns_per_dependent_access": 86.25520167, "accesses": 6291456}, {"working_set_bytes": 268435456, "ns_per_dependent_access": 88.70174357, "accesses": 12582912}, {"working_set_bytes": 536870912, "ns_per_dependent_access": 91.13390925, "accesses": 25165824}],
-  "stream_read": [{"working_set_bytes": 1048576, "ns_per_byte": 0.0346280855}, {"working_set_bytes": 16777216, "ns_per_byte": 0.04675925911}, {"working_set_bytes": 134217728, "ns_per_byte": 0.03862994289}]
+ "schema": "epsdelta.frontier.memory_probe/1",
+ "timestamp": "2026-12-24T02:06:16Z",
+ "hostname": "benchmark-host",
+ "tsc_ghz": 3.094862154,
+ "loadavg": "1.97 1.50 1.04 1/1203 537476",
+ "pinned_cpu": -1,
+ "pointer_chase": [
+  {
+   "working_set_bytes": 1024,
+   "ns_per_dependent_access": 0.8968864723,
+   "accesses": 200000
+  },
+  {
+   "working_set_bytes": 4096,
+   "ns_per_dependent_access": 0.8806595784,
+   "accesses": 200000
+  },
+  {
+   "working_set_bytes": 16384,
+   "ns_per_dependent_access": 0.8807096614,
+   "accesses": 200000
+  },
+  {
+   "working_set_bytes": 65536,
+   "ns_per_dependent_access": 2.668122064,
+   "accesses": 200000
+  },
+  {
+   "working_set_bytes": 262144,
+   "ns_per_dependent_access": 2.725817687,
+   "accesses": 200000
+  },
+  {
+   "working_set_bytes": 1048576,
+   "ns_per_dependent_access": 9.887737635,
+   "accesses": 200000
+  },
+  {
+   "working_set_bytes": 4194304,
+   "ns_per_dependent_access": 10.68866507,
+   "accesses": 200000
+  },
+  {
+   "working_set_bytes": 8388608,
+   "ns_per_dependent_access": 18.56544285,
+   "accesses": 393216
+  },
+  {
+   "working_set_bytes": 16777216,
+   "ns_per_dependent_access": 58.10055893,
+   "accesses": 786432
+  },
+  {
+   "working_set_bytes": 33554432,
+   "ns_per_dependent_access": 78.3075418,
+   "accesses": 1572864
+  },
+  {
+   "working_set_bytes": 67108864,
+   "ns_per_dependent_access": 82.51417118,
+   "accesses": 3145728
+  },
+  {
+   "working_set_bytes": 134217728,
+   "ns_per_dependent_access": 86.25520167,
+   "accesses": 6291456
+  },
+  {
+   "working_set_bytes": 268435456,
+   "ns_per_dependent_access": 88.70174357,
+   "accesses": 12582912
+  },
+  {
+   "working_set_bytes": 536870912,
+   "ns_per_dependent_access": 91.13390925,
+   "accesses": 25165824
+  }
+ ],
+ "stream_read": [
+  {
+   "working_set_bytes": 1048576,
+   "ns_per_byte": 0.0346280855
+  },
+  {
+   "working_set_bytes": 16777216,
+   "ns_per_byte": 0.04675925911
+  },
+  {
+   "working_set_bytes": 134217728,
+   "ns_per_byte": 0.03862994289
+  }
+ ]
 }

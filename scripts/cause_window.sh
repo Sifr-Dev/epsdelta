@@ -12,7 +12,7 @@ set -uo pipefail
 
 NAME=${1:?usage: cause_window.sh NAME < cmd-file}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-LOCK=/home/sifr/.capy/work/epsdelta-bench.lock
+LOCK=${EPSDELTA_LOCK:-/tmp/epsdelta-bench.lock}
 PIN_CORE=${PIN_CORE:-2}
 OUTDIR=$ROOT/artifacts/proofs/frontier/cause/windows
 mkdir -p "$OUTDIR"

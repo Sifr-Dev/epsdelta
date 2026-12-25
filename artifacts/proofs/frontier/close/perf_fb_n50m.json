@@ -932,27 +932,27 @@
    {
     "pcpu": 12.6,
     "pid": 3605,
-    "args": "/tmp/.mount_capy-0jAhmjb/capy --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=3590 --enable-crash-reporter=5b2192e6-6d5b-4f0d-8bbf-11223c9b679c,no_channel --user-data-dir=/home/sifr/.config/Capy --gpu-preference"
+    "args": "capy"
    },
    {
     "pcpu": 12.1,
     "pid": 3665,
-    "args": "/tmp/.mount_capy-0jAhmjb/capy --type=renderer --crashpad-handler-pid=3590 --enable-crash-reporter=5b2192e6-6d5b-4f0d-8bbf-11223c9b679c,no_channel --user-data-dir=/home/sifr/.config/Capy --standard-schemes=capy --secure-schemes=capy --cors-schemes=capy --fetch-schemes=capy --streaming-schemes=capy --"
+    "args": "capy"
    },
    {
     "pcpu": 8.4,
     "pid": 2106,
-    "args": "/usr/bin/umbriel"
+    "args": "umbriel"
    },
    {
     "pcpu": 5.0,
     "pid": 532323,
-    "args": "/opt/helium-browser-bin/helium --type=renderer --crashpad-handler-pid=4308 --enable-crash-reporter=,Arch Linux --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-main-frame-before-activation --renderer-client-id=145 --launch-t"
+    "args": "helium"
    },
    {
     "pcpu": 4.3,
     "pid": 3557,
-    "args": "/tmp/.mount_capy-0jAhmjb/capy"
+    "args": "capy"
    }
   ],
   "rationale": "Per-query event counts are invariant to bandwidth contention even when the contention inflates per-access latency, and every latency comparison in a core_pair_only receipt is a paired delta and ratio between two indexes measured in the same window on the same query set, with the index order alternated every repetition so the pair is adjacent in time. A co-resident workload that never runs on cpu2 or cpu3 therefore cannot move the quoted quantities. Absolute ns from these windows are labelled co-resident and are never compared against the 50M or earlier full-N receipts.",

@@ -1,9 +1,64 @@
 {
-  "schema": "epsdelta.frontier.kernels.modelprobe/1",
-  "metadata": {"git_sha": "ec1c018cbf7823eaa18ed3d112f4798d6cd50c0e", "git_branch": "frontier/track-b", "timestamp": "2026-12-23T00:08:24Z", "hostname": "mobilis", "nproc": 16, "dataset": "fb_200M_uint64", "n": 25000000, "queries": 20000, "iters": 5, "seed": 42, "loadavg_before": "0.95 1.29 1.28 2/1297 347635", "governor_before": "performance", "epp_before": "performance", "tsc_ghz": 3.09414, "pinned_cpu": 2, "index_bytes_per_key": [{"label": "pgm(eps=64)", "index_bytes_per_key": 0.04252}, {"label": "rmi(b=16384)", "index_bytes_per_key": 0.0524288}, {"label": "rmi(b=16384)+root(256)", "index_bytes_per_key": 0.0580813}, {"label": "binary", "index_bytes_per_key": 0}]},
-  "probes": [
-    {"dataset": "fb_200M_uint64", "family": "pgm", "k": 1, "ns_per_query": 79.3152, "resolved_fraction": 0, "window_keys_mean": 130},
-    {"dataset": "fb_200M_uint64", "family": "rmi", "k": 1, "ns_per_query": 165.813, "resolved_fraction": 0, "window_keys_mean": 513.606},
-    {"dataset": "fb_200M_uint64", "family": "rmiroot", "k": 1, "ns_per_query": 116.888, "resolved_fraction": 0, "window_keys_mean": 513.606}
+ "schema": "epsdelta.frontier.kernels.modelprobe/1",
+ "metadata": {
+  "git_sha": "ec1c018cbf7823eaa18ed3d112f4798d6cd50c0e",
+  "git_branch": "frontier/track-b",
+  "timestamp": "2026-12-23T00:08:24Z",
+  "hostname": "benchmark-host",
+  "nproc": 16,
+  "dataset": "fb_200M_uint64",
+  "n": 25000000,
+  "queries": 20000,
+  "iters": 5,
+  "seed": 42,
+  "loadavg_before": "0.95 1.29 1.28 2/1297 347635",
+  "governor_before": "performance",
+  "epp_before": "performance",
+  "tsc_ghz": 3.09414,
+  "pinned_cpu": 2,
+  "index_bytes_per_key": [
+   {
+    "label": "pgm(eps=64)",
+    "index_bytes_per_key": 0.04252
+   },
+   {
+    "label": "rmi(b=16384)",
+    "index_bytes_per_key": 0.0524288
+   },
+   {
+    "label": "rmi(b=16384)+root(256)",
+    "index_bytes_per_key": 0.0580813
+   },
+   {
+    "label": "binary",
+    "index_bytes_per_key": 0
+   }
   ]
+ },
+ "probes": [
+  {
+   "dataset": "fb_200M_uint64",
+   "family": "pgm",
+   "k": 1,
+   "ns_per_query": 79.3152,
+   "resolved_fraction": 0,
+   "window_keys_mean": 130
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "family": "rmi",
+   "k": 1,
+   "ns_per_query": 165.813,
+   "resolved_fraction": 0,
+   "window_keys_mean": 513.606
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "family": "rmiroot",
+   "k": 1,
+   "ns_per_query": 116.888,
+   "resolved_fraction": 0,
+   "window_keys_mean": 513.606
+  }
+ ]
 }

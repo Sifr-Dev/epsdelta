@@ -18,13 +18,13 @@ Gate modes
   strict      the unchanged crew rule: 1-minute loadavg <= 2.0, no foreign
               process above 15% CPU, cpu2 and cpu3 at most 5% busy, twelve
               consecutive qualifying samples.
-  deviation   the Captain's recorded deviation of 2026-12-23: 1-minute
+  deviation   the recorded deviation of 2026-12-23: 1-minute
               loadavg <= 3.5 with the same core-pair, competitor and
               twelve-sample requirements. Used only after two strict attempts
               have failed, and named in the receipt as
               "gate": "deviation_recorded".
   core_pair_only
-              the Captain's second and last loosening of 2026-12-23: no
+              the second and last loosening of 2026-12-23: no
               loadavg condition at all, because a co-resident workload that
               never runs on cpu2 or cpu3 cannot move either a per-query event
               count or a paired binary-minus-RMI delta measured in one window.
@@ -34,8 +34,8 @@ Gate modes
               and after. The observed loadavg is recorded, not gated, and the
               receipt says "gate": "core_pair_only".
 
-Why the deviation is sound for these two measurements (the Captain's words,
-kept in the receipt): per-query event counts are invariant to bandwidth
+Why the deviation is sound for these two measurements (recorded in the
+receipt): per-query event counts are invariant to bandwidth
 contention even when the contention inflates per-access latency, and every
 latency comparison here is a paired ratio between two indexes measured in the
 same window on the same query set, so contention that slows both cancels in

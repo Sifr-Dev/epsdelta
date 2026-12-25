@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run one epsdelta frontier measurement window.
+# Run one measurement window.
 #
 #   scripts/frontier_run.sh ./build/epsdelta_frontier <args...>
 #
@@ -11,7 +11,7 @@
 # 4. Pins the measured process to one core (default 2, override with PIN_CORE).
 set -uo pipefail
 
-LOCK=/home/sifr/.capy/work/epsdelta-bench.lock
+LOCK=${EPSDELTA_LOCK:-/tmp/epsdelta-bench.lock}
 PIN_CORE=${PIN_CORE:-2}
 
 if [ "$#" -eq 0 ]; then

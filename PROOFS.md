@@ -17,32 +17,30 @@ used in the tables.
 |---|---|---|---|---|
 | 1 | Correctness: every method returns the oracle's `lower_bound` position on tuning + held-out queries | `artifacts/proofs/correctness_test.log` | paper (Metrics and statistics, Experimental Setup), README | [VERIFIED] |
 | 2 | Environment: CPU/RAM/OS/compiler/flags for every timing claim | `artifacts/proofs/machine_info.txt` | paper (Implementation), README | [VERIFIED] |
-| 3 | Sanity check vs. published SOSD/PGM trends (qualitative directions, investigated before trusting numbers) | `artifacts/proofs/sanity_check.md` | paper, README | [VERIFIED] |
-| 4 | Statistical comparisons: paired Wilcoxon signed-rank tests, effect sizes (median speedup ratio, rank-biserial r, median paired difference), multiplicity handling | `artifacts/proofs/wilcoxon_stats.csv` | paper (Metrics and statistics) | [VERIFIED] |
-| 5 | Scaling behaviour / fits across configurations | `artifacts/proofs/scaling_fits.json` | paper (Scaling, Theory-practice gap) | [VERIFIED] |
-| 6 | Per-dataset case studies, incl. where learned indexes fail (e.g. `osm_cellids`) and why | `artifacts/proofs/case_studies.json` | paper (Analysis, Cases 1-3) | [VERIFIED] |
-| 7 | Citations audit: every literature claim checked against its source | `artifacts/proofs/citations_audit.md` | paper (References) | [VERIFIED] |
-| 8 | Reproduction: one-command run log for `./scripts/reproduce.sh` (configs, split seed, warmup/order policy, dataset manifest) | `artifacts/proofs/reproduce_run.log` | README | [VERIFIED] |
-| 9 | Phase 2 tail latency: per-query sampling (100,000 oracle-verified samples per dataset/index/kind at full deduped N, held-out seed 42), `lfence+rdtsc` timer calibration and null-loop overhead, exact p50/p95/p99 percentiles, and a cross-check of each per-query mean against the committed batch-mean median | `artifacts/proofs/tail_latency.json` (+ `results/tail_latency_summary.csv`, `results/tail_metadata.jsonl`, `artifacts/proofs/tail_run.log`) | paper (Tail latency subsection, tab:tail, fig:tailcdf), README | [VERIFIED] |
-| 10 | Phase 2 tail-reversal verification: controlled three-shape check (serialized lfence+rdtsc, serialized plain rdtsc, pipelined batch) on the same build, query set, and warmup for binary vs RMI on `fb`/`osm_cellids` | `artifacts/proofs/tail_reversal_verify.log` (+ `results/tail_reversal_verify.json`) | paper (Tail latency subsection), README | [VERIFIED] |
+| 3 | Statistical comparisons: paired Wilcoxon signed-rank tests, effect sizes (median speedup ratio, rank-biserial r, median paired difference), multiplicity handling | `artifacts/proofs/wilcoxon_stats.csv` | paper (Metrics and statistics) | [VERIFIED] |
+| 4 | Scaling behaviour / fits across configurations | `artifacts/proofs/scaling_fits.json` | paper (Scaling, Theory-practice gap) | [VERIFIED] |
+| 5 | Per-dataset case studies, incl. where learned indexes fail (e.g. `osm_cellids`) and why | `artifacts/proofs/case_studies.json` | paper (Analysis, Cases 1-3) | [VERIFIED] |
+| 6 | Reproduction: one-command run log for `./scripts/reproduce.sh` (configs, split seed, warmup/order policy, dataset manifest) | `artifacts/proofs/reproduce_run.log` | README | [VERIFIED] |
+| 7 | Tail latency: per-query sampling (100,000 oracle-verified samples per dataset/index/kind at full deduped N, held-out seed 42), `lfence+rdtsc` timer calibration and null-loop overhead, exact p50/p95/p99 percentiles, and a cross-check of each per-query mean against the committed batch-mean median | `artifacts/proofs/tail_latency.json` (+ `results/tail_latency_summary.csv`, `results/tail_metadata.jsonl`, `artifacts/proofs/tail_run.log`) | paper (Tail latency subsection, tab:tail, fig:tailcdf), README | [VERIFIED] |
+| 8 | Tail-reversal verification: controlled three-shape check (serialized lfence+rdtsc, serialized plain rdtsc, pipelined batch) on the same build, query set, and warmup for binary vs RMI on `fb`/`osm_cellids` | `artifacts/proofs/tail_reversal_verify.log` (+ `results/tail_reversal_verify.json`) | paper (Tail latency subsection), README | [VERIFIED] |
 
 ## Supporting outputs referenced by the rows above
 
 These are generated alongside the proof files and consumed by the paper;
-they become citable only once produced by a logged run (row 8):
+they become citable only once produced by a logged run (row 6):
 
 | Output | Feeds | Status |
 |---|---|---|
 | Results CSV/JSON: per (dataset, method, configuration) latency ns/query median+IQR over 7 reps, index-only & total memory bytes and bytes/key, build ms median | `paper/figures/latency_by_dataset.pdf`, `paper/figures/pareto.pdf` | [VERIFIED] |
 | Ablation outputs: PGM ε grid, RMI bucket (second-stage model) grid, selected on tuning queries, reported on held-out | `paper/figures/ablation_pgm.pdf`, `paper/figures/ablation_rmi.pdf` | [VERIFIED] |
-| Phase 2 sweep/curve figures: tuning-split memory-latency sweep (all ε and bucket/last-mile configs, knees starred) and build-time break-even curves C(Q)=build+Q x latency from measured full-N medians | `paper/figures/pareto_sweep.pdf`, `paper/figures/break_even_curves.pdf` | [VERIFIED] |
-| Tail-latency table/figure: per-query percentiles and empirical CDFs, generated from the raw tail samples (row 9) | `paper/tables/tail_latency.tex`, `paper/figures/tail_cdf.pdf` | [VERIFIED] |
+| Sweep/curve figures: tuning-split memory-latency sweep (all ε and bucket/last-mile configs, knees starred) and build-time break-even curves C(Q)=build+Q x latency from measured full-N medians | `paper/figures/pareto_sweep.pdf`, `paper/figures/break_even_curves.pdf` | [VERIFIED] |
+| Tail-latency table/figure: per-query percentiles and empirical CDFs, generated from the raw tail samples (row 7) | `paper/tables/tail_latency.tex`, `paper/figures/tail_cdf.pdf` | [VERIFIED] |
 | Dataset manifest: SOSD source, checksums/counts for `books`, `fb`, `osm_cellids`, `wiki_ts`; deterministic tuning/held-out split seed | README data section | [VERIFIED] |
 
 ## Status legend
 
 - `[VERIFIED]`: artifact exists and was produced by the executed pipeline.
-- Reproduction run (`[VERIFIED]`, row 8): `./scripts/reproduce.sh` ran end-to-end
+- Reproduction run (`[VERIFIED]`, row 6): `./scripts/reproduce.sh` ran end-to-end
   EXIT 0 in 12m54s (build, correctness PASS on all SOSD files, fresh benchmarks,
   analysis, all PDFs, zero undefined references). This run is the primary
   reported run: `results/benchmarks.csv` (1,568 rows; every group exactly 7 reps),

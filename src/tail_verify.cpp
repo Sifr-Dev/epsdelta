@@ -1,4 +1,4 @@
-// epsdelta tail-reversal verification tool (Phase 2 audit).
+// epsdelta tail-reversal verification tool (tail audit).
 //
 // Purpose: determine whether the RMI-vs-binary ordering reversal seen on
 // fb/osm_cellids under --mode tail (isolated per-query latency) is a genuine

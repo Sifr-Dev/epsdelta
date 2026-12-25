@@ -1,8 +1,8 @@
-// Track B: execution-layer co-design kernels for learned lower_bound.
+// Execution-layer co-design kernels for learned lower_bound.
 //
 // Companion target to epsdelta_frontier (the inherited MLP harness). It
 // measures the same five exact indexes but adds the co-designed kernels of
-// docs/frontier_track_b.md:
+// the paper:
 //
 //   B1  branchless AVX2 last mile over the bounded +/- epsilon window
 //       (include/frontier/kernels/simd_window.hpp)
@@ -1688,7 +1688,7 @@ int run_b3_sweep(const Options& opt) {
 // ---------------------------------------------------------------------------
 //
 // The phased kernel's phase timers say the model stage costs a flat 137-157
-// ns per query at every k. That number decides the whole Track B verdict, so
+// ns per query at every k. That number decides the whole kernel suite verdict, so
 // it gets its own measurement: stage 1 alone, no window search, in the same
 // grouped shape the kernels use. Run it under perf stat and the counters
 // (cycles, instructions, loads dispatched, L2 misses, L3 fills, DRAM fills,

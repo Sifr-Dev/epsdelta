@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn Track B receipts into the tables quoted in docs/frontier_track_b.md.
+"""Turn the kernels receipts into the tables quoted in the paper.
 
 Everything here is derived from the receipt JSON only: per-repetition records
 are used for paired A/B ratios (same repetition, same window), and the

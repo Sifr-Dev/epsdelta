@@ -2,7 +2,7 @@
 """falsify_gen: deterministic synthetic key generators for the falsification pass.
 
 Writes sorted, deduplicated little-endian uint64 files outside the repo, under
-/home/sifr/.capy/work/epsdelta-data/synthetic/, with a .md5 sidecar so a rerun
+data/sosd/synthetic/, with a .md5 sidecar so a rerun
 can be checked.
 
 Distributions produced:
@@ -26,7 +26,7 @@ Zipfian and hot-set *query* skew therefore cannot be expressed through the
 committed CLI, which is why scripts/falsify_skew.cpp exists.
 
 Usage:
-  scripts/falsify_gen.py gap --n 50000000 --out /home/sifr/.capy/work/epsdelta-data/synthetic/gap_50m_uint64.bin
+  scripts/falsify_gen.py gap --n 50000000 --out data/sosd/synthetic/gap_50m_uint64.bin
 """
 import argparse
 import hashlib

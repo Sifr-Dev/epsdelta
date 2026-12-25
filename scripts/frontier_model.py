@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Track A of the epsdelta frontier: the MLP concurrency curve k* and a
+"""Concurrency sweep: the MLP concurrency curve k* and a
 closed-form predictive latency model T(k).
 
 Every number this script reports is reproducible from the receipts in
@@ -34,7 +34,7 @@ import numpy as np
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(REPO, "artifacts", "proofs", "frontier", "trackA")
 RES = os.path.join(REPO, "results", "frontier", "trackA")
-DATA = "/home/sifr/.capy/work/epsdelta-data"
+DATA = os.environ.get("EPSDELTA_DATA_DIR", os.path.join(REPO, "data", "sosd"))
 SYNTH = os.path.join(DATA, "synthetic")
 BIN = os.path.join(REPO, "build", "epsdelta_frontier")
 WRAP = os.path.join(REPO, "scripts", "frontier_run.sh")

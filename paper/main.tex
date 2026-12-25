@@ -3,18 +3,18 @@
 %
 % Template provenance: paper/lipics-v2021.cls is the official Dagstuhl
 % LIPIcs class, v2021.1.3 (file header: 2023/05/12 v3.1.3), copied
-% byte-for-byte unmodified; see paper/LIPICS_FETCH_NOTES.md.  That class
+% byte-for-byte unmodified as distributed in the official LIPIcs zip.  That class
 % file defines NO "ahead-of-print"/"creative" options (unknown options are
 % passed through to article and ignored) and NO "article-noauthor" class;
 % the documented course/article variant of this class is the bare class
 % plus \hideLIPIcs (lipics-v2021.cls: \def\hideLIPIcs), which suppresses
-% the proceedings copyright/volume footer that does not apply to a course
+% the proceedings copyright/volume footer that does not apply to a non-proceedings
 % paper.  We therefore use \documentclass{lipics-v2021} + \hideLIPIcs.
 % Required front-matter macros used below (\title, \author{...}{...}{...}
 % {}{}, \titlerunning, \authorrunning, \ccsdesc, \keywords, \Copyright,
 % \acknowledgements) are exactly those defined in lipics-v2021.cls.
 % Bibliography style: the class mandates standard plainurl (no .bst is
-% bundled with the author kit; see LIPICS_FETCH_NOTES.md).
+% bundled with the author kit).
 %
 % Empirical numbers: no fabricated values. Every latency / memory /
 % build-time / p-value / effect-size / N value below is a \Res* macro
@@ -229,7 +229,7 @@
 \newcommand{\ResBreakEvenWiki}{4,033,407}
 \newcommand{\ResWikiPGMMaxErr}{64}
 
-% Phase 2 tail-latency macros (filled by scripts/fill_macros.py).
+% Tail-latency macros (filled by scripts/fill_macros.py).
 % unavailable: <- results/tail_latency_summary.csv (existing queries,
 % held-out seed 42, full deduped N, 100,000 oracle-verified samples per
 % group) and results/tail_metadata.jsonl (timer calibration ranges).
@@ -259,7 +259,7 @@
 \newcommand{\ResTailWikiBTreeTail}{1,341.4}
 \newcommand{\ResTailWikiBinaryTail}{1,141.2}
 
-% Phase 2 tail-reversal verification macros: controlled three-shape check
+% Tail-reversal verification macros: controlled three-shape check
 % (serialized lfence+rdtsc, serialized plain rdtsc, pipelined batch) on the
 % same build, query set and warmup, binary vs RMI on fb/osm_cellids.
 % unavailable: <- results/tail_reversal_verify.json (existing queries).
@@ -445,10 +445,10 @@
 \title{Learned Indexes vs.\ Classic Search on Real Key Distributions}
 \subtitle{Latency, memory, and build-time costs of RMI and the PGM-index on SOSD}
 \titlerunning{Learned Indexes vs.\ Classic Search on Real Key Distributions}
-\authorrunning{M.~A.~Abdullhamid, E.~M.~Abo El-Magd, and Y.~M.~I. Shahata}
-\Copyright{Mohamed Abdullah Abdullhamid, Essam Mohamed Abo El-Magd, and Yousef Mohamed Ibrahim Shahata}
+\authorrunning{M.~A.~Salahi, E.~M.~Abo El-Magd, and Y.~M.~I. Shahata}
+\Copyright{Mohamed Abdullah Salahi, Essam Mohamed Abo El-Magd, and Yousef Mohamed Ibrahim Shahata}
 
-\author{Mohamed Abdullah Abdullhamid}
+\author{Mohamed Abdullah Salahi}
        {Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt}{mohamed@salahi.dev}{}{}
 \author{Essam Mohamed Abo El-Magd}
        {Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt}{}{}{}
@@ -539,7 +539,7 @@ Our contributions are:
   \texttt{artifacts/proofs/case\_studies.json} (Section~\ref{sec:analysis}).
   \item Pinned reproducible pipeline (fixed commits/flags; numbers traceable to
   \texttt{summary.csv} and \texttt{PROOFS.md}; Sections~\ref{sec:impl}--\ref{sec:setup}).
-  \item Phase 2 tail-latency distributions (isolated per-query timing of
+  \item Tail-latency distributions (isolated per-query timing of
   100,000 oracle-verified samples per configuration) and effect sizes for
   every paired comparison (Sections~\ref{sec:setup}--\ref{sec:tail}).
 \end{itemize}
@@ -547,7 +547,7 @@ Our contributions are:
 Section~\ref{sec:related} positions this study; Section~\ref{sec:impl} describes
 the implementations; Section~\ref{sec:setup} the datasets, splits, metrics, and
 statistics; Section~\ref{sec:results} the held-out results, ablations,
-scaling, and Phase 2 tail latency; Section~\ref{sec:analysis} the instance
+scaling, and per-query tail latency; Section~\ref{sec:analysis} the instance
 breakdown, theory--practice gap, and case studies; Section~\ref{sec:conclusion}
 answers the research question and states limitations;
 Appendix~\ref{app:artifacts} inventories the reproducibility artifacts.
@@ -786,13 +786,13 @@ with 7 pairs, wins rest on effect sizes/median-IQR gaps, not stars. Break-even
 Two untimed warmup batches on a throwaway build, then per repetition: fresh timed
 build, existing and missing batches (100,000 queries each), fixed order, one
 dataset resident. Settings are logged in
-\texttt{artifacts/proofs/reproduce\_run.log}. Phase 2 adds
+\texttt{artifacts/proofs/reproduce\_run.log}. The tail-latency protocol adds
 \texttt{--mode tail} (\texttt{scripts/run\_tail.sh}, Section~\ref{sec:tail}):
 the same held-out query sets sampled per query (100,000 samples per dataset,
 configuration, and kind), every sample verified against the oracle before
 timing, and timed with \texttt{lfence+rdtsc} (TSC calibrated per invocation;
 measured null-loop overhead recorded per group in
-\texttt{artifacts/proofs/tail\_latency.json}). The batch loop fixes no
+\texttt{artifacts/\allowbreak proofs/\allowbreak tail\_latency.json}). The batch loop fixes no
 concurrency depth: how many lookups are in flight is decided by the
 out-of-order engine. Section~\ref{sec:klanes} adds a protocol that fixes it, and
 reports which of this section's rankings survive.
@@ -959,7 +959,7 @@ because binary search is already ahead at one lane.
 \centering\footnotesize
 \caption{Rank change between the two comparison layouts: serialized shape,
 existing keys, throughput ratios from one 50M-key-prefix window per dataset
-(\texttt{crossover.json}, computed from the four \texttt{trackA} sweeps). The
+(\texttt{crossover.json}, computed from the four k-way concurrency sweeps). The
 last column counts the independent windows in which binary search is ahead of
 Eytzinger at $k^*$ (the four \texttt{C1} analysis files). All receipts are under
 \texttt{artifacts/proofs/frontier/}.}
@@ -1206,7 +1206,7 @@ rising memory; linear last mile wins only while windows stay small.}
 (\texttt{paper/figures/pareto\_sweep.pdf}). Real figure plots the
 tuning-split memory--latency sweep (PGM $\varepsilon$ and RMI
 bucket/last-mile grids at 10M, seed~777) with knees starred.}}
-\caption{Phase 2 memory--latency sweep over the full tuning grids
+\caption{Memory--latency sweep over the full tuning grids
 (seed~777, 10M prefixes, existing queries): every PGM $\varepsilon$ and RMI
 bucket/last-mile configuration plotted against index-only bytes/key; stars
 mark the knees quoted above.}
@@ -1255,7 +1255,7 @@ learned one: the binary-over-Eytzinger crossing moves from $k^* =
 depth $k^*$ at which binary search overtakes Eytzinger order. The $n=50$M and
 full-$N$ columns are one receipt each; the last column is the median over five
 independent full-$N$ windows. Receipts under
-\texttt{artifacts/proofs/frontier/}: the \texttt{trackA} sweeps at 50M and
+\texttt{artifacts/proofs/frontier/}: the k-way concurrency sweeps at 50M and
 full~$N$, and, in \texttt{falsify/analysis/},
 \texttt{C1\allowbreak\_bin\allowbreak\_over\allowbreak\_eytz\allowbreak\_fb\allowbreak\_nfull\allowbreak\_clean.json}
 and
@@ -1273,15 +1273,15 @@ binary / Eytzinger crossing $k^*$ & 3 & 2 & 2 (4 of 5 windows) \\
 \end{tabular}
 \end{table}
 
-\subsection{Tail latency (Phase 2)}
+\subsection{Per-query tail latency}
 \label{sec:tail}
 
 Medians and IQRs above summarize each 100,000-query batch; they say nothing
-about per-query variability. Phase 2 adds isolated per-query timing: the same
+about per-query variability. The isolated per-query protocol runs the same
 held-out query sets (seed~42, full $N$) sampled per query, 100,000 samples per
 (dataset, configuration, kind), every sample verified against the
 \texttt{lower\_bound} oracle before timing (0 mismatches;
-\texttt{artifacts/proofs/tail\_latency.json}), and timed with
+\texttt{artifacts/\allowbreak proofs/\allowbreak tail\_latency.json}), and timed with
 \texttt{lfence+rdtsc} (TSC calibrated per invocation to \ResTailTscGhz{}~GHz;
 measured null-loop overhead \ResTailOverheadNs{}~ns, the same timer for all
 methods, so absolute percentiles are upper bounds and orderings are
@@ -1409,7 +1409,7 @@ Missing queries behave like existing ones for every method
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Phase 2 per-query latency percentiles (ns/query), isolated timing:
+\caption{Per-query latency percentiles (ns/query), isolated timing:
 $p_{50}$, IQR, $p_{95}$, $p_{99}$ of 100,000 oracle-verified samples per
 (dataset, index, query kind); held-out seed~42, full $N$, main
 configurations. Generated into \texttt{paper/tables/tail\_latency.tex} by
@@ -1427,7 +1427,7 @@ Run \texttt{scripts/run\_tail.sh} then \texttt{scripts/tail\_stats.py}.}}
 \textit{unavailable: tail CDF figure pending (\texttt{paper/figures/tail\_cdf.pdf}).
 Real figure plots the empirical CDF per dataset (existing solid, missing
 dashed) from the raw per-query samples.}}
-\caption{Phase 2 per-query latency CDFs (held-out seed~42, full $N$; log-x).
+\caption{Per-query latency CDFs (held-out seed~42, full $N$; log-x).
 Isolated \texttt{lfence+rdtsc} timing; every sample oracle-verified before
 timing.}
 \label{fig:tailcdf}
@@ -1625,7 +1625,7 @@ crossings are exactly these counts.
 (\texttt{paper/figures/break\_even\_curves.pdf}). Real figure plots
 C(Q)~=~build $+$ Q~$\times~$latency from the measured full-$N$ medians per
 dataset, with break-even crossings marked.}}
-\caption{Phase 2 build-time break-even curves: cumulative cost
+\caption{Build-time break-even curves: cumulative cost
 $C(Q)=$~build~$+$~$Q\times$latency from measured medians (full $N$, existing
 queries, main configurations); dotted lines mark the break-even query volumes
 of \texttt{case\_studies.json}. PGM crosses binary on all four datasets; RMI
@@ -1656,7 +1656,7 @@ queries. Where the CDF is erratic, the RMI worst-bucket error
 enough for binary search to beat it, while PGM's guaranteed error
 (\ResOsmPGMMaxErr{} keys) still won there (\ResOsmPGMLat{} vs.\
 \ResOsmBinaryLat{} ns/query): ``learned beats classic'' is a conditional,
-per-distribution, priced statement, never universal. Phase 2's isolated
+per-distribution, priced statement, never universal. The isolated
 per-query view (Section~\ref{sec:tail}) sharpens the answer: the learned
 margin widens once batches no longer pipeline (PGM p50 speedup
 \ResTailBooksMedianSpeedup{}$\times$ on books vs.\ the batch
@@ -1709,7 +1709,7 @@ higher-clock run than the fence windows, so neither is used for an index-level
 ranking at full $N$.
 
 \section*{Author Contributions}
-\textbf{Mohamed Abdullah Abdullhamid:} classic baselines (binary search, B+-tree
+\textbf{Mohamed Abdullah Salahi:} classic baselines (binary search, B+-tree
 integration), the C++ benchmark harness, the correctness oracle, and experimental
 rigor. \textbf{Essam Mohamed Abo El-Magd:} learned-index implementations
 (two-stage linear RMI and PGM-index integration) and the
@@ -1724,11 +1724,11 @@ for the final claims.
 \label{app:artifacts}
 
 Every number in this paper is generated programmatically from the artifacts
-below; no value is transcribed by hand, apart from the frontier results added on
+below; no value is transcribed by hand, apart from the concurrency and scaling results added on
 top of the batch protocol (Section~\ref{sec:klanes}, the layout crossover, the
 scale, workload and model-stage tables, and the epsilon table), where the
 original tables are still generated by scripts from the receipts while those
-frontier results were transcribed from their receipts and checked cell by cell
+results were transcribed from their receipts and checked cell by cell
 against them. \texttt{PROOFS.md} indexes each requirement to its proof file, and
 \texttt{./scripts/reproduce.sh} rebuilds, re-runs, and regenerates everything end
 to end on the recorded machine.
@@ -1788,7 +1788,7 @@ is timed, and the gate result is recorded per group.
 % plainurl.bst is mandated by the LIPIcs class but is not bundled in the
 % official lipics-v2021.1.3 zip; it is available in host TeX Live
 % (kpsewhich plainurl.bst finds bibtex/bst/urlbst/plainurl.bst), so plainurl
-% is used (see paper/LIPICS_FETCH_NOTES.md).
+% is used.
 \bibliographystyle{plainurl}
 \bibliography{references}
 

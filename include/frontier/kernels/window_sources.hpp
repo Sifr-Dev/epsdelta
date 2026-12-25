@@ -1,6 +1,6 @@
 #pragma once
 
-// Track B: exact stage-1 window sources for the co-designed kernels.
+// Exact stage-1 window sources for the execution-layer kernels.
 //
 // A "source" answers one question for a query key: is the answer already
 // known, or in which half-open range [lo, hi) of the sorted key array must

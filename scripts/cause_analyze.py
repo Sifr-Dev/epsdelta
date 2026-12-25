@@ -248,7 +248,7 @@ def main():
 
     summary = dict(
         schema="epsdelta.frontier.cause.summary/1",
-        verdict=("Track A's counter is correct as an L1 DTLB miss count under the "
+        verdict=("The concurrency sweep's counter is correct as an L1 DTLB miss count under the "
                  "per-query (per-iteration) denominator. The falsification thread's "
                  "absolute figures are that same count divided once more by the "
                  "iteration count, so they are low by exactly iters. The causal story "

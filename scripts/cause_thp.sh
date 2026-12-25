@@ -11,7 +11,7 @@
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 BIN=$ROOT/build/epsdelta_frontier_kernels
-DS=${DS:-/home/sifr/.capy/work/epsdelta-data/fb_200M_uint64.bin}
+DS=${DS:-$ROOT/data/sosd/fb_200M_uint64.bin}
 N=${N:-50000000}
 OUTDIR=$ROOT/artifacts/proofs/frontier/cause
 mkdir -p "$OUTDIR"

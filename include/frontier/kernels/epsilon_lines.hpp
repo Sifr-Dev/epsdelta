@@ -1,6 +1,6 @@
 #pragma once
 
-// Track B, variant B3: cache-line-aware epsilon.
+// Execution-layer kernel, variant B3: cache-line-aware epsilon.
 //
 // Published learned indexes tune epsilon for *search width*, i.e. for the
 // tail of the last-mile search, and then report the space those segments

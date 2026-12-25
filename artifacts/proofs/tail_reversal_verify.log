@@ -1,6 +1,6 @@
-# Phase 2 tail-reversal verification receipt (controlled 3-shape check, binary vs RMI)
+# Tail-reversal verification receipt (controlled 3-shape check, binary vs RMI)
 # generated: 2026-12-22T19:35:55+02:00  git: cbc382a branch: phase2-release
-# host: mobilis
+# host: benchmark-host
 # command: ./build/epsdelta_tail_verify --files data/raw/fb_200M_uint64.bin data/raw/osm_cellids_200M_uint64.bin --queries 100000 --seed 42 --batch-reps 7 --out results/tail_reversal_verify.json
 ---
 tail_verify: x86=1 ns_per_tick=0.323534 tsc_ghz=3.090864 null_lfence_ns=58.325 null_plain_ns=31.109 queries=100000 reps=7 seed=42

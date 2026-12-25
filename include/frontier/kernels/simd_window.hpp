@@ -1,6 +1,6 @@
 #pragma once
 
-// Track B, variant B1: branchless last mile over a bounded, sorted window.
+// Execution-layer kernel, variant B1: branchless last mile over a bounded, sorted window.
 //
 // A learned index narrows the answer to a window [lo, hi) whose width is
 // 2*epsilon+1 at most. The classic last mile runs std::lower_bound inside

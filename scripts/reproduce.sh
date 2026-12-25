@@ -54,9 +54,9 @@ else
   echo "WARNING: no benchmark CSVs in results/ - paper tables will be empty until benchmarks run"
 fi
 
-# Phase 2 tail-latency experiment: per-query sampling with an oracle gate.
+# Tail-latency experiment: per-query sampling with an oracle gate.
 # One dataset per harness invocation (bounds RAM); log captured as a proof.
-echo "== tail latency (Phase 2) =="
+echo "== tail latency =="
 if [ -x scripts/run_tail.sh ]; then
   bash scripts/run_tail.sh --fresh 2>&1 | tee artifacts/proofs/tail_run.log || true
 else

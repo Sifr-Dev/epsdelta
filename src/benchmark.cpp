@@ -20,7 +20,7 @@
 //   ablation_pgm   PGM only, eps in {4,16,64,256,1024}
 //   ablation_rmi   RMI only: buckets {16,256,1024,16384} at --rmi-mode plus
 //                  both last-mile modes at --rmi-buckets (deduplicated)
-//   tail           per-query latency sampling (Phase 2 tail-latency
+//   tail           per-query latency sampling (tail-latency
 //                  experiment): for each config, every sampled query is
 //                  first verified against the std::lower_bound oracle
 //                  (any mismatch aborts the run), then timed
@@ -75,7 +75,7 @@ struct Options {
     std::size_t warmup = 1;
     std::size_t queries_per_batch = 100000;
     std::uint64_t seed = 42;
-    // Tail mode (Phase 2 per-query latency sampling).
+    // Tail mode (per-query latency sampling).
     std::size_t tail_queries = 100000; // per-query samples per (kind, config)
     std::string meta_out; // JSONL metadata; default: alongside --out
 };
@@ -288,7 +288,7 @@ double run_batch(const IIndex& index, const Keys& queries) {
 }
 
 // ---------------------------------------------------------------------------
-// Phase 2 tail mode: per-query timers.
+// Tail mode: per-query timers.
 //
 // On x86-64 the per-query timer is lfence+rdtsc. The lfence orders the
 // timed lookup's loads before the timestamp read, and the "memory" clobber

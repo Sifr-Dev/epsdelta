@@ -1,32 +1,646 @@
 {
-  "schema": "epsdelta.frontier.perf/1",
-  "tag": "",
-  "metadata": {"timestamp": "2026-12-22T23:18:16Z", "hostname": "mobilis", "loadavg": "1.75 1.53 1.45 2/1282 315653", "perf_event_paranoid": "1", "perf_version": "perf version 7.3.6-1\n", "queries": 20000, "iters": 10, "perf_reps": 1, "n": 50000000, "seed": 42, "pinned_cpu": 2, "governor": "performance", "epp": "performance"},
-  "notes": "counters_per_iter = (measure_run - baseline_run) / iters; the baseline run performs load, build and warmup with no measured loop",
-  "records": [
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 1, "kind": "existing", "shape": "batch", "group": "core", "ok": true, "baseline_counters": {"cycles:u": "4035649632", "instructions": "11777956398", "l2_cache_misses_from_dc_misses": "6594281", "ls_mab_alloc.all_allocations": "231342503", "ex_ret_brn_misp": "6949668"}, "measure_counters": {"cycles:u": "4323671999", "instructions": "11863414811", "l2_cache_misses_from_dc_misses": "17776938", "ls_mab_alloc.all_allocations": "245502337", "ex_ret_brn_misp": "10422849"}, "counters_per_iter": {"cycles:u": 28802236.7, "instructions": 8545841.3, "l2_cache_misses_from_dc_misses": 1118265.7, "ls_mab_alloc.all_allocations": 1415983.4, "ex_ret_brn_misp": 347318.1}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 1, "kind": "existing", "shape": "batch", "count": 20000, "mean_ns": 473.5136836, "p50_ns": 432.8010322, "p95_ns": 730.3517419, "p99_ns": 1143.135726, "wall_ns": 100309067, "throughput_q_per_ns": 0.001999771831, "fallbacks": 0, "probes": 20000, "iters": 10, "tsc_ghz": 3.094262491, "loadavg_1m": 1.75, "build_ms": 201.479984}
-},
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 1, "kind": "existing", "shape": "batch", "group": "fill", "ok": true, "baseline_counters": {"cycles:u": "4002797999", "ls_not_halted_cyc": "4745482025", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3205211456", "ls_l1_d_tlb_miss.all": "1946494"}, "measure_counters": {"cycles:u": "4245285460", "ls_not_halted_cyc": "4975311346", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3287335106", "ls_l1_d_tlb_miss.all": "6647377"}, "counters_per_iter": {"cycles:u": 24248746.1, "ls_not_halted_cyc": 22982932.1, "ls_dmnd_fills_from_sys.ext_cache_local": 0, "ls_dispatch.ld_dispatch": 8212365, "ls_l1_d_tlb_miss.all": 470088.3}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 1, "kind": "existing", "shape": "batch", "count": 20000, "mean_ns": 479.5537725, "p50_ns": 435.8066495, "p95_ns": 745.3796487, "p99_ns": 1156.159976, "wall_ns": 101525484, "throughput_q_per_ns": 0.001971887171, "fallbacks": 0, "probes": 20000, "iters": 10, "tsc_ghz": 3.094262104, "loadavg_1m": 1.77, "build_ms": 203.090934}
-},
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 1, "kind": "existing", "shape": "serialized", "group": "core", "ok": true, "baseline_counters": {"cycles:u": "3892471336", "instructions": "11780091763", "l2_cache_misses_from_dc_misses": "6447416", "ls_mab_alloc.all_allocations": "230400824", "ex_ret_brn_misp": "6910627"}, "measure_counters": {"cycles:u": "4264102974", "instructions": "11960646090", "l2_cache_misses_from_dc_misses": "13791743", "ls_mab_alloc.all_allocations": "240244913", "ex_ret_brn_misp": "10220051"}, "counters_per_iter": {"cycles:u": 37163163.8, "instructions": 18055432.7, "l2_cache_misses_from_dc_misses": 734432.7, "ls_mab_alloc.all_allocations": 984408.9, "ex_ret_brn_misp": 330942.4}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 1, "kind": "existing", "shape": "serialized", "count": 20000, "mean_ns": 534.7050475, "p50_ns": 494.9161438, "p95_ns": 790.4632338, "p99_ns": 1232.301124, "wall_ns": 112672838, "throughput_q_per_ns": 0.001775982865, "fallbacks": 0, "probes": 513205, "iters": 10, "tsc_ghz": 3.094261561, "loadavg_1m": 1.79, "build_ms": 201.290106}
-},
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 1, "kind": "existing", "shape": "serialized", "group": "fill", "ok": true, "baseline_counters": {"cycles:u": "3969266618", "ls_not_halted_cyc": "4695063784", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3202557699", "ls_l1_d_tlb_miss.all": "1911850"}, "measure_counters": {"cycles:u": "4412073974", "ls_not_halted_cyc": "5148513395", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3389807551", "ls_l1_d_tlb_miss.all": "6044378"}, "counters_per_iter": {"cycles:u": 44280735.6, "ls_not_halted_cyc": 45344961.1, "ls_dmnd_fills_from_sys.ext_cache_local": 0, "ls_dispatch.ld_dispatch": 18724985.2, "ls_l1_d_tlb_miss.all": 413252.8}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 1, "kind": "existing", "shape": "serialized", "count": 20000, "mean_ns": 538.808833, "p50_ns": 495.9180804, "p95_ns": 781.4466722, "p99_ns": 1107.099545, "wall_ns": 113550780, "throughput_q_per_ns": 0.001761501019, "fallbacks": 0, "probes": 513205, "iters": 10, "tsc_ghz": 3.094261049, "loadavg_1m": 1.72, "build_ms": 206.192664}
-},
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 8, "kind": "existing", "shape": "batch", "group": "core", "ok": true, "baseline_counters": {"cycles:u": "3835401704", "instructions": "11780992574", "l2_cache_misses_from_dc_misses": "6316569", "ls_mab_alloc.all_allocations": "229976925", "ex_ret_brn_misp": "6902692"}, "measure_counters": {"cycles:u": "4270555309", "instructions": "11865514767", "l2_cache_misses_from_dc_misses": "17540922", "ls_mab_alloc.all_allocations": "244702758", "ex_ret_brn_misp": "10426531"}, "counters_per_iter": {"cycles:u": 43515360.5, "instructions": 8452219.3, "l2_cache_misses_from_dc_misses": 1122435.3, "ls_mab_alloc.all_allocations": 1472583.3, "ex_ret_brn_misp": 352383.9}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 8, "kind": "existing", "shape": "batch", "count": 20000, "mean_ns": 443.2289483, "p50_ns": 411.7623407, "p95_ns": 667.2353258, "p99_ns": 906.708689, "wall_ns": 94247601, "throughput_q_per_ns": 0.002122579887, "fallbacks": 0, "probes": 20000, "iters": 10, "tsc_ghz": 3.094260631, "loadavg_1m": 1.75, "build_ms": 199.585077}
-},
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 8, "kind": "existing", "shape": "batch", "group": "fill", "ok": true, "baseline_counters": {"cycles:u": "4009571618", "ls_not_halted_cyc": "4736766518", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3207509058", "ls_l1_d_tlb_miss.all": "1925647"}, "measure_counters": {"cycles:u": "4217927108", "ls_not_halted_cyc": "4945013007", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3283965153", "ls_l1_d_tlb_miss.all": "6879056"}, "counters_per_iter": {"cycles:u": 20835549, "ls_not_halted_cyc": 20824648.9, "ls_dmnd_fills_from_sys.ext_cache_local": 0, "ls_dispatch.ld_dispatch": 7645609.5, "ls_l1_d_tlb_miss.all": 495340.9}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 8, "kind": "existing", "shape": "batch", "count": 20000, "mean_ns": 463.9508919, "p50_ns": 427.792091, "p95_ns": 707.30964, "p99_ns": 955.7696834, "wall_ns": 98412745, "throughput_q_per_ns": 0.002032623241, "fallbacks": 0, "probes": 20000, "iters": 10, "tsc_ghz": 3.094260104, "loadavg_1m": 1.68, "build_ms": 205.317246}
-},
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 8, "kind": "existing", "shape": "serialized", "group": "core", "ok": true, "baseline_counters": {"cycles:u": "3914234874", "instructions": "11781067228", "l2_cache_misses_from_dc_misses": "6456241", "ls_mab_alloc.all_allocations": "229837840", "ex_ret_brn_misp": "6776099"}, "measure_counters": {"cycles:u": "4254582746", "instructions": "11924783033", "l2_cache_misses_from_dc_misses": "11178447", "ls_mab_alloc.all_allocations": "237110020", "ex_ret_brn_misp": "10916977"}, "counters_per_iter": {"cycles:u": 34034787.2, "instructions": 14371580.5, "l2_cache_misses_from_dc_misses": 472220.6, "ls_mab_alloc.all_allocations": 727218, "ex_ret_brn_misp": 414087.8}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 8, "kind": "existing", "shape": "serialized", "count": 20000, "mean_ns": 3296.06001, "p50_ns": 3234.990375, "p95_ns": 3936.289, "p99_ns": 7050.235232, "wall_ns": 98822109, "throughput_q_per_ns": 0.002024060449, "fallbacks": 0, "probes": 513205, "iters": 10, "tsc_ghz": 3.094259593, "loadavg_1m": 1.63, "build_ms": 203.482282}
-},
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 8, "kind": "existing", "shape": "serialized", "group": "fill", "ok": true, "baseline_counters": {"cycles:u": "3987470727", "ls_not_halted_cyc": "4716283362", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3207618876", "ls_l1_d_tlb_miss.all": "1934839"}, "measure_counters": {"cycles:u": "5856002229", "ls_not_halted_cyc": "6855369715", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3360443868", "ls_l1_d_tlb_miss.all": "6194757"}, "counters_per_iter": {"cycles:u": 186853150.2, "ls_not_halted_cyc": 213908635.3, "ls_dmnd_fills_from_sys.ext_cache_local": 0, "ls_dispatch.ld_dispatch": 15282499.2, "ls_l1_d_tlb_miss.all": 425991.8}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 8, "kind": "existing", "shape": "serialized", "count": 20000, "mean_ns": 3428.983557, "p50_ns": 3356.215692, "p95_ns": 4200.779819, "p99_ns": 6888.046622, "wall_ns": 102470391, "throughput_q_per_ns": 0.001952669979, "fallbacks": 0, "probes": 513205, "iters": 10, "tsc_ghz": 3.094258818, "loadavg_1m": 1.58, "build_ms": 213.222118}
-},
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 32, "kind": "existing", "shape": "batch", "group": "core", "ok": true, "baseline_counters": {"cycles:u": "3810751077", "instructions": "11780283320", "l2_cache_misses_from_dc_misses": "6356513", "ls_mab_alloc.all_allocations": "230102527", "ex_ret_brn_misp": "6904797"}, "measure_counters": {"cycles:u": "4127680754", "instructions": "11866741609", "l2_cache_misses_from_dc_misses": "17621657", "ls_mab_alloc.all_allocations": "243938986", "ex_ret_brn_misp": "10332136"}, "counters_per_iter": {"cycles:u": 31692967.7, "instructions": 8645828.9, "l2_cache_misses_from_dc_misses": 1126514.4, "ls_mab_alloc.all_allocations": 1383645.9, "ex_ret_brn_misp": 342733.9}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 32, "kind": "existing", "shape": "batch", "count": 20000, "mean_ns": 444.9771198, "p50_ns": 413.766409, "p95_ns": 668.2377598, "p99_ns": 949.7692333, "wall_ns": 94587760, "throughput_q_per_ns": 0.002115397996, "fallbacks": 0, "probes": 20000, "iters": 10, "tsc_ghz": 3.094257949, "loadavg_1m": 1.53, "build_ms": 196.69415}
-},
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 32, "kind": "existing", "shape": "batch", "group": "fill", "ok": true, "baseline_counters": {"cycles:u": "3810233569", "ls_not_halted_cyc": "4511335185", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3205879015", "ls_l1_d_tlb_miss.all": "1919827"}, "measure_counters": {"cycles:u": "4137020804", "ls_not_halted_cyc": "4851638941", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3282900189", "ls_l1_d_tlb_miss.all": "6692454"}, "counters_per_iter": {"cycles:u": 32678723.5, "ls_not_halted_cyc": 34030375.6, "ls_dmnd_fills_from_sys.ext_cache_local": 0, "ls_dispatch.ld_dispatch": 7702117.4, "ls_l1_d_tlb_miss.all": 477262.7}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 32, "kind": "existing", "shape": "batch", "count": 20000, "mean_ns": 442.4882507, "p50_ns": 411.7626892, "p95_ns": 664.2303234, "p99_ns": 952.7747811, "wall_ns": 94124438, "throughput_q_per_ns": 0.0021252675, "fallbacks": 0, "probes": 20000, "iters": 10, "tsc_ghz": 3.094258012, "loadavg_1m": 1.49, "build_ms": 197.331602}
-},
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 32, "kind": "existing", "shape": "serialized", "group": "core", "ok": true, "baseline_counters": {"cycles:u": "3800232214", "instructions": "11780353633", "l2_cache_misses_from_dc_misses": "6351989", "ls_mab_alloc.all_allocations": "230016590", "ex_ret_brn_misp": "6867239"}, "measure_counters": {"cycles:u": "4126601358", "instructions": "11922345359", "l2_cache_misses_from_dc_misses": "11148872", "ls_mab_alloc.all_allocations": "236969739", "ex_ret_brn_misp": "10530050"}, "counters_per_iter": {"cycles:u": 32636914.4, "instructions": 14199172.6, "l2_cache_misses_from_dc_misses": 479688.3, "ls_mab_alloc.all_allocations": 695314.9, "ex_ret_brn_misp": 366281.1}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 32, "kind": "existing", "shape": "serialized", "count": 20000, "mean_ns": 11783.90036, "p50_ns": 11711.69491, "p95_ns": 14245.63882, "p99_ns": 21525.95499, "wall_ns": 90717920, "throughput_q_per_ns": 0.002207772407, "fallbacks": 0, "probes": 513205, "iters": 10, "tsc_ghz": 3.094257516, "loadavg_1m": 1.53, "build_ms": 199.0075}
-},
-    {"dataset": "books_200M_uint64", "index": "eytzinger", "k": 32, "kind": "existing", "shape": "serialized", "group": "fill", "ok": true, "baseline_counters": {"cycles:u": "3868533166", "ls_not_halted_cyc": "4579756112", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3205665155", "ls_l1_d_tlb_miss.all": "1967523"}, "measure_counters": {"cycles:u": "4109372490", "ls_not_halted_cyc": "4823386935", "ls_dmnd_fills_from_sys.ext_cache_local": "0", "ls_dispatch.ld_dispatch": "3381846673", "ls_l1_d_tlb_miss.all": "4277774"}, "counters_per_iter": {"cycles:u": 24083932.4, "ls_not_halted_cyc": 24363082.3, "ls_dmnd_fills_from_sys.ext_cache_local": 0, "ls_dispatch.ld_dispatch": 17618151.8, "ls_l1_d_tlb_miss.all": 231025.1}, "inner": {"dataset": "books_200M_uint64", "n": 50000000, "index": "eytzinger", "label": "eytzinger", "k": 32, "kind": "existing", "shape": "serialized", "count": 20000, "mean_ns": 10957.21338, "p50_ns": 10933.25445, "p95_ns": 12993.17055, "p99_ns": 19465.25043, "wall_ns": 83488374, "throughput_q_per_ns": 0.002396926011, "fallbacks": 0, "probes": 513205, "iters": 10, "tsc_ghz": 3.094257082, "loadavg_1m": 2.13, "build_ms": 197.511672}
-}
-  ]
+ "schema": "epsdelta.frontier.perf/1",
+ "tag": "",
+ "metadata": {
+  "timestamp": "2026-12-22T23:18:16Z",
+  "hostname": "benchmark-host",
+  "loadavg": "1.75 1.53 1.45 2/1282 315653",
+  "perf_event_paranoid": "1",
+  "perf_version": "perf version 7.3.6-1\n",
+  "queries": 20000,
+  "iters": 10,
+  "perf_reps": 1,
+  "n": 50000000,
+  "seed": 42,
+  "pinned_cpu": 2,
+  "governor": "performance",
+  "epp": "performance"
+ },
+ "notes": "counters_per_iter = (measure_run - baseline_run) / iters; the baseline run performs load, build and warmup with no measured loop",
+ "records": [
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 1,
+   "kind": "existing",
+   "shape": "batch",
+   "group": "core",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "4035649632",
+    "instructions": "11777956398",
+    "l2_cache_misses_from_dc_misses": "6594281",
+    "ls_mab_alloc.all_allocations": "231342503",
+    "ex_ret_brn_misp": "6949668"
+   },
+   "measure_counters": {
+    "cycles:u": "4323671999",
+    "instructions": "11863414811",
+    "l2_cache_misses_from_dc_misses": "17776938",
+    "ls_mab_alloc.all_allocations": "245502337",
+    "ex_ret_brn_misp": "10422849"
+   },
+   "counters_per_iter": {
+    "cycles:u": 28802236.7,
+    "instructions": 8545841.3,
+    "l2_cache_misses_from_dc_misses": 1118265.7,
+    "ls_mab_alloc.all_allocations": 1415983.4,
+    "ex_ret_brn_misp": 347318.1
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 1,
+    "kind": "existing",
+    "shape": "batch",
+    "count": 20000,
+    "mean_ns": 473.5136836,
+    "p50_ns": 432.8010322,
+    "p95_ns": 730.3517419,
+    "p99_ns": 1143.135726,
+    "wall_ns": 100309067,
+    "throughput_q_per_ns": 0.001999771831,
+    "fallbacks": 0,
+    "probes": 20000,
+    "iters": 10,
+    "tsc_ghz": 3.094262491,
+    "loadavg_1m": 1.75,
+    "build_ms": 201.479984
+   }
+  },
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 1,
+   "kind": "existing",
+   "shape": "batch",
+   "group": "fill",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "4002797999",
+    "ls_not_halted_cyc": "4745482025",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3205211456",
+    "ls_l1_d_tlb_miss.all": "1946494"
+   },
+   "measure_counters": {
+    "cycles:u": "4245285460",
+    "ls_not_halted_cyc": "4975311346",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3287335106",
+    "ls_l1_d_tlb_miss.all": "6647377"
+   },
+   "counters_per_iter": {
+    "cycles:u": 24248746.1,
+    "ls_not_halted_cyc": 22982932.1,
+    "ls_dmnd_fills_from_sys.ext_cache_local": 0,
+    "ls_dispatch.ld_dispatch": 8212365,
+    "ls_l1_d_tlb_miss.all": 470088.3
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 1,
+    "kind": "existing",
+    "shape": "batch",
+    "count": 20000,
+    "mean_ns": 479.5537725,
+    "p50_ns": 435.8066495,
+    "p95_ns": 745.3796487,
+    "p99_ns": 1156.159976,
+    "wall_ns": 101525484,
+    "throughput_q_per_ns": 0.001971887171,
+    "fallbacks": 0,
+    "probes": 20000,
+    "iters": 10,
+    "tsc_ghz": 3.094262104,
+    "loadavg_1m": 1.77,
+    "build_ms": 203.090934
+   }
+  },
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 1,
+   "kind": "existing",
+   "shape": "serialized",
+   "group": "core",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "3892471336",
+    "instructions": "11780091763",
+    "l2_cache_misses_from_dc_misses": "6447416",
+    "ls_mab_alloc.all_allocations": "230400824",
+    "ex_ret_brn_misp": "6910627"
+   },
+   "measure_counters": {
+    "cycles:u": "4264102974",
+    "instructions": "11960646090",
+    "l2_cache_misses_from_dc_misses": "13791743",
+    "ls_mab_alloc.all_allocations": "240244913",
+    "ex_ret_brn_misp": "10220051"
+   },
+   "counters_per_iter": {
+    "cycles:u": 37163163.8,
+    "instructions": 18055432.7,
+    "l2_cache_misses_from_dc_misses": 734432.7,
+    "ls_mab_alloc.all_allocations": 984408.9,
+    "ex_ret_brn_misp": 330942.4
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 1,
+    "kind": "existing",
+    "shape": "serialized",
+    "count": 20000,
+    "mean_ns": 534.7050475,
+    "p50_ns": 494.9161438,
+    "p95_ns": 790.4632338,
+    "p99_ns": 1232.301124,
+    "wall_ns": 112672838,
+    "throughput_q_per_ns": 0.001775982865,
+    "fallbacks": 0,
+    "probes": 513205,
+    "iters": 10,
+    "tsc_ghz": 3.094261561,
+    "loadavg_1m": 1.79,
+    "build_ms": 201.290106
+   }
+  },
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 1,
+   "kind": "existing",
+   "shape": "serialized",
+   "group": "fill",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "3969266618",
+    "ls_not_halted_cyc": "4695063784",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3202557699",
+    "ls_l1_d_tlb_miss.all": "1911850"
+   },
+   "measure_counters": {
+    "cycles:u": "4412073974",
+    "ls_not_halted_cyc": "5148513395",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3389807551",
+    "ls_l1_d_tlb_miss.all": "6044378"
+   },
+   "counters_per_iter": {
+    "cycles:u": 44280735.6,
+    "ls_not_halted_cyc": 45344961.1,
+    "ls_dmnd_fills_from_sys.ext_cache_local": 0,
+    "ls_dispatch.ld_dispatch": 18724985.2,
+    "ls_l1_d_tlb_miss.all": 413252.8
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 1,
+    "kind": "existing",
+    "shape": "serialized",
+    "count": 20000,
+    "mean_ns": 538.808833,
+    "p50_ns": 495.9180804,
+    "p95_ns": 781.4466722,
+    "p99_ns": 1107.099545,
+    "wall_ns": 113550780,
+    "throughput_q_per_ns": 0.001761501019,
+    "fallbacks": 0,
+    "probes": 513205,
+    "iters": 10,
+    "tsc_ghz": 3.094261049,
+    "loadavg_1m": 1.72,
+    "build_ms": 206.192664
+   }
+  },
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 8,
+   "kind": "existing",
+   "shape": "batch",
+   "group": "core",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "3835401704",
+    "instructions": "11780992574",
+    "l2_cache_misses_from_dc_misses": "6316569",
+    "ls_mab_alloc.all_allocations": "229976925",
+    "ex_ret_brn_misp": "6902692"
+   },
+   "measure_counters": {
+    "cycles:u": "4270555309",
+    "instructions": "11865514767",
+    "l2_cache_misses_from_dc_misses": "17540922",
+    "ls_mab_alloc.all_allocations": "244702758",
+    "ex_ret_brn_misp": "10426531"
+   },
+   "counters_per_iter": {
+    "cycles:u": 43515360.5,
+    "instructions": 8452219.3,
+    "l2_cache_misses_from_dc_misses": 1122435.3,
+    "ls_mab_alloc.all_allocations": 1472583.3,
+    "ex_ret_brn_misp": 352383.9
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 8,
+    "kind": "existing",
+    "shape": "batch",
+    "count": 20000,
+    "mean_ns": 443.2289483,
+    "p50_ns": 411.7623407,
+    "p95_ns": 667.2353258,
+    "p99_ns": 906.708689,
+    "wall_ns": 94247601,
+    "throughput_q_per_ns": 0.002122579887,
+    "fallbacks": 0,
+    "probes": 20000,
+    "iters": 10,
+    "tsc_ghz": 3.094260631,
+    "loadavg_1m": 1.75,
+    "build_ms": 199.585077
+   }
+  },
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 8,
+   "kind": "existing",
+   "shape": "batch",
+   "group": "fill",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "4009571618",
+    "ls_not_halted_cyc": "4736766518",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3207509058",
+    "ls_l1_d_tlb_miss.all": "1925647"
+   },
+   "measure_counters": {
+    "cycles:u": "4217927108",
+    "ls_not_halted_cyc": "4945013007",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3283965153",
+    "ls_l1_d_tlb_miss.all": "6879056"
+   },
+   "counters_per_iter": {
+    "cycles:u": 20835549,
+    "ls_not_halted_cyc": 20824648.9,
+    "ls_dmnd_fills_from_sys.ext_cache_local": 0,
+    "ls_dispatch.ld_dispatch": 7645609.5,
+    "ls_l1_d_tlb_miss.all": 495340.9
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 8,
+    "kind": "existing",
+    "shape": "batch",
+    "count": 20000,
+    "mean_ns": 463.9508919,
+    "p50_ns": 427.792091,
+    "p95_ns": 707.30964,
+    "p99_ns": 955.7696834,
+    "wall_ns": 98412745,
+    "throughput_q_per_ns": 0.002032623241,
+    "fallbacks": 0,
+    "probes": 20000,
+    "iters": 10,
+    "tsc_ghz": 3.094260104,
+    "loadavg_1m": 1.68,
+    "build_ms": 205.317246
+   }
+  },
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 8,
+   "kind": "existing",
+   "shape": "serialized",
+   "group": "core",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "3914234874",
+    "instructions": "11781067228",
+    "l2_cache_misses_from_dc_misses": "6456241",
+    "ls_mab_alloc.all_allocations": "229837840",
+    "ex_ret_brn_misp": "6776099"
+   },
+   "measure_counters": {
+    "cycles:u": "4254582746",
+    "instructions": "11924783033",
+    "l2_cache_misses_from_dc_misses": "11178447",
+    "ls_mab_alloc.all_allocations": "237110020",
+    "ex_ret_brn_misp": "10916977"
+   },
+   "counters_per_iter": {
+    "cycles:u": 34034787.2,
+    "instructions": 14371580.5,
+    "l2_cache_misses_from_dc_misses": 472220.6,
+    "ls_mab_alloc.all_allocations": 727218,
+    "ex_ret_brn_misp": 414087.8
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 8,
+    "kind": "existing",
+    "shape": "serialized",
+    "count": 20000,
+    "mean_ns": 3296.06001,
+    "p50_ns": 3234.990375,
+    "p95_ns": 3936.289,
+    "p99_ns": 7050.235232,
+    "wall_ns": 98822109,
+    "throughput_q_per_ns": 0.002024060449,
+    "fallbacks": 0,
+    "probes": 513205,
+    "iters": 10,
+    "tsc_ghz": 3.094259593,
+    "loadavg_1m": 1.63,
+    "build_ms": 203.482282
+   }
+  },
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 8,
+   "kind": "existing",
+   "shape": "serialized",
+   "group": "fill",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "3987470727",
+    "ls_not_halted_cyc": "4716283362",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3207618876",
+    "ls_l1_d_tlb_miss.all": "1934839"
+   },
+   "measure_counters": {
+    "cycles:u": "5856002229",
+    "ls_not_halted_cyc": "6855369715",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3360443868",
+    "ls_l1_d_tlb_miss.all": "6194757"
+   },
+   "counters_per_iter": {
+    "cycles:u": 186853150.2,
+    "ls_not_halted_cyc": 213908635.3,
+    "ls_dmnd_fills_from_sys.ext_cache_local": 0,
+    "ls_dispatch.ld_dispatch": 15282499.2,
+    "ls_l1_d_tlb_miss.all": 425991.8
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 8,
+    "kind": "existing",
+    "shape": "serialized",
+    "count": 20000,
+    "mean_ns": 3428.983557,
+    "p50_ns": 3356.215692,
+    "p95_ns": 4200.779819,
+    "p99_ns": 6888.046622,
+    "wall_ns": 102470391,
+    "throughput_q_per_ns": 0.001952669979,
+    "fallbacks": 0,
+    "probes": 513205,
+    "iters": 10,
+    "tsc_ghz": 3.094258818,
+    "loadavg_1m": 1.58,
+    "build_ms": 213.222118
+   }
+  },
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 32,
+   "kind": "existing",
+   "shape": "batch",
+   "group": "core",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "3810751077",
+    "instructions": "11780283320",
+    "l2_cache_misses_from_dc_misses": "6356513",
+    "ls_mab_alloc.all_allocations": "230102527",
+    "ex_ret_brn_misp": "6904797"
+   },
+   "measure_counters": {
+    "cycles:u": "4127680754",
+    "instructions": "11866741609",
+    "l2_cache_misses_from_dc_misses": "17621657",
+    "ls_mab_alloc.all_allocations": "243938986",
+    "ex_ret_brn_misp": "10332136"
+   },
+   "counters_per_iter": {
+    "cycles:u": 31692967.7,
+    "instructions": 8645828.9,
+    "l2_cache_misses_from_dc_misses": 1126514.4,
+    "ls_mab_alloc.all_allocations": 1383645.9,
+    "ex_ret_brn_misp": 342733.9
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 32,
+    "kind": "existing",
+    "shape": "batch",
+    "count": 20000,
+    "mean_ns": 444.9771198,
+    "p50_ns": 413.766409,
+    "p95_ns": 668.2377598,
+    "p99_ns": 949.7692333,
+    "wall_ns": 94587760,
+    "throughput_q_per_ns": 0.002115397996,
+    "fallbacks": 0,
+    "probes": 20000,
+    "iters": 10,
+    "tsc_ghz": 3.094257949,
+    "loadavg_1m": 1.53,
+    "build_ms": 196.69415
+   }
+  },
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 32,
+   "kind": "existing",
+   "shape": "batch",
+   "group": "fill",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "3810233569",
+    "ls_not_halted_cyc": "4511335185",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3205879015",
+    "ls_l1_d_tlb_miss.all": "1919827"
+   },
+   "measure_counters": {
+    "cycles:u": "4137020804",
+    "ls_not_halted_cyc": "4851638941",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3282900189",
+    "ls_l1_d_tlb_miss.all": "6692454"
+   },
+   "counters_per_iter": {
+    "cycles:u": 32678723.5,
+    "ls_not_halted_cyc": 34030375.6,
+    "ls_dmnd_fills_from_sys.ext_cache_local": 0,
+    "ls_dispatch.ld_dispatch": 7702117.4,
+    "ls_l1_d_tlb_miss.all": 477262.7
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 32,
+    "kind": "existing",
+    "shape": "batch",
+    "count": 20000,
+    "mean_ns": 442.4882507,
+    "p50_ns": 411.7626892,
+    "p95_ns": 664.2303234,
+    "p99_ns": 952.7747811,
+    "wall_ns": 94124438,
+    "throughput_q_per_ns": 0.0021252675,
+    "fallbacks": 0,
+    "probes": 20000,
+    "iters": 10,
+    "tsc_ghz": 3.094258012,
+    "loadavg_1m": 1.49,
+    "build_ms": 197.331602
+   }
+  },
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 32,
+   "kind": "existing",
+   "shape": "serialized",
+   "group": "core",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "3800232214",
+    "instructions": "11780353633",
+    "l2_cache_misses_from_dc_misses": "6351989",
+    "ls_mab_alloc.all_allocations": "230016590",
+    "ex_ret_brn_misp": "6867239"
+   },
+   "measure_counters": {
+    "cycles:u": "4126601358",
+    "instructions": "11922345359",
+    "l2_cache_misses_from_dc_misses": "11148872",
+    "ls_mab_alloc.all_allocations": "236969739",
+    "ex_ret_brn_misp": "10530050"
+   },
+   "counters_per_iter": {
+    "cycles:u": 32636914.4,
+    "instructions": 14199172.6,
+    "l2_cache_misses_from_dc_misses": 479688.3,
+    "ls_mab_alloc.all_allocations": 695314.9,
+    "ex_ret_brn_misp": 366281.1
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 32,
+    "kind": "existing",
+    "shape": "serialized",
+    "count": 20000,
+    "mean_ns": 11783.90036,
+    "p50_ns": 11711.69491,
+    "p95_ns": 14245.63882,
+    "p99_ns": 21525.95499,
+    "wall_ns": 90717920,
+    "throughput_q_per_ns": 0.002207772407,
+    "fallbacks": 0,
+    "probes": 513205,
+    "iters": 10,
+    "tsc_ghz": 3.094257516,
+    "loadavg_1m": 1.53,
+    "build_ms": 199.0075
+   }
+  },
+  {
+   "dataset": "books_200M_uint64",
+   "index": "eytzinger",
+   "k": 32,
+   "kind": "existing",
+   "shape": "serialized",
+   "group": "fill",
+   "ok": true,
+   "baseline_counters": {
+    "cycles:u": "3868533166",
+    "ls_not_halted_cyc": "4579756112",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3205665155",
+    "ls_l1_d_tlb_miss.all": "1967523"
+   },
+   "measure_counters": {
+    "cycles:u": "4109372490",
+    "ls_not_halted_cyc": "4823386935",
+    "ls_dmnd_fills_from_sys.ext_cache_local": "0",
+    "ls_dispatch.ld_dispatch": "3381846673",
+    "ls_l1_d_tlb_miss.all": "4277774"
+   },
+   "counters_per_iter": {
+    "cycles:u": 24083932.4,
+    "ls_not_halted_cyc": 24363082.3,
+    "ls_dmnd_fills_from_sys.ext_cache_local": 0,
+    "ls_dispatch.ld_dispatch": 17618151.8,
+    "ls_l1_d_tlb_miss.all": 231025.1
+   },
+   "inner": {
+    "dataset": "books_200M_uint64",
+    "n": 50000000,
+    "index": "eytzinger",
+    "label": "eytzinger",
+    "k": 32,
+    "kind": "existing",
+    "shape": "serialized",
+    "count": 20000,
+    "mean_ns": 10957.21338,
+    "p50_ns": 10933.25445,
+    "p95_ns": 12993.17055,
+    "p99_ns": 19465.25043,
+    "wall_ns": 83488374,
+    "throughput_q_per_ns": 0.002396926011,
+    "fallbacks": 0,
+    "probes": 513205,
+    "iters": 10,
+    "tsc_ghz": 3.094257082,
+    "loadavg_1m": 2.13,
+    "build_ms": 197.511672
+   }
+  }
+ ]
 }

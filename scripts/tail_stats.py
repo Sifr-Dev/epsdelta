@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 2 tail-latency analysis (Epsilon Delta).
+"""Tail-latency analysis (Epsilon Delta).
 
 Reads the raw per-query samples produced by ``scripts/run_tail.sh``
 (harness ``--mode tail``: every sampled query is verified against the
@@ -317,7 +317,7 @@ def write_proof(summary: pd.DataFrame, meta: pd.DataFrame, path: Path) -> None:
         "python": platform.python_version(),
         "git": git_info(),
         "protocol": {
-            "experiment": "Phase 2 tail latency (per-query sampling)",
+            "experiment": "Per-query tail latency (per-query sampling)",
             "harness_mode": "epsdelta_benchmark --mode tail",
             "driver": "scripts/run_tail.sh",
             "analysis": "scripts/tail_stats.py",

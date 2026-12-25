@@ -1,9 +1,20 @@
-{"schema": "epsdelta.falsify.window/1", "window": "h3_thp_always2",
- "git_sha": "30c2fc10b98bac5aebd5c38a2163c850e1cbbe2e", "git_branch": "frontier/falsify",
- "start": "2026-12-23T00:49:15Z", "end": "2026-12-23T00:50:18Z", "rc": 0,
+{
+ "schema": "epsdelta.falsify.window/1",
+ "window": "h3_thp_always2",
+ "git_sha": "30c2fc10b98bac5aebd5c38a2163c850e1cbbe2e",
+ "git_branch": "frontier/falsify",
+ "start": "2026-12-23T00:49:15Z",
+ "end": "2026-12-23T00:50:18Z",
+ "rc": 0,
  "pinned_cpu": 2,
- "governor_before": "powersave", "governor_during": "performance",
- "epp_before": "power", "epp_during": "performance",
- "loadavg_before": "2.11 1.94 1.74", "loadavg_after": "1.87 1.92 1.75",
- "freq_khz_before": 2042535, "freq_khz_after": 2084125,
- "nproc": 16, "log": "/home/sifr/.capy/work/eps-W5-falsify/artifacts/proofs/frontier/falsify/windows/h3_thp_always2.log"}
+ "governor_before": "powersave",
+ "governor_during": "performance",
+ "epp_before": "power",
+ "epp_during": "performance",
+ "loadavg_before": "2.11 1.94 1.74",
+ "loadavg_after": "1.87 1.92 1.75",
+ "freq_khz_before": 2042535,
+ "freq_khz_after": 2084125,
+ "nproc": 16,
+ "log": "artifacts/proofs/frontier/falsify/windows/h3_thp_always2.log"
+}

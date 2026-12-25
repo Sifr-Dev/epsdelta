@@ -8,8 +8,8 @@
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-LOCK=/home/sifr/.capy/work/epsdelta-bench.lock
-DATA=/home/sifr/.capy/work/epsdelta-data
+LOCK=${EPSDELTA_LOCK:-/tmp/epsdelta-bench.lock}
+DATA=${EPSDELTA_DATA_DIR:-$ROOT/data/sosd}
 PIN_CORE=${PIN_CORE:-2}
 REPS=${REPS:-5}
 QUERIES=${QUERIES:-100000}

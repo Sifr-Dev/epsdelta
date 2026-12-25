@@ -1,121 +1,203 @@
 {
-  "tool": "epsdelta_tail_verify",
-  "host": "mobilis",
-  "protocol": {
-    "purpose": "controlled check of the RMI-vs-binary tail-latency reversal (fb, osm_cellids)",
-    "queries_per_kind": 100000,
-    "seed": 42,
-    "batch_reps": 1,
-    "indexes": {"binary": "binary", "rmi": "buckets=16384;mode=binary"},
-    "modes": {
-      "serialized_lfence_rdtsc": "per-query lfence+rdtsc bracket (production tail-mode timer shape; fenced samples cannot overlap across queries)",
-      "serialized_rdtsc_plain": "per-query rdtsc bracket without lfence (CPU may overlap timer reads with the lookup; isolates the fence's contribution)",
-      "pipelined_batch": "steady_clock over the full query loop (batch shape), median of rep means"
-    },
-    "warming": "oracle verification pass over the same query set immediately precedes the timing modes, identically for both indexes; modes run in fixed order A, B, C on the same built index, so the only difference between them is the timing shape",
-    "timer": {"x86": true, "tsc_ghz": 3.094141621, "ns_per_tick": 0.3231914122},
-    "null_overhead_ns": {"lfence_pair": 29.914435, "plain_pair": 15.971248},
-    "correctness_gate": "every query verified against the std::lower_bound oracle before timing; the run aborts on any mismatch",
-    "percentile_method": "linear interpolation on sorted raw samples"
+ "tool": "epsdelta_tail_verify",
+ "host": "benchmark-host",
+ "protocol": {
+  "purpose": "controlled check of the RMI-vs-binary tail-latency reversal (fb, osm_cellids)",
+  "queries_per_kind": 100000,
+  "seed": 42,
+  "batch_reps": 1,
+  "indexes": {
+   "binary": "binary",
+   "rmi": "buckets=16384;mode=binary"
   },
-  "results": [
-    {
-      "dataset": "osm_cellids_200M_uint64",
-      "n": 200000000,
-      "index": "binary",
-      "config": "binary",
-      "query_kind": "existing",
-      "build_ms": 208.935204,
-      "n_samples": 100000,
-      "verify_mismatches": 0,
-      "serialized_lfence_rdtsc": {"p50": 721.363232, "p95": 1172.215252, "p99": 1482.802199, "mean": 753.8289858},
-      "serialized_rdtsc_plain": {"p50": 691.3064307, "p95": 1142.158451, "p99": 1442.823421, "mean": 721.4298773},
-      "pipelined_batch": {"median_of_rep_means": 439.80216, "rep_means": [439.80216]},
-      "ratios": {"lfence_p50_over_batch": 1.640199384, "plain_p50_over_batch": 1.571857743}
-    },
-    {
-      "dataset": "osm_cellids_200M_uint64",
-      "n": 200000000,
-      "index": "binary",
-      "config": "binary",
-      "query_kind": "missing",
-      "build_ms": 208.935204,
-      "n_samples": 100000,
-      "verify_mismatches": 0,
-      "serialized_lfence_rdtsc": {"p50": 661.2496293, "p95": 1051.988047, "p99": 1312.480325, "mean": 689.7566018},
-      "serialized_rdtsc_plain": {"p50": 651.2306956, "p95": 1081.721657, "p99": 1362.574994, "mean": 682.3688372},
-      "pipelined_batch": {"median_of_rep_means": 424.81103, "rep_means": [424.81103]},
-      "ratios": {"lfence_p50_over_batch": 1.556573588, "plain_p50_over_batch": 1.53298914}
-    },
-    {
-      "dataset": "osm_cellids_200M_uint64",
-      "n": 200000000,
-      "index": "rmi",
-      "config": "buckets=16384;mode=binary",
-      "query_kind": "existing",
-      "build_ms": 3809.097745,
-      "n_samples": 100000,
-      "verify_mismatches": 0,
-      "serialized_lfence_rdtsc": {"p50": 611.1549605, "p95": 981.8555102, "p99": 1252.366722, "mean": 640.1169929},
-      "serialized_rdtsc_plain": {"p50": 581.0981591, "p95": 941.7797751, "p99": 1182.234186, "mean": 610.3286764},
-      "pipelined_batch": {"median_of_rep_means": 575.02225, "rep_means": [575.02225]},
-      "ratios": {"lfence_p50_over_batch": 1.062837065, "plain_p50_over_batch": 1.01056639}
-    },
-    {
-      "dataset": "osm_cellids_200M_uint64",
-      "n": 200000000,
-      "index": "rmi",
-      "config": "buckets=16384;mode=binary",
-      "query_kind": "missing",
-      "build_ms": 3809.097745,
-      "n_samples": 100000,
-      "verify_mismatches": 0,
-      "serialized_lfence_rdtsc": {"p50": 601.1360267, "p95": 961.8176427, "p99": 1232.328855, "mean": 626.8642479},
-      "serialized_rdtsc_plain": {"p50": 581.0981591, "p95": 951.7987089, "p99": 1212.290987, "mean": 609.1696118},
-      "pipelined_batch": {"median_of_rep_means": 567.88517, "rep_means": [567.88517]},
-      "ratios": {"lfence_p50_over_batch": 1.058552078, "plain_p50_over_batch": 1.023267009}
-    }
-  ],
-  "checks": {
-    "osm_cellids_200M_uint64_existing": {
-      "rmi_p50_lfence": 611.1549605,
-      "binary_p50_lfence": 721.363232,
-      "reversal_lfence_p50": true,
-      "reversal_gap_lfence_p50_ns": 110.2082716,
-      "rmi_p99_lfence": 1252.366722,
-      "binary_p99_lfence": 1482.802199,
-      "reversal_lfence_p99": true,
-      "rmi_p50_plain": 581.0981591,
-      "binary_p50_plain": 691.3064307,
-      "reversal_plain_p50": true,
-      "reversal_gap_plain_p50_ns": 110.2082716,
-      "rmi_batch": 575.02225,
-      "binary_batch": 439.80216,
-      "batch_favors_binary": true,
-      "binary_lfence_p50_over_batch": 1.640199384,
-      "rmi_lfence_p50_over_batch": 1.062837065,
-      "null_overhead_lfence_ns": 29.914435,
-      "overhead_below_reversal_gap": true
-    },
-    "osm_cellids_200M_uint64_missing": {
-      "rmi_p50_lfence": 601.1360267,
-      "binary_p50_lfence": 661.2496293,
-      "reversal_lfence_p50": true,
-      "reversal_gap_lfence_p50_ns": 60.11360267,
-      "rmi_p99_lfence": 1232.328855,
-      "binary_p99_lfence": 1312.480325,
-      "reversal_lfence_p99": true,
-      "rmi_p50_plain": 581.0981591,
-      "binary_p50_plain": 651.2306956,
-      "reversal_plain_p50": true,
-      "reversal_gap_plain_p50_ns": 70.13253645,
-      "rmi_batch": 567.88517,
-      "binary_batch": 424.81103,
-      "batch_favors_binary": true,
-      "binary_lfence_p50_over_batch": 1.556573588,
-      "rmi_lfence_p50_over_batch": 1.058552078,
-      "null_overhead_lfence_ns": 29.914435,
-      "overhead_below_reversal_gap": true
-    }
+  "modes": {
+   "serialized_lfence_rdtsc": "per-query lfence+rdtsc bracket (production tail-mode timer shape; fenced samples cannot overlap across queries)",
+   "serialized_rdtsc_plain": "per-query rdtsc bracket without lfence (CPU may overlap timer reads with the lookup; isolates the fence's contribution)",
+   "pipelined_batch": "steady_clock over the full query loop (batch shape), median of rep means"
+  },
+  "warming": "oracle verification pass over the same query set immediately precedes the timing modes, identically for both indexes; modes run in fixed order A, B, C on the same built index, so the only difference between them is the timing shape",
+  "timer": {
+   "x86": true,
+   "tsc_ghz": 3.094141621,
+   "ns_per_tick": 0.3231914122
+  },
+  "null_overhead_ns": {
+   "lfence_pair": 29.914435,
+   "plain_pair": 15.971248
+  },
+  "correctness_gate": "every query verified against the std::lower_bound oracle before timing; the run aborts on any mismatch",
+  "percentile_method": "linear interpolation on sorted raw samples"
+ },
+ "results": [
+  {
+   "dataset": "osm_cellids_200M_uint64",
+   "n": 200000000,
+   "index": "binary",
+   "config": "binary",
+   "query_kind": "existing",
+   "build_ms": 208.935204,
+   "n_samples": 100000,
+   "verify_mismatches": 0,
+   "serialized_lfence_rdtsc": {
+    "p50": 721.363232,
+    "p95": 1172.215252,
+    "p99": 1482.802199,
+    "mean": 753.8289858
+   },
+   "serialized_rdtsc_plain": {
+    "p50": 691.3064307,
+    "p95": 1142.158451,
+    "p99": 1442.823421,
+    "mean": 721.4298773
+   },
+   "pipelined_batch": {
+    "median_of_rep_means": 439.80216,
+    "rep_means": [
+     439.80216
+    ]
+   },
+   "ratios": {
+    "lfence_p50_over_batch": 1.640199384,
+    "plain_p50_over_batch": 1.571857743
+   }
+  },
+  {
+   "dataset": "osm_cellids_200M_uint64",
+   "n": 200000000,
+   "index": "binary",
+   "config": "binary",
+   "query_kind": "missing",
+   "build_ms": 208.935204,
+   "n_samples": 100000,
+   "verify_mismatches": 0,
+   "serialized_lfence_rdtsc": {
+    "p50": 661.2496293,
+    "p95": 1051.988047,
+    "p99": 1312.480325,
+    "mean": 689.7566018
+   },
+   "serialized_rdtsc_plain": {
+    "p50": 651.2306956,
+    "p95": 1081.721657,
+    "p99": 1362.574994,
+    "mean": 682.3688372
+   },
+   "pipelined_batch": {
+    "median_of_rep_means": 424.81103,
+    "rep_means": [
+     424.81103
+    ]
+   },
+   "ratios": {
+    "lfence_p50_over_batch": 1.556573588,
+    "plain_p50_over_batch": 1.53298914
+   }
+  },
+  {
+   "dataset": "osm_cellids_200M_uint64",
+   "n": 200000000,
+   "index": "rmi",
+   "config": "buckets=16384;mode=binary",
+   "query_kind": "existing",
+   "build_ms": 3809.097745,
+   "n_samples": 100000,
+   "verify_mismatches": 0,
+   "serialized_lfence_rdtsc": {
+    "p50": 611.1549605,
+    "p95": 981.8555102,
+    "p99": 1252.366722,
+    "mean": 640.1169929
+   },
+   "serialized_rdtsc_plain": {
+    "p50": 581.0981591,
+    "p95": 941.7797751,
+    "p99": 1182.234186,
+    "mean": 610.3286764
+   },
+   "pipelined_batch": {
+    "median_of_rep_means": 575.02225,
+    "rep_means": [
+     575.02225
+    ]
+   },
+   "ratios": {
+    "lfence_p50_over_batch": 1.062837065,
+    "plain_p50_over_batch": 1.01056639
+   }
+  },
+  {
+   "dataset": "osm_cellids_200M_uint64",
+   "n": 200000000,
+   "index": "rmi",
+   "config": "buckets=16384;mode=binary",
+   "query_kind": "missing",
+   "build_ms": 3809.097745,
+   "n_samples": 100000,
+   "verify_mismatches": 0,
+   "serialized_lfence_rdtsc": {
+    "p50": 601.1360267,
+    "p95": 961.8176427,
+    "p99": 1232.328855,
+    "mean": 626.8642479
+   },
+   "serialized_rdtsc_plain": {
+    "p50": 581.0981591,
+    "p95": 951.7987089,
+    "p99": 1212.290987,
+    "mean": 609.1696118
+   },
+   "pipelined_batch": {
+    "median_of_rep_means": 567.88517,
+    "rep_means": [
+     567.88517
+    ]
+   },
+   "ratios": {
+    "lfence_p50_over_batch": 1.058552078,
+    "plain_p50_over_batch": 1.023267009
+   }
   }
+ ],
+ "checks": {
+  "osm_cellids_200M_uint64_existing": {
+   "rmi_p50_lfence": 611.1549605,
+   "binary_p50_lfence": 721.363232,
+   "reversal_lfence_p50": true,
+   "reversal_gap_lfence_p50_ns": 110.2082716,
+   "rmi_p99_lfence": 1252.366722,
+   "binary_p99_lfence": 1482.802199,
+   "reversal_lfence_p99": true,
+   "rmi_p50_plain": 581.0981591,
+   "binary_p50_plain": 691.3064307,
+   "reversal_plain_p50": true,
+   "reversal_gap_plain_p50_ns": 110.2082716,
+   "rmi_batch": 575.02225,
+   "binary_batch": 439.80216,
+   "batch_favors_binary": true,
+   "binary_lfence_p50_over_batch": 1.640199384,
+   "rmi_lfence_p50_over_batch": 1.062837065,
+   "null_overhead_lfence_ns": 29.914435,
+   "overhead_below_reversal_gap": true
+  },
+  "osm_cellids_200M_uint64_missing": {
+   "rmi_p50_lfence": 601.1360267,
+   "binary_p50_lfence": 661.2496293,
+   "reversal_lfence_p50": true,
+   "reversal_gap_lfence_p50_ns": 60.11360267,
+   "rmi_p99_lfence": 1232.328855,
+   "binary_p99_lfence": 1312.480325,
+   "reversal_lfence_p99": true,
+   "rmi_p50_plain": 581.0981591,
+   "binary_p50_plain": 651.2306956,
+   "reversal_plain_p50": true,
+   "reversal_gap_plain_p50_ns": 70.13253645,
+   "rmi_batch": 567.88517,
+   "binary_batch": 424.81103,
+   "batch_favors_binary": true,
+   "binary_lfence_p50_over_batch": 1.556573588,
+   "rmi_lfence_p50_over_batch": 1.058552078,
+   "null_overhead_lfence_ns": 29.914435,
+   "overhead_below_reversal_gap": true
+  }
+ }
 }

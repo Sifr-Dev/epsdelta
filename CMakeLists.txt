@@ -42,9 +42,6 @@ set(EPSDELTA_TLX_TAG "b6af589954fafd334f2f373b057a8886e1c6abc8") # v0.6.1 (peele
 if(DEFINED ENV{EPSDELTA_RETRY_HELPER})
     set(EPSDELTA_RETRY_HELPER "$ENV{EPSDELTA_RETRY_HELPER}"
         CACHE FILEPATH "Transient-failure retry helper used for dependency clones" FORCE)
-elseif(EXISTS "/home/sifr/.config/opencode/bin/retry")
-    set(EPSDELTA_RETRY_HELPER "/home/sifr/.config/opencode/bin/retry"
-        CACHE FILEPATH "Transient-failure retry helper used for dependency clones")
 else()
     set(EPSDELTA_RETRY_HELPER ""
         CACHE FILEPATH "Transient-failure retry helper used for dependency clones")
@@ -181,8 +178,8 @@ target_link_libraries(epsdelta_frontier PRIVATE epsdelta_core)
 add_executable(epsdelta_frontier_selftest tests/frontier_selftest.cpp)
 target_link_libraries(epsdelta_frontier_selftest PRIVATE epsdelta_core)
 
-# Track B (execution-layer co-design: SIMD last mile, group prefetch,
-# cache-line-aware epsilon). New targets only, same rule: nothing above moves.
+# Execution-layer kernels (SIMD last mile, group prefetch, cache-line-aware
+# epsilon). New targets only, same rule: nothing above moves.
 #
 # The B1 last mile is AVX2 code. -mavx2 is applied to these two targets alone
 # so the rest of the project keeps building for the generic x86-64 baseline;
@@ -196,11 +193,11 @@ target_link_libraries(epsdelta_frontier_kernels PRIVATE epsdelta_core)
 add_executable(epsdelta_frontier_kernel_selftest tests/frontier_kernel_selftest.cpp)
 target_link_libraries(epsdelta_frontier_kernel_selftest PRIVATE epsdelta_core)
 if(EPSDELTA_HAS_MAVX2)
-    message(STATUS "epsdelta: Track B kernels built with -mavx2")
+    message(STATUS "epsdelta: execution-layer kernels built with -mavx2")
     target_compile_options(epsdelta_frontier_kernels PRIVATE -mavx2)
     target_compile_options(epsdelta_frontier_kernel_selftest PRIVATE -mavx2)
 else()
-    message(STATUS "epsdelta: -mavx2 unavailable, Track B kernels use the scalar fallback")
+    message(STATUS "epsdelta: -mavx2 unavailable, execution-layer kernels use the scalar fallback")
 endif()
 
 # Our targets only: strict warnings, optimised Release (no -march=native, so

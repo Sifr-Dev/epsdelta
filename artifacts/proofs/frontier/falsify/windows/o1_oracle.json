@@ -1,9 +1,20 @@
-{"schema": "epsdelta.falsify.window/1", "window": "o1_oracle",
- "git_sha": "30c2fc10b98bac5aebd5c38a2163c850e1cbbe2e", "git_branch": "frontier/falsify",
- "start": "2026-12-23T00:51:01Z", "end": "2026-12-23T00:52:17Z", "rc": 0,
+{
+ "schema": "epsdelta.falsify.window/1",
+ "window": "o1_oracle",
+ "git_sha": "30c2fc10b98bac5aebd5c38a2163c850e1cbbe2e",
+ "git_branch": "frontier/falsify",
+ "start": "2026-12-23T00:51:01Z",
+ "end": "2026-12-23T00:52:17Z",
+ "rc": 0,
  "pinned_cpu": 2,
- "governor_before": "powersave", "governor_during": "performance",
- "epp_before": "power", "epp_during": "performance",
- "loadavg_before": "1.66 1.85 1.73", "loadavg_after": "1.67 1.77 1.71",
- "freq_khz_before": 2046023, "freq_khz_after": 1394851,
- "nproc": 16, "log": "/home/sifr/.capy/work/eps-W5-falsify/artifacts/proofs/frontier/falsify/windows/o1_oracle.log"}
+ "governor_before": "powersave",
+ "governor_during": "performance",
+ "epp_before": "power",
+ "epp_during": "performance",
+ "loadavg_before": "1.66 1.85 1.73",
+ "loadavg_after": "1.67 1.77 1.71",
+ "freq_khz_before": 2046023,
+ "freq_khz_after": 1394851,
+ "nproc": 16,
+ "log": "artifacts/proofs/frontier/falsify/windows/o1_oracle.log"
+}

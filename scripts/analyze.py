@@ -265,7 +265,7 @@ def load_results(results_dir: Path) -> pd.DataFrame:
     csv_paths = sorted(results_dir.glob("*.csv"))
     # summary.csv is our own output; never ingest it as raw input.
     csv_paths = [p for p in csv_paths if p.name != "summary.csv"]
-    # tail_latency_*.csv are outputs of the separate Phase 2 tail pipeline
+    # tail_latency_*.csv are outputs of the separate tail-latency pipeline
     # (scripts/run_tail.sh + scripts/tail_stats.py), not benchmark
     # repetitions; ingesting them would mix per-query samples into the
     # 7-repetition groups and corrupt summary/wilcoxon.

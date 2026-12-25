@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 2 tail-latency driver: per-query latency sampling at full deduped N
+# Tail-latency driver: per-query latency sampling at full deduped N
 # (held-out seed 42, main configurations) for the SOSD datasets present in
 # data/raw/. One dataset per harness invocation to bound RAM.
 #

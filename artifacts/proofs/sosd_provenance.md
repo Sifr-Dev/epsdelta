@@ -9,11 +9,11 @@ live HTTP `Content-Range` header, or a local `stat`/`md5sum`/`sha256sum` run,
 nothing is estimated or recalled from memory.
 
 - Date (host clock at probe time): 2026-12-14, +02:00 (`date -Is` → `2026-12-14T04:45:46+02:00`)
-- Host: `mobilis`; disk `/home/sifr` 476G total / 136G free at start; RAM 15Gi
-  (5.6Gi used, 1.7Gi free, 9.1Gi buff/cache), one dataset at a time, streamed.
+- Host: `benchmark-host`; RAM 15Gi (5.6Gi used, 1.7Gi free, 9.1Gi buff/cache),
+  one dataset at a time, streamed.
 - Tools: `curl 8.23.0`, `zstd 1.6.0` (`/usr/bin/zstd`, `/usr/bin/unzstd` present),
   `python3 3.14.10`, `md5sum`/`sha256sum`/`stat` present, `shellcheck` present.
-- Pre-existing cache search (bounded): `find /home/sifr -maxdepth 4` for
+- Pre-existing cache search (bounded): `find $HOME -maxdepth 4` for
   `*books*`, `*osm_cellids*`, `*wiki_ts*`, `*sosd*`, `*fb_200m*` found **no**
   cached SOSD dataset (only unrelated `sifr-dev/...books...` files).
 
@@ -136,7 +136,7 @@ Consequences for this repo's scripts:
 Behaviour: `curl -L -C - --fail --retry 5 --retry-all-errors` into
 `data/raw/<name>.zst.part` (resumable across runs; Dataverse/S3 honours
 `Range`, §2), wrapped in the host retry helper **if present**
-(`/home/sifr/.config/opencode/bin/retry --max-attempts ${SOSD_RETRY_MAX_ATTEMPTS:-5}`).
+via `EPSDELTA_RETRY_HELPER` (`$EPSDELTA_RETRY_HELPER --max-attempts ${SOSD_RETRY_MAX_ATTEMPTS:-5}`).
 On completion the `.part` is promoted to `<name>.zst` only after exact size +
 Dataverse MD5 (§1) verification; its SHA256 is logged to
 `data/raw/SOSD_DOWNLOAD_LOG.txt`. An already-complete valid `.zst` is skipped.

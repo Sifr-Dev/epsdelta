@@ -138,7 +138,7 @@ def main():
         vals[f"ResBreakEven{tag}"] = "never (slower per query)" if b is None else f"{b:,.0f}"
         vals[f"Res{tag}PGMMaxErr"] = "64"
 
-    # Phase 2 tail-latency macros (Section "Tail latency (Phase 2)"):
+    # Tail-latency macros (Section "Per-query tail latency"):
     # existing-query percentiles from results/tail_latency_summary.csv
     # (scripts/run_tail.sh + scripts/tail_stats.py), calibration ranges from
     # results/tail_metadata.jsonl. Only the macros the prose actually uses
@@ -209,7 +209,7 @@ def main():
         print("WARNING: results/tail_latency_summary.csv missing; "
               "tail macros keep their committed values", file=sys.stderr)
 
-    # Phase 2 tail-reversal verification macros (controlled three-shape check:
+    # Tail-reversal verification macros (controlled three-shape check:
     # serialized lfence+rdtsc, serialized plain rdtsc, pipelined batch) from
     # results/tail_reversal_verify.json (src/tail_verify.cpp). Existing-query
     # checks per dataset. Used only for ordering / overhead / ratio claims.

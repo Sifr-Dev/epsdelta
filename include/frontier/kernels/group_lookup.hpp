@@ -1,6 +1,6 @@
 #pragma once
 
-// Track B, variant B2: execution-layer kernels over a learned index.
+// Execution-layer kernel, variant B2: grouped kernels over a learned index.
 //
 // Three engines, all exact lower_bound:
 //
@@ -207,7 +207,7 @@ struct PhasedKernel {
         while (i < nq) {
             const std::size_t g = std::min(k, nq - i);
             pf.reset();
-            // Phase 1: stage 1 for every lane.
+            // Stage 1: stage 1 for every lane.
             const std::uint64_t t_m0 = read_timer_relaxed();
             for (std::size_t l = 0; l < g; ++l) {
                 timer->start(l);
@@ -216,7 +216,7 @@ struct PhasedKernel {
                 done[l] = s1[l].resolved;
             }
             const std::uint64_t t_m1 = read_timer_relaxed();
-            // Phase 2: prefetch every line of every unresolved lane's window.
+            // Stage 2: prefetch every line of every unresolved lane's window.
             if constexpr (kPrefetch) {
                 for (std::size_t l = 0; l < g; ++l) {
                     if (!done[l]) {
@@ -226,7 +226,7 @@ struct PhasedKernel {
                 }
             }
             const std::uint64_t t_p1 = read_timer_relaxed();
-            // Phase 3: SIMD last mile for every lane.
+            // Stage 3: SIMD last mile for every lane.
             for (std::size_t l = 0; l < g; ++l) {
                 std::size_t v = 0;
                 if (done[l]) {
@@ -260,7 +260,7 @@ struct PhasedKernel {
 // B4: model-stage pipelining
 // ---------------------------------------------------------------------------
 //
-// The attribution (docs/frontier_track_b.md section on the model stage) says
+// The model-stage attribution says
 // stage 1 is memory bound: its cost scales with the size of the segment table
 // and is flat in k, i.e. it is a dependent load chain that saturates whatever
 // concurrency the core offers before the window search even starts. In the

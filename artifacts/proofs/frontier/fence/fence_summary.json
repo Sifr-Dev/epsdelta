@@ -9,7 +9,7 @@
   "timestamp": "2026-12-24T11:46:31Z",
   "end": "2026-12-24T11:51:38Z",
   "rc": 0,
-  "hostname": "mobilis",
+  "hostname": "benchmark-host",
   "nproc": 16,
   "pinned_cpu": 2,
   "governor_before": "performance",
@@ -22,7 +22,6 @@
   "loadavg_after": "1.67 1.13 0.70",
   "loadavg_1m_before": 0.22,
   "max_competitor_pcpu_before": 4.8,
-  "max_competitor_args_before": "irq/76-rtw89_pci",
   "scaling_cur_freq_khz_before": {
    "min": 1097346,
    "max": 4518949

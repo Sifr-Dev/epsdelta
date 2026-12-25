@@ -2,9 +2,7 @@
 
 Everything here was written by the committed harnesses (`epsdelta_frontier`,
 `epsdelta_frontier_kernels`) or by `scripts/falsify_skew.cpp`, inside the
-exclusive measurement lock, at git 30c2fc1 (branch `frontier/falsify`). The
-write-up is `docs/frontier_falsification.md`; the analysis that turns these
-receipts into the tables is `scripts/falsify_analyze.py`, and its machine-readable
+exclusive measurement lock, at git 30c2fc1 (branch `frontier/falsify`). The analysis that turns these receipts into the tables is `scripts/falsify_analyze.py`, and its machine-readable
 output is in `analysis/`.
 
 Naming: `<window>_<arm>_<dataset>_<n>[<variant>].json`.

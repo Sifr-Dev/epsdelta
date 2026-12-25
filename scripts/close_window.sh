@@ -3,7 +3,7 @@
 #
 # One exclusive measurement window for the close-out thread. Identical to
 # scripts/cause_window.sh except in one respect: it does not refuse to start on
-# a busy host. The Captain's 2026-12-23 ruling for this thread puts the
+# a busy host. The recorded 2026-12-23 gate policy puts the
 # admission decision inside the window, in scripts/close_window_payload.py,
 # which requires cpu2 and cpu3 to be at most 5 percent busy for twelve
 # consecutive samples and no foreign process above 15 percent, and writes every
@@ -20,7 +20,7 @@ set -uo pipefail
 
 NAME=${1:?usage: cause_window.sh NAME < cmd-file}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-LOCK=/home/sifr/.capy/work/epsdelta-bench.lock
+LOCK=${EPSDELTA_LOCK:-/tmp/epsdelta-bench.lock}
 PIN_CORE=${PIN_CORE:-2}
 OUTDIR=$ROOT/artifacts/proofs/frontier/close/windows
 mkdir -p "$OUTDIR"

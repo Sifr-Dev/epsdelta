@@ -1,32 +1,334 @@
 {
-  "schema": "epsdelta.frontier.perf/1",
-  "tag": "",
-  "metadata": {"timestamp": "2026-12-23T00:20:35Z", "hostname": "mobilis", "loadavg": "1.24 1.56 1.48 3/1313 356934", "git_sha": "ec1c018cbf7823eaa18ed3d112f4798d6cd50c0e", "git_branch": "frontier/track-b", "governor": "performance", "epp": "performance", "queries": 20000, "iters": 3, "perf_reps": 3, "n": 50000000, "seed": 42, "pinned_cpu": 2},
-  "notes": "counters_per_iter = (measure - baseline)/iters; the baseline run loads, builds and warms with perf_iters 0 (no measured loop)",
-  "records": [
-    {"dataset": "fb_200M_uint64", "kernel": "pgm", "k": 1, "group": "core", "ok": true, "counters_per_iter": {"cycles:u": 2.61992e+06, "instructions": 3.69026e+06, "ls_mab_alloc.all_allocations": 194515}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "pgm", "k": 1, "ns_per_query": 100.607, "resolved_fraction": 0, "window_keys_mean": 130}]}
-},
-    {"dataset": "fb_200M_uint64", "kernel": "pgm", "k": 1, "group": "mem", "ok": true, "counters_per_iter": {"cycles:u": "unavailable", "ls_dmnd_fills_from_sys.mem_io_local": "unavailable", "ls_l1_d_tlb_miss.all": 14893.7}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "pgm", "k": 1, "ns_per_query": 99.7627, "resolved_fraction": 0, "window_keys_mean": 130}]}
-},
-    {"dataset": "fb_200M_uint64", "kernel": "pgm", "k": 32, "group": "core", "ok": true, "counters_per_iter": {"cycles:u": "unavailable", "instructions": 3.12615e+06, "ls_mab_alloc.all_allocations": 208264}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "pgm", "k": 32, "ns_per_query": 84.6955, "resolved_fraction": 0, "window_keys_mean": 130}]}
-},
-    {"dataset": "fb_200M_uint64", "kernel": "pgm", "k": 32, "group": "mem", "ok": true, "counters_per_iter": {"cycles:u": 5.17772e+06, "ls_dmnd_fills_from_sys.mem_io_local": 3642.33, "ls_l1_d_tlb_miss.all": 12245.3}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "pgm", "k": 32, "ns_per_query": 92.5932, "resolved_fraction": 0, "window_keys_mean": 130}]}
-},
-    {"dataset": "fb_200M_uint64", "kernel": "rmiroot", "k": 1, "group": "core", "ok": true, "counters_per_iter": {"cycles:u": 3.10888e+06, "instructions": 4.11715e+06, "ls_mab_alloc.all_allocations": 33387.3}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "rmiroot", "k": 1, "ns_per_query": 117.499, "resolved_fraction": 0, "window_keys_mean": 907.313}]}
-},
-    {"dataset": "fb_200M_uint64", "kernel": "rmiroot", "k": 1, "group": "mem", "ok": true, "counters_per_iter": {"cycles:u": 6.72085e+06, "ls_dmnd_fills_from_sys.mem_io_local": 15181.3, "ls_l1_d_tlb_miss.all": 19029}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "rmiroot", "k": 1, "ns_per_query": 128.392, "resolved_fraction": 0, "window_keys_mean": 907.313}]}
-},
-    {"dataset": "fb_200M_uint64", "kernel": "rmiroot", "k": 32, "group": "core", "ok": true, "counters_per_iter": {"cycles:u": "unavailable", "instructions": 6.63547e+06, "ls_mab_alloc.all_allocations": 9653.67}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "rmiroot", "k": 32, "ns_per_query": 130.177, "resolved_fraction": 0, "window_keys_mean": 907.313}]}
-},
-    {"dataset": "fb_200M_uint64", "kernel": "rmiroot", "k": 32, "group": "mem", "ok": true, "counters_per_iter": {"cycles:u": 1.12996e+07, "ls_dmnd_fills_from_sys.mem_io_local": 42924.3, "ls_l1_d_tlb_miss.all": 17481.7}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "rmiroot", "k": 32, "ns_per_query": 119.963, "resolved_fraction": 0, "window_keys_mean": 907.313}]}
-},
-    {"dataset": "fb_200M_uint64", "kernel": "alu", "k": 1, "group": "core", "ok": true, "counters_per_iter": {"cycles:u": 1.59053e+06, "instructions": 2.87701e+06, "ls_mab_alloc.all_allocations": 68277}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "alu", "k": 1, "ns_per_query": 28.2759, "resolved_fraction": 0, "window_keys_mean": 0}]}
-},
-    {"dataset": "fb_200M_uint64", "kernel": "alu", "k": 1, "group": "mem", "ok": true, "counters_per_iter": {"cycles:u": 8.66965e+06, "ls_dmnd_fills_from_sys.mem_io_local": 19432.3, "ls_l1_d_tlb_miss.all": 3436}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "alu", "k": 1, "ns_per_query": 27.9733, "resolved_fraction": 0, "window_keys_mean": 0}]}
-},
-    {"dataset": "fb_200M_uint64", "kernel": "alu", "k": 32, "group": "core", "ok": true, "counters_per_iter": {"cycles:u": "unavailable", "instructions": 1.79187e+06, "ls_mab_alloc.all_allocations": "unavailable"}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "alu", "k": 32, "ns_per_query": 21.4307, "resolved_fraction": 0, "window_keys_mean": 0}]}
-},
-    {"dataset": "fb_200M_uint64", "kernel": "alu", "k": 32, "group": "mem", "ok": true, "counters_per_iter": {"cycles:u": "unavailable", "ls_dmnd_fills_from_sys.mem_io_local": 16320.7, "ls_l1_d_tlb_miss.all": "unavailable"}, "inner": {"dataset": "fb_200M_uint64", "n": 50000000, "iters": 3, "probes": [{"family": "alu", "k": 32, "ns_per_query": 21.5491, "resolved_fraction": 0, "window_keys_mean": 0}]}
-}
-  ]
+ "schema": "epsdelta.frontier.perf/1",
+ "tag": "",
+ "metadata": {
+  "timestamp": "2026-12-23T00:20:35Z",
+  "hostname": "benchmark-host",
+  "loadavg": "1.24 1.56 1.48 3/1313 356934",
+  "git_sha": "ec1c018cbf7823eaa18ed3d112f4798d6cd50c0e",
+  "git_branch": "frontier/track-b",
+  "governor": "performance",
+  "epp": "performance",
+  "queries": 20000,
+  "iters": 3,
+  "perf_reps": 3,
+  "n": 50000000,
+  "seed": 42,
+  "pinned_cpu": 2
+ },
+ "notes": "counters_per_iter = (measure - baseline)/iters; the baseline run loads, builds and warms with perf_iters 0 (no measured loop)",
+ "records": [
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "pgm",
+   "k": 1,
+   "group": "core",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": 2619920.0,
+    "instructions": 3690260.0,
+    "ls_mab_alloc.all_allocations": 194515
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "pgm",
+      "k": 1,
+      "ns_per_query": 100.607,
+      "resolved_fraction": 0,
+      "window_keys_mean": 130
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "pgm",
+   "k": 1,
+   "group": "mem",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": "unavailable",
+    "ls_dmnd_fills_from_sys.mem_io_local": "unavailable",
+    "ls_l1_d_tlb_miss.all": 14893.7
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "pgm",
+      "k": 1,
+      "ns_per_query": 99.7627,
+      "resolved_fraction": 0,
+      "window_keys_mean": 130
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "pgm",
+   "k": 32,
+   "group": "core",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": "unavailable",
+    "instructions": 3126150.0,
+    "ls_mab_alloc.all_allocations": 208264
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "pgm",
+      "k": 32,
+      "ns_per_query": 84.6955,
+      "resolved_fraction": 0,
+      "window_keys_mean": 130
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "pgm",
+   "k": 32,
+   "group": "mem",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": 5177720.0,
+    "ls_dmnd_fills_from_sys.mem_io_local": 3642.33,
+    "ls_l1_d_tlb_miss.all": 12245.3
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "pgm",
+      "k": 32,
+      "ns_per_query": 92.5932,
+      "resolved_fraction": 0,
+      "window_keys_mean": 130
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "rmiroot",
+   "k": 1,
+   "group": "core",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": 3108880.0,
+    "instructions": 4117150.0,
+    "ls_mab_alloc.all_allocations": 33387.3
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "rmiroot",
+      "k": 1,
+      "ns_per_query": 117.499,
+      "resolved_fraction": 0,
+      "window_keys_mean": 907.313
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "rmiroot",
+   "k": 1,
+   "group": "mem",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": 6720850.0,
+    "ls_dmnd_fills_from_sys.mem_io_local": 15181.3,
+    "ls_l1_d_tlb_miss.all": 19029
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "rmiroot",
+      "k": 1,
+      "ns_per_query": 128.392,
+      "resolved_fraction": 0,
+      "window_keys_mean": 907.313
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "rmiroot",
+   "k": 32,
+   "group": "core",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": "unavailable",
+    "instructions": 6635470.0,
+    "ls_mab_alloc.all_allocations": 9653.67
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "rmiroot",
+      "k": 32,
+      "ns_per_query": 130.177,
+      "resolved_fraction": 0,
+      "window_keys_mean": 907.313
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "rmiroot",
+   "k": 32,
+   "group": "mem",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": 11299600.0,
+    "ls_dmnd_fills_from_sys.mem_io_local": 42924.3,
+    "ls_l1_d_tlb_miss.all": 17481.7
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "rmiroot",
+      "k": 32,
+      "ns_per_query": 119.963,
+      "resolved_fraction": 0,
+      "window_keys_mean": 907.313
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "alu",
+   "k": 1,
+   "group": "core",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": 1590530.0,
+    "instructions": 2877010.0,
+    "ls_mab_alloc.all_allocations": 68277
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "alu",
+      "k": 1,
+      "ns_per_query": 28.2759,
+      "resolved_fraction": 0,
+      "window_keys_mean": 0
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "alu",
+   "k": 1,
+   "group": "mem",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": 8669650.0,
+    "ls_dmnd_fills_from_sys.mem_io_local": 19432.3,
+    "ls_l1_d_tlb_miss.all": 3436
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "alu",
+      "k": 1,
+      "ns_per_query": 27.9733,
+      "resolved_fraction": 0,
+      "window_keys_mean": 0
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "alu",
+   "k": 32,
+   "group": "core",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": "unavailable",
+    "instructions": 1791870.0,
+    "ls_mab_alloc.all_allocations": "unavailable"
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "alu",
+      "k": 32,
+      "ns_per_query": 21.4307,
+      "resolved_fraction": 0,
+      "window_keys_mean": 0
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "fb_200M_uint64",
+   "kernel": "alu",
+   "k": 32,
+   "group": "mem",
+   "ok": true,
+   "counters_per_iter": {
+    "cycles:u": "unavailable",
+    "ls_dmnd_fills_from_sys.mem_io_local": 16320.7,
+    "ls_l1_d_tlb_miss.all": "unavailable"
+   },
+   "inner": {
+    "dataset": "fb_200M_uint64",
+    "n": 50000000,
+    "iters": 3,
+    "probes": [
+     {
+      "family": "alu",
+      "k": 32,
+      "ns_per_query": 21.5491,
+      "resolved_fraction": 0,
+      "window_keys_mean": 0
+     }
+    ]
+   }
+  }
+ ]
 }

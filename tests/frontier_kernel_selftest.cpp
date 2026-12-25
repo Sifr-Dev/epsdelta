@@ -1,4 +1,4 @@
-// Self-test for the Track B kernels. Every kernel and every source must be a
+// Self-test for the execution-layer kernels. Every kernel and every source must be a
 // bit-exact lower_bound before any timing number is trusted.
 //
 // What is checked:

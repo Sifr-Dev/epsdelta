@@ -392,10 +392,10 @@ int main(int argc, char** argv) {
     Tally tally;
     const std::vector<IndexConfig> configs = default_configs(opt.indexes);
 
-    // Phase 0 (always): SOSD count-header file handling.
+    // Stage 0 (always): SOSD count-header file handling.
     check_sosd_header_files(configs, tally);
 
-    // Phase 1: adversarial edge datasets.
+    // Stage 1: adversarial edge datasets.
     if (opt.files.empty()) {
         for (const auto& [name, data] : edge_datasets()) {
             ++tally.datasets;
@@ -407,7 +407,7 @@ int main(int argc, char** argv) {
         }
     }
 
-    // Phase 2: large datasets with >= --queries random queries each.
+    // Stage 2: large datasets with >= --queries random queries each.
     std::vector<std::pair<std::string, Keys>> datasets;
     if (!opt.files.empty()) {
         for (const std::string& f : opt.files) {

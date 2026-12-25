@@ -14,27 +14,27 @@
   {
    "pcpu": 98.6,
    "pid": 504975,
-   "args": "/opt/cuda/bin/../nvvm/bin/cicc --c++20 --static-host-stub --device-hidden-visibility --gnu_version=160201 --display_error_number --orig_src_file_name a100_kit/sifr_serve_cuda_runner.cu --orig_src_path_name /home/sifr/sifr-work/git/sifr-engine-private/a100_kit/sifr_serve_cuda_runner.cu --allow_manage"
+   "args": "cicc"
   },
   {
    "pcpu": 89.3,
    "pid": 504388,
-   "args": "/home/sifr/ternary-collapse/.venv/bin/python -m tcollapse.engine.train --config /home/sifr/ternary-collapse/configs/week1_mlp/m6_b158_naive.toml --dataset cifar10 --seed 256 --out-root /home/sifr/ternary-collapse/results/phase2_core --snapshot-epochs=-1,0,6,15,30,44,59"
+   "args": "python"
   },
   {
    "pcpu": 88.6,
    "pid": 504387,
-   "args": "/home/sifr/ternary-collapse/.venv/bin/python -m tcollapse.engine.train --config /home/sifr/ternary-collapse/configs/week1_mlp/m6_b158_naive.toml --dataset cifar10 --seed 256 --out-root /home/sifr/ternary-collapse/results/phase2_core --snapshot-epochs=-1,0,6,15,30,44,59"
+   "args": "python"
   },
   {
    "pcpu": 54.4,
    "pid": 504337,
-   "args": "/home/sifr/ternary-collapse/.venv/bin/python -m tcollapse.engine.train --config /home/sifr/ternary-collapse/configs/week1_mlp/m6_b158_naive.toml --dataset cifar10 --seed 256 --out-root /home/sifr/ternary-collapse/results/phase2_core --snapshot-epochs=-1,0,6,15,30,44,59"
+   "args": "python"
   },
   {
    "pcpu": 10.2,
    "pid": 2121,
-   "args": "/usr/bin/umbriel"
+   "args": "umbriel"
   }
  ],
  "rationale": "Per-query event counts are invariant to bandwidth contention even when the contention inflates per-access latency, and every latency comparison in a core_pair_only receipt is a paired delta and ratio between two indexes measured in the same window on the same query set, with the index order alternated every repetition so the pair is adjacent in time. A co-resident workload that never runs on cpu2 or cpu3 therefore cannot move the quoted quantities. Absolute ns from these windows are labelled co-resident and are never compared against the 50M or earlier full-N receipts.",
