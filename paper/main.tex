@@ -283,7 +283,7 @@
 % to k=64, serialized shape, existing keys, 50M-key prefix on four datasets;
 % dependent probes per query; per-lane latency and system throughput of
 % binary search at k=32 on books.
-% unavailable: <- artifacts/proofs/frontier/trackA/sweep_{books,fb,osm_cellids,wiki_ts}_n50m.json
+% unavailable: <- artifacts/proofs/frontier/sweeps/sweep_{books,fb,osm_cellids,wiki_ts}_n50m.json
 \newcommand{\FrKlaneBinGainLo}{2.27}
 \newcommand{\FrKlaneBinGainHi}{2.30}
 \newcommand{\FrKlaneBinGainR}{2.3}
@@ -299,7 +299,7 @@
 %
 % Section C, scale table, fb: PGM (eps=64) over binary, and the
 % binary/Eytzinger crossing.
-% unavailable: <- trackA/sweep_fb_n50m.json, trackA/sweep_fb_nfull.json,
+% unavailable: <- sweeps/sweep_fb_n50m.json, sweeps/sweep_fb_nfull.json,
 % falsify/analysis/C2_pgm_over_bin_fb_nfull_clean.json,
 % falsify/analysis/C1_bin_over_eytz_fb_nfull_clean.json
 \newcommand{\FrScalePgmBinFiftyKone}{1.77}
@@ -318,10 +318,10 @@
 \newcommand{\FrWorkGapKthirtytwo}{0.81}
 %
 % Section E, model-stage attribution, fb at n=50M, ns per query.
-% unavailable: <- trackB/modelprobe_fb_n50m.json,
-% trackB/modelprobe_fb_n{5000000,25000000,100000000}.json,
-% trackB/perf_model_fb_n50m.json, trackB/b4_fb_eps256.json,
-% trackB/headline_fb_eps64.json
+% unavailable: <- kernels/modelprobe_fb_n50m.json,
+% kernels/modelprobe_fb_n{5000000,25000000,100000000}.json,
+% kernels/perf_model_fb_n50m.json, kernels/b4_fb_eps256.json,
+% kernels/headline_fb_eps64.json
 \newcommand{\FrModelPgmNs}{86.7}
 \newcommand{\FrModelPgmNsLanes}{77.0}
 \newcommand{\FrModelKFlatGain}{11}
@@ -339,8 +339,8 @@
 %
 % Section F, epsilon as the last-mile lever, fb: learned path (pgm.bin.pf)
 % against group-prefetched binary (binary.pf), paired per-repetition ratios.
-% unavailable: <- trackB/headline_fb_eps{64,256}.json, trackB/space_fb_n50m.json,
-% trackB/sweep_fb_fullN{,_eps64}.json, falsify/c{1..5}_fb_fulln_eps{64,256}_r{1,2}.json
+% unavailable: <- kernels/headline_fb_eps{64,256}.json, kernels/space_fb_n50m.json,
+% kernels/sweep_fb_fullN{,_eps64}.json, falsify/c{1..5}_fb_fulln_eps{64,256}_r{1,2}.json
 \newcommand{\FrEpsPairedGainPoints}{16}
 \newcommand{\FrEpsPgmBinEpsTwoFiftySixKthirtytwo}{1.21}
 \newcommand{\FrEpsPgmBinEpsSixtyFourKthirtytwo}{1.05}
@@ -357,8 +357,8 @@
 %
 % Section B, the layout crossover at 50M and full N: throughput ratios
 % between the two comparison layouts, and the counters behind the attribution.
-% unavailable: <- results/frontier/trackA/crossover.json (from
-% trackA/sweep_*_n50m.json), falsify/analysis/C1_bin_over_eytz_fb_nfull_clean.json,
+% unavailable: <- results/frontier/sweeps/crossover.json (from
+% sweeps/sweep_*_n50m.json), falsify/analysis/C1_bin_over_eytz_fb_nfull_clean.json,
 % falsify/analysis/C1_bin_over_eytz_*_n50m.json, cause/summary.json
 % (counter_reconciliation, gap_decomposition, thp), cause/counters_50m*.json,
 % falsify/h_thp_{always,never}_sweep_fb_n50m.json
@@ -973,10 +973,10 @@ binary / Eytzinger at $k=64$ & windows with binary ahead at $k^*$ \\
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.49\linewidth]{figures/frontier/trackA_books_serialized.pdf}%
-\includegraphics[width=0.49\linewidth]{figures/frontier/trackA_fb_serialized.pdf}\\
-\includegraphics[width=0.49\linewidth]{figures/frontier/trackA_osm_cellids_serialized.pdf}%
-\includegraphics[width=0.49\linewidth]{figures/frontier/trackA_wiki_ts_serialized.pdf}
+\includegraphics[width=0.49\linewidth]{figures/frontier/sweeps_books_serialized.pdf}%
+\includegraphics[width=0.49\linewidth]{figures/frontier/sweeps_fb_serialized.pdf}\\
+\includegraphics[width=0.49\linewidth]{figures/frontier/sweeps_osm_cellids_serialized.pdf}%
+\includegraphics[width=0.49\linewidth]{figures/frontier/sweeps_wiki_ts_serialized.pdf}
 \caption{One dataset per pair of plots; each pair shares the $x$ axis, lane depth
 $k$ in lanes (powers of two). Left plot of each pair: per-lane latency $T(k)$ in
 ns, log scale. Right plot: system throughput in M queries per second. Serialized
@@ -1151,7 +1151,7 @@ learned path (\texttt{pgm.bin.pf}) against group-prefetched binary search
 path is faster), with index space for the two operating points. The two full-$N$
 columns are $N=200$M at $k=32$, from one window and from the median over five
 windows. Receipts under \texttt{artifacts/proofs/frontier/}: the
-headline, space and full-$N$ files of \texttt{trackB/}, and
+headline, space and full-$N$ files of \texttt{kernels/}, and
 \texttt{falsify/c\{1..5\}\_fb\_fulln\_eps\{64,256\}\_r\{1,2\}.json}.}
 \label{tab:eps-lines}
 \resizebox{\linewidth}{!}{%
@@ -1495,7 +1495,7 @@ itself, and that is a model-side change, not a last-mile one.
 only, no window search, same grouped shape as the kernels. The last row is the
 same interpolation over a descriptor pinned in L1 and is the floor the other
 rows are measured against. From
-\texttt{artifacts/proofs/frontier/trackB/modelprobe\_fb\_n50m.json}.}
+\texttt{artifacts/proofs/frontier/kernels/modelprobe\_fb\_n50m.json}.}
 \label{tab:modelstage}
 \begin{tabular}{lcll}
 \toprule

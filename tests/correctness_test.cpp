@@ -423,9 +423,9 @@ int main(int argc, char** argv) {
         }
     } else {
         datasets = make_synthetic_datasets(opt.synthetic_n, opt.seed);
-        // Edge datasets also get a random-query phase at small scale via the
+        // Edge datasets also get a random-query pass at small scale via the
         // uniform draws below being replaced by edge probes when data is tiny:
-        // they already ran exhaustively in phase 1, so nothing extra needed.
+        // they already ran exhaustively in Stage 1, so nothing extra needed.
     }
 
     for (const auto& [name, data] : datasets) {

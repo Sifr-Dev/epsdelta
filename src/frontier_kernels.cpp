@@ -29,7 +29,7 @@
 //   scripts/frontier_run.sh ./build/epsdelta_frontier_kernels
 //     --files <bin...> --n 50000000 --kernels binary.pf,pgm.group
 //     --k 1,2,4,8,16,32 --kinds existing,missing --queries 20000 --reps 5
-//     --pin-core 2 --out artifacts/proofs/frontier/trackB/<tag>.json
+//     --pin-core 2 --out artifacts/proofs/frontier/kernels/<tag>.json
 //
 // Modes: --sweep (default), --verify-only, --space, --b3-sweep, --perf,
 // --perf-inner, --list-kernels.
@@ -136,7 +136,7 @@ struct Options {
     std::size_t warmup = 1;
     std::size_t verify_queries = 100000;
     std::uint64_t seed = 42;
-    std::string out = "artifacts/proofs/frontier/trackB/sweep.json";
+    std::string out = "artifacts/proofs/frontier/kernels/sweep.json";
     std::string csv;
     std::string tag;
     std::vector<std::string> kinds{"existing", "missing"};

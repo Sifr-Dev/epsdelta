@@ -3,7 +3,7 @@
 closed-form predictive latency model T(k).
 
 Every number this script reports is reproducible from the receipts in
-artifacts/proofs/frontier/trackA/ plus the userspace memory probe. The
+artifacts/proofs/frontier/sweeps/ plus the userspace memory probe. The
 subcommands are:
 
   control     instructions per query at k = 1, 8, 32 (the Step 0 gate)
@@ -32,8 +32,8 @@ import sys
 import numpy as np
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ART = os.path.join(REPO, "artifacts", "proofs", "frontier", "trackA")
-RES = os.path.join(REPO, "results", "frontier", "trackA")
+ART = os.path.join(REPO, "artifacts", "proofs", "frontier", "sweeps")
+RES = os.path.join(REPO, "results", "frontier", "sweeps")
 DATA = os.environ.get("EPSDELTA_DATA_DIR", os.path.join(REPO, "data", "sosd"))
 SYNTH = os.path.join(DATA, "synthetic")
 BIN = os.path.join(REPO, "build", "epsdelta_frontier")
@@ -240,7 +240,7 @@ def cmd_counters(args):
             f"{e.split('.')[-1].split(':')[0]}={q[e]:8.2f}" for e in ev), flush=True)
     out = os.path.join(ART, args.out)
     with open(out, "w") as fh:
-        json.dump({"schema": "epsdelta.frontier.trackA.counters/1",
+        json.dump({"schema": "epsdelta.frontier.sweeps.counters/1",
                    "events": args.events, "records": recs}, fh, indent=1)
     print(f"wrote {out}")
 
@@ -1085,7 +1085,7 @@ def cmd_plot_paper(args):
                    handlelength=1.6, columnspacing=1.0, handletextpad=0.5,
                    borderaxespad=0.0, bbox_to_anchor=(0.5, 0.005))
         fig.tight_layout(rect=(0.0, 0.115, 1.0, 1.0), w_pad=0.6)
-        stem = f"trackA_{ds}_{args.shape}"
+        stem = f"sweeps_{ds}_{args.shape}"
         pdf = os.path.join(args.outdir, stem + ".pdf")
         png = os.path.join(args.outdir, stem + ".png")
         fig.savefig(pdf)
@@ -1139,7 +1139,7 @@ def cmd_plot(args):
         axes[1].plot([], [], "k--", label="model TP(k)")
         axes[1].legend(fontsize=8)
         fig.tight_layout()
-        out = os.path.join(RES, f"trackA_{ds}_{args.shape}.pdf")
+        out = os.path.join(RES, f"sweeps_{ds}_{args.shape}.pdf")
         fig.savefig(out)
         fig.savefig(out.replace(".pdf", ".png"), dpi=110)
         plt.close(fig)

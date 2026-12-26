@@ -1,5 +1,5 @@
 {
- "schema": "epsdelta.frontier.trackA.counters/1",
+ "schema": "epsdelta.frontier.sweeps.counters/1",
  "events": [
   "cycles:u",
   "instructions",
